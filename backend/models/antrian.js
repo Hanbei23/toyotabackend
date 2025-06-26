@@ -48,7 +48,13 @@ const antrianSchema = new mongoose.Schema({
         enum: ['menunggu', 'selesai', 'sudah diambil'],
         default: 'menunggu',
     },
+    lokasi: {
+        type: String,
+        default: 'Tunas Toyota Cimone',
+        trim: true,
+    },
 }, { timestamps: true });
+
 
 const Antrian = mongoose.model('Antrian', antrianSchema);
 export default Antrian;
