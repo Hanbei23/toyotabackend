@@ -1,5 +1,5 @@
 import React from "react";
-import heroToyota from "../assets/img/heroToyota.png"; // Gambar ke-1 (full background)
+import heroToyota from "../assets/img/heroToyota.png";
 import toyotaService from "../assets/img/toyotaService.png";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
@@ -26,17 +26,10 @@ const LandingPage = () => {
     <div className="landing-page">
       <Navbar scrollToSection={scrollToSection} />
 
-      {/* Hero Section - Hanya Gambar */}
-      <section
-        className="hero-section"
-        style={{
-          backgroundImage: `url(${heroToyota})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          height: "100vh",
-          width: "100%",
-        }}
-      ></section>
+      {/* Hero Section - Fixed untuk tidak terpotong */}
+      <section className="hero-section-fixed">
+        <img src={heroToyota} alt="Toyota Hero" className="hero-image" />
+      </section>
 
       {/* Layanan Section */}
       <section id="layanan" className="section-gray">
