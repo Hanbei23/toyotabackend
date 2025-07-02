@@ -1,6 +1,4 @@
 import React, { useState } from "react";
-import heroToyota from "../assets/img/heroToyota.png";
-import toyotaService from "../assets/img/toyotaService.png";
 import Navbar from "../components/navbar.jsx";
 import Footer from "../components/footer.jsx";
 import Login from "../components/login.jsx";
@@ -42,7 +40,7 @@ const LandingPage = () => {
       <section
         className="hero-section"
         style={{
-          backgroundImage: `url(${heroToyota})`,
+          backgroundImage: `url('/img/heroToyota.png')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           height: "100vh",
@@ -106,7 +104,7 @@ const LandingPage = () => {
           </p>
           <div className="keunggulan-grid">
             <div className="image-container">
-              <img src={toyotaService} alt="Toyota Service" />
+              <img src="/img/toyotaService.png" alt="Toyota Service" />
             </div>
             <div className="keunggulan-list">
               {[
