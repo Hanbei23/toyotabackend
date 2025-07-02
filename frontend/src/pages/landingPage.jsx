@@ -3,7 +3,7 @@ import heroToyota from "../assets/img/heroToyota.png";
 import toyotaService from "../assets/img/toyotaService.png";
 import Navbar from "../components/navbar.jsx";
 import Footer from "../components/footer.jsx";
-import login from "../components/login.jsx";
+import Login from "../components/login.jsx";
 import "../assets/css/landingPage.css";
 import {
   Users,
@@ -181,7 +181,7 @@ const LandingPage = () => {
 
       {/* Login Modal */}
       {showlogin && (
-        <login onClose={handleCloseModal} />
+        <Login onClose={handleCloseModal} />
       )}
     </div>
   );
