@@ -21,163 +21,62 @@ body {
   box-sizing: border-box;
 }
 
-/* ===== Hero Section Fixed - Tidak akan terpotong ===== */
-.hero-section-fixed {
+/* ===== Hero Section ===== */
+.hero-section {
   width: 100%;
-  position: relative;
+  height: 100vh;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain; /* agar gambar landscape tidak terpotong */
+  background-color: #000;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  background-color: #fff;
-  padding: 0;
-  margin: 0;
-}
-
-.hero-section-fixed {
-  padding-top: 72px; /* agar tidak ketiban navbar */
-}
-
-
-.hero-image {
-  display: block;
-  width: 100%;
-  height: auto; /* Biarkan tinggi mengikuti rasio asli gambar */
-  object-fit: contain;
-  object-position: center center;
   position: relative;
-  z-index: 1;
+  padding: 0;
 }
-
-
-@media (max-width: 768px) {
-  .hero-image {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center center;
-  }
-}
-
 
 .hero-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 2;
-  padding: 2rem;
-  box-sizing: border-box;
 }
 
-
 .hero-content {
-  max-width: 800px;
+  z-index: 2;
+  max-width: 600px;
   color: white;
   text-align: center;
-  z-index: 3;
-  position: relative;
 }
 
 .hero-content h1 {
-  font-size: 3rem;
+  font-size: 2.5rem;
   font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: 2rem;
+  line-height: 1.3;
+  margin-bottom: 1rem;
   color: white;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
 }
 
 .hero-content .text-red {
-  color: #ff4444;
-  text-shadow: 2px 2px 8px rgba(255, 68, 68, 0.3);
+  color: #f87171;
 }
 
 .hero-content p {
-  font-size: 1.2rem;
-  color: #f0f0f0;
-  margin-bottom: 0;
-  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
-  line-height: 1.6;
+  font-size: 1.125rem;
+  color: #f3f3f3;
+  margin-bottom: 2rem;
 }
 
-
-
-@media (min-width: 481px) and (max-width: 768px) {
-  .hero-section-fixed {
-    min-height: 80vh;
-  }
-  
-  .hero-image {
-    object-fit: contain;
-  }
-  
+@media (max-width: 768px) {
   .hero-content h1 {
-    font-size: 2.2rem;
+    font-size: 1.75rem;
   }
 
   .hero-content p {
-    font-size: 1.1rem;
+    font-size: 1rem;
   }
-}
-
-@media (min-width: 769px) and (max-width: 1024px) {
-  .hero-section-fixed {
-    min-height: 90vh;
-  }
-  
-  .hero-content h1 {
-    font-size: 2.6rem;
-  }
-}
-
-@media (min-width: 1025px) {
-  .hero-section-fixed {
-    min-height: 100vh;
-  }
-  
-  .hero-content h1 {
-    font-size: 3rem;
-  }
-}
-
-/* Untuk gambar landscape yang sangat lebar */
-@media (min-aspect-ratio: 16/9) {
-  .hero-image {
-    width: 100%;
-    height: auto;
-    min-height: 120%;
-  }
-}
-
-/* Untuk gambar portrait atau square */
-@media (max-aspect-ratio: 4/3) {
-  .hero-image {
-    width: auto;
-    height: 100%;
-    min-width: 100%;
-  }
-}
-
-/* ===== Hero Section Original (backup) ===== */
-.hero-section {
-  width: 100%;
-  min-height: 100vh;
-  background-size: contain;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-color: #1a1a1a;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-  box-sizing: border-box;
 }
 
 /* ===== Section Umum ===== */
@@ -241,16 +140,6 @@ section p {
 }
 .icon-green {
   color: #16a34a;
-}
-
-/* ===== Utility Classes ===== */
-.text-center {
-  text-align: center;
-}
-
-.inline-icon {
-  display: inline;
-  margin-right: 0.5rem;
 }
 
 /* ===== Keunggulan Section ===== */
@@ -345,15 +234,10 @@ section p {
   border: none;
   cursor: pointer;
   transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
 }
 
 .cta-button:hover {
   background-color: #f8f8f8;
-  transform: translateY(-2px);
 }
 
 .cta-button.secondary {
@@ -387,7 +271,7 @@ section p {
   font-size: 0.95rem;
 }
 
-/* ===== Responsive for Mobile ===== */
+/* ===== Responsive ===== */
 @media (max-width: 1024px) {
   .keunggulan-grid {
     flex-direction: column;
@@ -401,6 +285,14 @@ section p {
 }
 
 @media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 1.75rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
   .card-grid {
     grid-template-columns: 1fr;
   }
@@ -440,30 +332,12 @@ section p {
     padding: 3rem 1rem;
   }
 
-  .cta-section p {
+  .cta-section p,
+  .hero-content p {
     font-size: 0.95rem;
   }
 
   section h2 {
     font-size: 1.5rem;
   }
-}
-.hero-btn {
-  margin-top: 2rem;
-  background: #dc2626;
-  color: #fff;
-  border: none;
-  border-radius: 999px;
-  padding: 0.9rem 2.5rem;
-  font-size: 1.15rem;
-  font-weight: bold;
-  cursor: pointer;
-  z-index: 10;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
-}
-
-.hero-btn:hover {
-  background: #b91c1c;
-  transform: translateY(-2px);
 }

@@ -1,7 +1,8 @@
-import React, { useState } from "react";
-import Navbar from "../components/navbar.jsx";
-import Footer from "../components/footer.jsx";
-import Login from "../components/login.jsx";
+import React from "react";
+import heroToyota from "../assets/img/heroToyota.png"; // Gambar ke-1 (full background)
+import toyotaService from "../assets/img/toyotaService.png";
+import Navbar from "../components/navbar";
+import Footer from "../components/footer";
 import "../assets/css/landingPage.css";
 import {
   Users,
@@ -13,50 +14,29 @@ import {
   Phone,
   MapPin,
   Globe,
-  LogIn,
 } from "lucide-react";
 
 const LandingPage = () => {
-  const [showlogin, setShowlogin] = useState(false);
-
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const handleSignInClick = () => {
-    setShowlogin(true);
-  };
-
-  const handleCloseModal = () => {
-    setShowlogin(false);
   };
 
   return (
     <div className="landing-page">
       <Navbar scrollToSection={scrollToSection} />
 
-      {/* Hero Section dengan Sign In Button */}
+      {/* Hero Section - Hanya Gambar */}
       <section
         className="hero-section"
         style={{
-          backgroundImage: `url('/img/heroToyota.png')`,
+          backgroundImage: `url(${heroToyota})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           height: "100vh",
           width: "100%",
-          position: "relative",
         }}
-      >
-        {/* Sign In Button di pojok kanan atas */}
-        <button 
-          className="signin-button"
-          onClick={handleSignInClick}
-        >
-          <LogIn size={18} />
-          Sign In
-        </button>
-      </section>
+      ></section>
 
       {/* Layanan Section */}
       <section id="layanan" className="section-gray">
@@ -104,7 +84,7 @@ const LandingPage = () => {
           </p>
           <div className="keunggulan-grid">
             <div className="image-container">
-              <img src="/img/toyotaService.png" alt="Toyota Service" />
+              <img src={toyotaService} alt="Toyota Service" />
             </div>
             <div className="keunggulan-list">
               {[
@@ -176,11 +156,6 @@ const LandingPage = () => {
       </section>
 
       <Footer />
-
-      {/* Login Modal */}
-      {showlogin && (
-        <Login onClose={handleCloseModal} />
-      )}
     </div>
   );
 };
