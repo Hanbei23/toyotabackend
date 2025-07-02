@@ -30,11 +30,8 @@ body {
   align-items: center;
   justify-content: center;
   background: #fff;
-  padding-top: 0;
-  margin: 0;
-  box-sizing: border-box;
-  overflow: hidden;
   position: relative;
+  overflow: hidden;
 }
 
 .hero-image {
@@ -42,30 +39,16 @@ body {
   width: 100%;
   height: auto;
   object-fit: contain;
-  object-position: center center;
-  position: relative;
+  object-position: center;
   z-index: 1;
 }
 
-/* Tambahan baru: Posisi tombol di atas gambar */
-/* ===== Tombol Sign In di atas gambar ===== */
+/* ===== Tombol Sign In ===== */
 .hero-overlay {
   position: absolute;
   top: 20%;
   left: 92%;
   transform: translate(-50%, -50%);
-  z-index: 10;
-}
-
-.signin-btn {
-  border: 2px solid red; /* sementara, untuk memastikan terlihat */
-}
-
-/* ===== Tombol Sign In (Baru) ===== */
-.hero-top-right {
-  position: absolute;
-  top: 20px;
-  right: 30px;
   z-index: 10;
 }
 
@@ -88,7 +71,7 @@ body {
   transform: translateY(-1px);
 }
 
-/* === Tombol Cari Antrian di Tengah Bawah Hero === */
+/* ===== Tombol Cari Antrian ===== */
 .hero-button-container {
   position: absolute;
   bottom: 20%;
@@ -99,7 +82,6 @@ body {
 }
 
 .hero-btn {
-  margin-top: 2rem;
   background: #dc2626;
   color: #fff;
   border: none;
@@ -108,7 +90,6 @@ body {
   font-size: 0.9rem;
   font-weight: bold;
   cursor: pointer;
-  z-index: 10;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
 }
@@ -116,43 +97,6 @@ body {
 .hero-btn:hover {
   background: #b91c1c;
   transform: translateY(-2px);
-}
-
-@media (max-width: 768px) {
-  .hero-button-container {
-    bottom: 10%;
-  }
-
-  .hero-btn {
-    padding: 0.4rem 1.2rem;
-    font-size: 0.8rem;
-  }
-}
-
-/* ===== Responsive Hero Image ===== */
-@media (max-width: 768px) {
-  .hero-image {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center center;
-  }
-}
-
-@media (min-aspect-ratio: 16/9) {
-  .hero-image {
-    width: 100%;
-    height: auto;
-    min-height: 120%;
-  }
-}
-
-@media (max-aspect-ratio: 4/3) {
-  .hero-image {
-    width: auto;
-    height: 100%;
-    min-width: 100%;
-  }
 }
 
 /* ===== Section Umum ===== */
@@ -362,41 +306,28 @@ section p {
   font-size: 0.95rem;
 }
 
-/* ===== Responsive ===== */
-@media (max-width: 1024px) {
-  .keunggulan-grid {
-    flex-direction: column;
-    gap: 2rem;
-  }
-
-  .keunggulan-list,
-  .image-container {
-    width: 100%;
-  }
-}
-
+/* ===== Responsive Fixes ===== */
 @media (max-width: 768px) {
+  .hero-overlay {
+    top: 10%;
+    left: 85%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hero-button-container {
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .signin-btn,
+  .hero-btn {
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+  }
+
   .card-grid {
     grid-template-columns: 1fr;
-  }
-
-  .cta-section h2 {
-    font-size: 1.75rem;
-  }
-
-  .cta-buttons {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .cta-button {
-    width: 80%;
-    max-width: 300px;
-  }
-
-  .cta-info-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
   }
 
   .keunggulan-item {
@@ -407,6 +338,15 @@ section p {
 
   .keunggulan-item h4 {
     margin-top: 0.5rem;
+  }
+
+  .cta-button {
+    width: 80%;
+    max-width: 300px;
+  }
+
+  .cta-info-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -421,5 +361,14 @@ section p {
 
   section h2 {
     font-size: 1.5rem;
+  }
+
+  .hero-overlay {
+    left: 80%;
+  }
+
+  .hero-btn {
+    font-size: 0.75rem;
+    padding: 0.4rem 1rem;
   }
 }

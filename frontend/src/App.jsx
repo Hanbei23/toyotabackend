@@ -7,7 +7,13 @@ function App() {
   return (
     <Router>
       <Routes>
+        {/* Halaman utama */}
         <Route path="/" element={<LandingPage />} />
+
+        {/* Optional: Jika user membuka "/landingPage", tetap arahkan ke LandingPage */}
+        <Route path="/landingPage" element={<LandingPage />} />
+
+        {/* Halaman login */}
         <Route path="/login" element={<Login />} />
       </Routes>
     </Router>

@@ -26,7 +26,7 @@ const LandingPage = () => {
   const navigate = useNavigate();
 
   const handleSignInClick = () => {
-    navigate("/landingPage"); // arahkan ke route landingPage
+    navigate("/login"); // arahkan ke route landingPage
   };
 
   return (

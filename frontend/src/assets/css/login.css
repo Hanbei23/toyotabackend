@@ -1,3 +1,4 @@
+/* ===== Container Layout ===== */
 .login-container {
   min-height: 100vh;
   display: flex;
@@ -5,23 +6,30 @@
   align-items: center;
   background: #fff;
   padding: 2rem;
+  box-sizing: border-box;
 }
 
+/* ===== Login Box Wrapper ===== */
 .login-box {
   text-align: center;
+  width: 100%;
 }
 
+/* ===== Heading ===== */
 .welcome {
-  font-size: 1.5rem;
+  font-size: 1.8rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
+  color: #111;
 }
 
 .subtitle {
   color: #555;
   margin-bottom: 2rem;
+  font-size: 1rem;
 }
 
+/* ===== Login Card ===== */
 .login-card {
   background: white;
   border-radius: 1rem;
@@ -30,10 +38,13 @@
   width: 100%;
   max-width: 400px;
   text-align: left;
+  margin: 0 auto;
+  box-sizing: border-box;
 }
 
+/* ===== Card Title & Description ===== */
 .login-card h3 {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
 }
@@ -44,11 +55,13 @@
   margin-bottom: 1.5rem;
 }
 
+/* ===== Input Labels & Fields ===== */
 .login-card label {
   font-weight: 500;
   margin-top: 1rem;
   display: block;
   margin-bottom: 0.5rem;
+  font-size: 0.95rem;
 }
 
 .login-card input {
@@ -59,8 +72,15 @@
   font-size: 1rem;
   margin-bottom: 1rem;
   box-sizing: border-box;
+  transition: border-color 0.2s ease;
 }
 
+.login-card input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+/* ===== Password Toggle ===== */
 .password-wrapper {
   position: relative;
 }
@@ -68,11 +88,13 @@
 .password-wrapper .toggle-icon {
   position: absolute;
   right: 10px;
-  top: 12px;
+  top: 50%;
+  transform: translateY(-50%);
   cursor: pointer;
   color: #888;
 }
 
+/* ===== Login Button ===== */
 .login-btn {
   width: 100%;
   padding: 0.75rem;
@@ -84,16 +106,46 @@
   margin-top: 1rem;
   cursor: pointer;
   font-size: 1rem;
+  transition: background-color 0.2s ease;
 }
 
 .login-btn:hover {
   background-color: #1d4ed8;
 }
 
+/* ===== Back to Home Link ===== */
 .back-link {
   text-align: center;
   margin-top: 1.5rem;
   color: #888;
   font-size: 0.9rem;
   cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: #2563eb;
+}
+
+/* ===== Responsive for Small Devices ===== */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 1.5rem;
+  }
+
+  .welcome {
+    font-size: 1.5rem;
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
+  }
+
+  .login-btn {
+    font-size: 0.95rem;
+  }
+
+  .login-card h3 {
+    font-size: 1.1rem;
+  }
 }
