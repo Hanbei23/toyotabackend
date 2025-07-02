@@ -3,7 +3,7 @@ body {
   margin: 0;
   padding: 0;
   font-family: 'Helvetica Neue', sans-serif;
-  background-color: #fff; /* Putih */
+  background-color: #fff;
   color: #111;
   scroll-behavior: smooth;
 }
@@ -21,7 +21,7 @@ body {
   box-sizing: border-box;
 }
 
-/* ===== Hero Section Fixed - Tidak akan terpotong ===== */
+/* ===== Hero Section Fixed ===== */
 .hero-section-fixed {
   width: 100vw;
   min-height: 100vh;
@@ -47,91 +47,40 @@ body {
   z-index: 1;
 }
 
+/* ===== Tombol Sign In (Baru) ===== */
+.hero-top-right {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  z-index: 10;
+}
+
+.signin-btn {
+  background-color: white;
+  color: #dc2626;
+  border: 2px solid #dc2626;
+  padding: 0.5rem 1.2rem;
+  font-weight: 600;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.signin-btn:hover {
+  background-color: #dc2626;
+  color: white;
+  transform: translateY(-1px);
+}
+
+/* ===== Responsive Hero Image ===== */
 @media (max-width: 768px) {
   .hero-image {
     width: 100%;
     height: 100%;
     object-fit: contain;
     object-position: center center;
-  }
-}
-
-.hero-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2;
-  padding: 2rem;
-  box-sizing: border-box;
-}
-
-.hero-content {
-  max-width: 800px;
-  color: white;
-  text-align: center;
-  z-index: 3;
-  position: relative;
-}
-
-.hero-content h1 {
-  font-size: 3rem;
-  font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: 2rem;
-  color: white;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
-}
-
-.hero-content .text-red {
-  color: #ff4444;
-  text-shadow: 2px 2px 8px rgba(255, 68, 68, 0.3);
-}
-
-.hero-content p {
-  font-size: 1.2rem;
-  color: #f0f0f0;
-  margin-bottom: 0;
-  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
-  line-height: 1.6;
-}
-
-@media (min-width: 481px) and (max-width: 768px) {
-  .hero-section-fixed {
-    min-height: 80vh;
-  }
-
-  .hero-content h1 {
-    font-size: 2.2rem;
-  }
-
-  .hero-content p {
-    font-size: 1.1rem;
-  }
-}
-
-@media (min-width: 769px) and (max-width: 1024px) {
-  .hero-section-fixed {
-    min-height: 90vh;
-  }
-
-  .hero-content h1 {
-    font-size: 2.6rem;
-  }
-}
-
-@media (min-width: 1025px) {
-  .hero-section-fixed {
-    min-height: 100vh;
-  }
-
-  .hero-content h1 {
-    font-size: 3rem;
   }
 }
 
@@ -151,25 +100,9 @@ body {
   }
 }
 
-/* ===== Hero Section Original (backup) ===== */
-.hero-section {
-  width: 100%;
-  min-height: 100vh;
-  background-size: contain;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-color: #1a1a1a;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-  box-sizing: border-box;
-}
-
 /* ===== Section Umum ===== */
 .section-gray {
-  background-color: #fff; /* ganti dari abu ke putih */
+  background-color: #fff;
   padding: 5rem 1rem;
 }
 
@@ -195,7 +128,7 @@ section p {
 }
 
 .card {
-  background: #fff; /* ganti dari abu ke putih */
+  background: #fff;
   border-radius: 1rem;
   padding: 2rem;
   box-shadow: 0 10px 15px rgba(0, 0, 0, 0.08);
@@ -242,7 +175,7 @@ section p {
 
 /* ===== Keunggulan Section ===== */
 #keunggulan {
-  background: #fff; /* ganti dari abu ke putih */
+  background: #fff;
   padding: 5rem 1rem;
 }
 
@@ -324,7 +257,7 @@ section p {
 }
 
 .cta-button {
-  background-color: #fff; /* putih */
+  background-color: #fff;
   color: #b91c1c;
   font-weight: bold;
   padding: 0.75rem 2rem;
@@ -350,7 +283,7 @@ section p {
 }
 
 .cta-button.secondary:hover {
-  background-color: #fff; /* putih */
+  background-color: #fff;
   color: #b91c1c;
 }
 
@@ -374,7 +307,7 @@ section p {
   font-size: 0.95rem;
 }
 
-/* ===== Responsive for Mobile ===== */
+/* ===== Responsive ===== */
 @media (max-width: 1024px) {
   .keunggulan-grid {
     flex-direction: column;

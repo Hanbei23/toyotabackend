@@ -28,6 +28,10 @@ const LandingPage = () => {
 
       {/* Hero Section - Fixed untuk tidak terpotong */}
       <section className="hero-section-fixed">
+        {/* Sign In Button */}
+        <div className="hero-top-right">
+          <button className="signin-btn">Sign In</button>
+        </div>
         <img src={heroToyota} alt="Toyota Hero" className="hero-image" />
       </section>
 
