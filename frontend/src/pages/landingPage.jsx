@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import heroToyota from "../assets/img/heroToyota.png";
 import toyotaService from "../assets/img/toyotaService.png";
-import Navbar from "../components/navbar";
-import Footer from "../components/footer";
-import login from "../components/login";
+import Navbar from "../components/navbar.jsx";
+import Footer from "../components/footer.jsx";
+import login from "../components/login.jsx";
 import "../assets/css/landingPage.css";
 import {
   Users,
@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 
 const LandingPage = () => {
-  const [showLoginModal, setShowlogin] = useState(false);
+  const [showlogin, setShowlogin] = useState(false);
 
   const scrollToSection = (id) => {
     const el = document.getElementById(id);

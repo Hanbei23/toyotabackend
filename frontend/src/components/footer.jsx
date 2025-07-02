@@ -1,7 +1,5 @@
 import React from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPhone, faLocationDot } from "@fortawesome/free-solid-svg-icons";
-import { faInstagram } from "@fortawesome/free-brands-svg-icons";
+import { FaPhone, FaMapMarkerAlt, FaInstagram } from "react-icons/fa";
 import "../assets/css/footer.css";
 
 export default function Footer() {
