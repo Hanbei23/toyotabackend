@@ -1,0 +1,343 @@
+/* ===== Global Reset & Font ===== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Helvetica Neue', sans-serif;
+  background-color: #fff;
+  color: #111;
+  scroll-behavior: smooth;
+}
+
+.landing-page {
+  overflow-x: hidden;
+}
+
+/* ===== Container ===== */
+.container-fluid {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+/* ===== Hero Section ===== */
+.hero-section {
+  width: 100%;
+  height: 100vh;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain; /* agar gambar landscape tidak terpotong */
+  background-color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0;
+}
+
+.hero-overlay {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-content {
+  z-index: 2;
+  max-width: 600px;
+  color: white;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.hero-content .text-red {
+  color: #f87171;
+}
+
+.hero-content p {
+  font-size: 1.125rem;
+  color: #f3f3f3;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 1.75rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+}
+
+/* ===== Section Umum ===== */
+.section-gray {
+  background-color: #f3f4f6;
+  padding: 5rem 1rem;
+}
+
+section h2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+section p {
+  color: #555;
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+/* ===== Cards Section ===== */
+.card-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.card {
+  background: white;
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 25px rgba(0, 0, 0, 0.12);
+}
+
+.card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 1rem 0 0.5rem;
+}
+
+.card p {
+  font-size: 1rem;
+  color: #555;
+}
+
+/* ===== Icon Colors ===== */
+.icon-red {
+  color: #dc2626;
+}
+.icon-blue {
+  color: #2563eb;
+}
+.icon-green {
+  color: #16a34a;
+}
+
+/* ===== Keunggulan Section ===== */
+#keunggulan {
+  background: white;
+  padding: 5rem 1rem;
+}
+
+.keunggulan-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .keunggulan-grid {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.image-container img {
+  width: 100%;
+  border-radius: 1rem;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.keunggulan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.keunggulan-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.keunggulan-item h4 {
+  font-weight: 600;
+  font-size: 1.125rem;
+  margin-bottom: 0.25rem;
+}
+
+.keunggulan-item p {
+  margin: 0;
+  color: #555;
+}
+
+/* ===== CTA Section ===== */
+.cta-section {
+  background-color: #b91c1c;
+  color: white;
+  padding: 5rem 1rem;
+  text-align: center;
+}
+
+.cta-section h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.cta-section p {
+  font-size: 1.1rem;
+  color: #f3f3f3;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+
+.cta-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 640px) {
+  .cta-buttons {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+.cta-button {
+  background-color: white;
+  color: #b91c1c;
+  font-weight: bold;
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  background-color: #f8f8f8;
+}
+
+.cta-button.secondary {
+  background-color: transparent;
+  color: white;
+  border: 2px solid white;
+}
+
+.cta-button.secondary:hover {
+  background-color: white;
+  color: #b91c1c;
+}
+
+/* ===== CTA Info ===== */
+.cta-info-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cta-info svg {
+  display: block;
+  margin: 0 auto 0.5rem;
+}
+
+.cta-info p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .keunggulan-grid {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .keunggulan-list,
+  .image-container {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 1.75rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-section h2 {
+    font-size: 1.75rem;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta-button {
+    width: 80%;
+    max-width: 300px;
+  }
+
+  .cta-info-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .keunggulan-item {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  .keunggulan-item h4 {
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cta-section {
+    padding: 3rem 1rem;
+  }
+
+  .cta-section p,
+  .hero-content p {
+    font-size: 0.95rem;
+  }
+
+  section h2 {
+    font-size: 1.5rem;
+  }
+}
