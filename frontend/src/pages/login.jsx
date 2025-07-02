@@ -1,9 +1,15 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import "../assets/css/login.css";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate(); // untuk navigasi antar halaman
+
+  const handleBackToHome = () => {
+    navigate("/"); // arahkan ke halaman beranda (Landing Page)
+  };
 
   return (
     <div className="login-container">
@@ -43,7 +49,8 @@ const Login = () => {
 
           <button className="login-btn">Login</button>
 
-          <div className="back-link">
+          {/* Tombol kembali ke beranda */}
+          <div className="back-link" onClick={handleBackToHome} style={{ cursor: "pointer" }}>
             &lt; Kembali ke beranda
           </div>
         </div>
