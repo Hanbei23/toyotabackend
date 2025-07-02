@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import heroToyota from "../assets/img/heroToyota.png";
 import toyotaService from "../assets/img/toyotaService.png";
 import Navbar from "../components/navbar";
@@ -22,17 +23,31 @@ const LandingPage = () => {
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
+  const navigate = useNavigate();
+
+  const handleSignInClick = () => {
+    navigate("/login"); // arahkan ke route login
+  };
+
   return (
     <div className="landing-page">
       <Navbar scrollToSection={scrollToSection} />
 
       {/* Hero Section - Fixed untuk tidak terpotong */}
       <section className="hero-section-fixed">
-        {/* Sign In Button */}
-        <div className="hero-top-right">
-          <button className="signin-btn">Sign In</button>
-        </div>
         <img src={heroToyota} alt="Toyota Hero" className="hero-image" />
+
+        {/* Tombol Sign In di atas gambar */}
+        <div className="hero-overlay">
+          <button className="signin-btn" onClick={handleSignInClick}>
+            Sign In
+          </button>
+        </div>
+
+        {/* Tombol Cari Antrian */}
+        <div className="hero-button-container">
+          <a href="#keunggulan" className="hero-btn">Cari Antrian</a>
+        </div>
       </section>
 
       {/* Layanan Section */}
@@ -44,7 +59,7 @@ const LandingPage = () => {
             memberikan keandalan dan kualitas layanan terbaik Toyota.
           </p>
           <div className="card-grid">
-            {[ 
+            {[
               {
                 icon: <Users size={40} className="icon-red" />,
                 title: "Layanan Ekspres",

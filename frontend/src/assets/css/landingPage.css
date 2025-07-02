@@ -47,6 +47,20 @@ body {
   z-index: 1;
 }
 
+/* Tambahan baru: Posisi tombol di atas gambar */
+/* ===== Tombol Sign In di atas gambar ===== */
+.hero-overlay {
+  position: absolute;
+  top: 20%;
+  left: 92%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.signin-btn {
+  border: 2px solid red; /* sementara, untuk memastikan terlihat */
+}
+
 /* ===== Tombol Sign In (Baru) ===== */
 .hero-top-right {
   position: absolute;
@@ -72,6 +86,47 @@ body {
   background-color: #dc2626;
   color: white;
   transform: translateY(-1px);
+}
+
+/* === Tombol Cari Antrian di Tengah Bawah Hero === */
+.hero-button-container {
+  position: absolute;
+  bottom: 20%;
+  left: 9%;
+  transform: translateX(-50%);
+  z-index: 10;
+  text-align: center;
+}
+
+.hero-btn {
+  margin-top: 2rem;
+  background: #dc2626;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.5rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.hero-btn:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .hero-button-container {
+    bottom: 10%;
+  }
+
+  .hero-btn {
+    padding: 0.4rem 1.2rem;
+    font-size: 0.8rem;
+  }
 }
 
 /* ===== Responsive Hero Image ===== */
@@ -367,24 +422,4 @@ section p {
   section h2 {
     font-size: 1.5rem;
   }
-}
-
-.hero-btn {
-  margin-top: 2rem;
-  background: #dc2626;
-  color: #fff;
-  border: none;
-  border-radius: 999px;
-  padding: 0.9rem 2.5rem;
-  font-size: 1.15rem;
-  font-weight: bold;
-  cursor: pointer;
-  z-index: 10;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
-}
-
-.hero-btn:hover {
-  background: #b91c1c;
-  transform: translateY(-2px);
 }
