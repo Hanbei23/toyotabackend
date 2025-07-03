@@ -6,7 +6,7 @@
 }
 
 body {
-  font-family: 'Segoe UI', sans-serif;
+  font-family: "Segoe UI", sans-serif;
   background-color: #f9fafb;
   color: #1f2937;
   line-height: 1.6;
@@ -14,6 +14,7 @@ body {
 
 .page-wrapper {
   min-height: 100vh;
+  padding-top: 50px; /* beri jarak jika navbar fixed */
 }
 
 /* ===== CONTAINER ===== */
@@ -23,80 +24,61 @@ body {
   padding: 24px;
 }
 
-/* ===== HEADER (DIPERKECIL) ===== */
-.header {
-  background: linear-gradient(#f3f4f6, #fff);
+/* ===== NAVBAR ===== */
+.antrian-navbar {
+  background-color: #fff;
   border-bottom: 1px solid #e5e7eb;
-  padding: 10px 0; /* dikurangi dari 20px ke 10px */
-}
-
-.header-content {
+  padding: 0 24px;
   display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.logo-section {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.logo-icon {
-  width: 24px;   /* dari 32px jadi 24px */
-  height: 24px;
-  background-color: #dc2626;
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
   justify-content: center;
-  color: white;
-  font-weight: bold;
-  font-size: 12px;
-}
-
-.logo-text .main-text {
-  font-size: 10px; /* lebih kecil */
-  font-weight: bold;
-  line-height: 1.1;
-}
-
-.logo-text .sub-text {
-  font-size: 10px;
-  color: #6b7280;
-}
-
-.brand-name {
-  font-size: 16px; /* dari 20px jadi 16px */
-  font-weight: bold;
-  margin-left: 6px;
-}
-
-
-/* ===== BREADCRUMB ===== */
-/* ===== Breadcrumb Styles ===== */
-.breadcrumb {
-  margin: 16px 0;
-}
-
-.breadcrumb-button {
-  display: inline-flex;
   align-items: center;
-  gap: 6px;
+  height: 56px;
+  min-height: 56px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+  height: 56px;
+  min-height: 56px;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.logo {
+  height: 32px;
+  object-fit: contain;
+  display: block;
+  margin: 0;
+}
+
+.back-to-home {
   font-size: 14px;
-  color: #374151;
-  background-color: transparent;
-  border: none;
-  cursor: pointer;
-  transition: color 0.2s ease;
-  padding: 4px 8px;
+  color: #dc2626;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  line-height: 32px;
 }
 
-.breadcrumb-button:hover {
-  color: #111827;
-  text-decoration: underline;
+.back-to-home:hover {
+  background-color: #fee2e2;
 }
-
 
 /* ===== MAIN CONTENT ===== */
 .main-content {
@@ -197,6 +179,7 @@ body {
   font-size: 14px;
   min-width: 260px;
   flex: 1;
+  transition: border-color 0.2s ease;
 }
 
 .input:focus {
@@ -204,8 +187,14 @@ body {
   border-color: #3b82f6;
 }
 
+.input:disabled {
+  background-color: #f3f4f6;
+  cursor: not-allowed;
+}
+
 input[type="date"] {
   color: #4b5563;
+  max-width: 150px;
 }
 
 .button {
@@ -221,10 +210,118 @@ input[type="date"] {
   align-items: center;
   gap: 6px;
   cursor: pointer;
+  transition: background-color 0.2s ease;
+  min-width: 100px;
 }
 
-.button:hover {
+.button:hover:not(:disabled) {
   background-color: #b91c1c;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.button.loading {
+  opacity: 0.8;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #ffffff40;
+  border-top: 2px solid #ffffff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== RESULT SECTION ===== */
+.result-section {
+  background-color: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  margin-bottom: 24px;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.result-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+.result-status {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.result-status.active {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.result-content {
+  display: grid;
+  gap: 12px;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.result-label {
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.result-value {
+  font-size: 14px;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.result-value.status-waiting {
+  color: #10b981;
+  font-weight: 600;
 }
 
 /* ===== HELP SECTION ===== */
@@ -262,6 +359,7 @@ input[type="date"] {
   align-items: center;
   gap: 6px;
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
 .help-button:hover {
@@ -350,57 +448,20 @@ input[type="date"] {
     width: 100%;
     justify-content: center;
   }
-}
 
-.page-wrapper {
-  padding-top: 50px; /* beri jarak jika navbar fixed */
-}
+  .result-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
 
-.antrian-navbar {
-  background-color: #fff;
-  border-bottom: 1px solid #e5e7eb;
-  padding: 0 24px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 56px;
-  min-height: 56px;
-}
+  .result-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
 
-.navbar-container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  max-width: 1200px;
-  height: 56px;
-  min-height: 56px;
-  gap: 16px;
-  box-sizing: border-box;
-}
-
-.logo {
-  height: 32px;
-  object-fit: contain;
-  display: block;
-  margin: 0;
-}
-
-.back-to-home {
-  font-size: 14px;
-  color: #dc2626;
-  text-decoration: none;
-  font-weight: 500;
-  padding: 4px 10px;
-  border-radius: 4px;
-  transition: background-color 0.2s ease;
-  white-space: nowrap;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  height: 32px;
-  line-height: 32px;
-}
-nav.antrian-navbar {
-  overflow: hidden;
+  .container {
+    padding: 16px;
+  }
 }

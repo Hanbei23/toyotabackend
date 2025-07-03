@@ -1,19 +1,43 @@
-import React, { useState } from "react";
+"use client";
+
+import { useState } from "react";
 import Footer from "../components/footer";
 import "../assets/css/antrianPages.css";
 import { Link } from "react-router-dom";
 
-
 const AntrianPages = () => {
   const [queueNumber, setQueueNumber] = useState("");
+  const [queueDate, setQueueDate] = useState("");
+  const [searchResult, setSearchResult] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleSearch = () => {
-    if (queueNumber.trim()) {
-      alert(`Mencari antrian: ${queueNumber}`);
-      // Add your search logic here
-    } else {
+    if (!queueNumber.trim()) {
       alert("Masukkan nomor antrian terlebih dahulu");
+      return;
     }
+    if (!queueDate.trim()) {
+      alert("Masukkan tanggal antrian terlebih dahulu");
+      return;
+    }
+
+    setIsLoading(true);
+
+    // Simulate API call
+    setTimeout(() => {
+      // Mock data - in real app, this would come from API
+      const mockResult = {
+        queueNumber: queueNumber,
+        platNomor: "B 1901",
+        lokasi: "Tunas Toyota Cimone",
+        status: "Menunggu",
+        tanggal: queueDate,
+        found: true,
+      };
+
+      setSearchResult(mockResult);
+      setIsLoading(false);
+    }, 1500);
   };
 
   const handleDisplayQueue = () => {
@@ -80,13 +104,67 @@ const AntrianPages = () => {
                 placeholder="Masukkan nomor antrian (contoh: A-2025-001)"
                 value={queueNumber}
                 onChange={(e) => setQueueNumber(e.target.value)}
+                disabled={isLoading}
               />
-              <input className="input" type="date" />
-              <button className="button" onClick={handleSearch}>
-                Cari
+              <input
+                className="input"
+                type="date"
+                value={queueDate}
+                onChange={(e) => setQueueDate(e.target.value)}
+                disabled={isLoading}
+              />
+              <button
+                className={`button ${isLoading ? "loading" : ""}`}
+                onClick={handleSearch}
+                disabled={isLoading}
+              >
+                {isLoading ? (
+                  <>
+                    <span className="spinner"></span>
+                    Mencari...
+                  </>
+                ) : (
+                  "Cari"
+                )}
               </button>
             </div>
           </div>
+
+          {/* Search Result Section */}
+          {searchResult && (
+            <div className="result-section">
+              <div className="result-header">
+                <h2 className="result-title">Antrian Ditemukan</h2>
+                <span className="result-status active">Aktif</span>
+              </div>
+              <div className="result-content">
+                <div className="result-item">
+                  <span className="result-label">Nomor Antrian:</span>
+                  <span className="result-value">
+                    #{searchResult.queueNumber}
+                  </span>
+                </div>
+                <div className="result-item">
+                  <span className="result-label">Plat Nomor:</span>
+                  <span className="result-value">{searchResult.platNomor}</span>
+                </div>
+                <div className="result-item">
+                  <span className="result-label">Lokasi:</span>
+                  <span className="result-value">{searchResult.lokasi}</span>
+                </div>
+                <div className="result-item">
+                  <span className="result-label">Status:</span>
+                  <span className="result-value status-waiting">
+                    {searchResult.status}
+                  </span>
+                </div>
+                <div className="result-item">
+                  <span className="result-label">Tanggal:</span>
+                  <span className="result-value">{searchResult.tanggal}</span>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Help Section */}
           <div className="help-card">
