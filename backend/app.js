@@ -7,10 +7,10 @@ import connectToDatabase from './database/mongodb.js';
 
 const app = express();
 
-  app.use(cors({
-    credentials: true,
-    origin: '', 
- })); 
+app.use(cors({
+  credentials: true,
+  origin: 'http://localhost:5173', 
+})); 
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
