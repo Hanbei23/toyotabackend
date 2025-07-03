@@ -21,7 +21,7 @@ body {
   box-sizing: border-box;
 }
 
-/* ===== Hero Section Fixed - Tidak akan terpotong ===== */
+/* ===== Hero Section Fixed ===== */
 .hero-section-fixed {
   width: 100vw;
   min-height: 100vh;
@@ -29,23 +29,26 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #fff;
-  padding-top: 0;
-  margin: 0;
-  box-sizing: border-box;
   overflow: hidden;
-  position: relative;
+  background-color: #fff;
+  padding: 0;
+  margin: 0;
 }
+
+.hero-section-fixed {
+  padding-top: 72px; /* agar tidak ketiban navbar */
+}
+
 
 .hero-image {
   display: block;
   width: 100%;
   height: auto;
   object-fit: contain;
-  object-position: center center;
-  position: relative;
+  object-position: center;
   z-index: 1;
 }
+
 
 @media (max-width: 768px) {
   .hero-image {
@@ -55,6 +58,7 @@ body {
     object-position: center center;
   }
 }
+
 
 .hero-overlay {
   position: absolute;
@@ -70,6 +74,7 @@ body {
   padding: 2rem;
   box-sizing: border-box;
 }
+
 
 .hero-content {
   max-width: 800px;
@@ -101,11 +106,17 @@ body {
   line-height: 1.6;
 }
 
+
+
 @media (min-width: 481px) and (max-width: 768px) {
   .hero-section-fixed {
     min-height: 80vh;
   }
-
+  
+  .hero-image {
+    object-fit: contain;
+  }
+  
   .hero-content h1 {
     font-size: 2.2rem;
   }
@@ -119,7 +130,7 @@ body {
   .hero-section-fixed {
     min-height: 90vh;
   }
-
+  
   .hero-content h1 {
     font-size: 2.6rem;
   }
@@ -129,12 +140,13 @@ body {
   .hero-section-fixed {
     min-height: 100vh;
   }
-
+  
   .hero-content h1 {
     font-size: 3rem;
   }
 }
 
+/* Untuk gambar landscape yang sangat lebar */
 @media (min-aspect-ratio: 16/9) {
   .hero-image {
     width: 100%;
@@ -143,6 +155,7 @@ body {
   }
 }
 
+/* Untuk gambar portrait atau square */
 @media (max-aspect-ratio: 4/3) {
   .hero-image {
     width: auto;
@@ -169,7 +182,7 @@ body {
 
 /* ===== Section Umum ===== */
 .section-gray {
-  background-color: #fff; /* ganti dari abu ke putih */
+  background-color: #f3f4f6;
   padding: 5rem 1rem;
 }
 
@@ -195,7 +208,7 @@ section p {
 }
 
 .card {
-  background: #fff; /* ganti dari abu ke putih */
+  background: white;
   border-radius: 1rem;
   padding: 2rem;
   box-shadow: 0 10px 15px rgba(0, 0, 0, 0.08);
@@ -242,7 +255,7 @@ section p {
 
 /* ===== Keunggulan Section ===== */
 #keunggulan {
-  background: #fff; /* ganti dari abu ke putih */
+  background: white;
   padding: 5rem 1rem;
 }
 
@@ -324,7 +337,7 @@ section p {
 }
 
 .cta-button {
-  background-color: #fff; /* putih */
+  background-color: white;
   color: #b91c1c;
   font-weight: bold;
   padding: 0.75rem 2rem;
@@ -350,7 +363,7 @@ section p {
 }
 
 .cta-button.secondary:hover {
-  background-color: #fff; /* putih */
+  background-color: white;
   color: #b91c1c;
 }
 
@@ -374,41 +387,28 @@ section p {
   font-size: 0.95rem;
 }
 
-/* ===== Responsive for Mobile ===== */
-@media (max-width: 1024px) {
-  .keunggulan-grid {
-    flex-direction: column;
-    gap: 2rem;
-  }
-
-  .keunggulan-list,
-  .image-container {
-    width: 100%;
-  }
-}
-
+/* ===== Responsive Fixes ===== */
 @media (max-width: 768px) {
+  .hero-overlay {
+    top: 10%;
+    left: 85%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hero-button-container {
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .signin-btn,
+  .hero-btn {
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+  }
+
   .card-grid {
     grid-template-columns: 1fr;
-  }
-
-  .cta-section h2 {
-    font-size: 1.75rem;
-  }
-
-  .cta-buttons {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .cta-button {
-    width: 80%;
-    max-width: 300px;
-  }
-
-  .cta-info-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
   }
 
   .keunggulan-item {
@@ -419,6 +419,15 @@ section p {
 
   .keunggulan-item h4 {
     margin-top: 0.5rem;
+  }
+
+  .cta-button {
+    width: 80%;
+    max-width: 300px;
+  }
+
+  .cta-info-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -435,7 +444,6 @@ section p {
     font-size: 1.5rem;
   }
 }
-
 .hero-btn {
   margin-top: 2rem;
   background: #dc2626;
