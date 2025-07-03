@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
 import "../assets/css/login.css";
 
 const Login = () => {
@@ -25,11 +26,11 @@ const Login = () => {
             center
           </p>
 
-          <label htmlFor="serviceId">ID Service center</label>
+          <label htmlFor="serviceId">Email</label>
           <input
             type="text"
             id="serviceId"
-            placeholder="Masukkan ID service center"
+            placeholder="Masukkan Email"
           />
 
           <label htmlFor="password">Kata Sandi</label>
@@ -39,6 +40,12 @@ const Login = () => {
               id="password"
               placeholder="Masukkan kata sandi"
             />
+            <span
+              className="toggle-icon"
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+            </span>
           </div>
 
           <button className="login-btn">Login</button>
