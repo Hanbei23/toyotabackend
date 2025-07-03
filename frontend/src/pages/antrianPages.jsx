@@ -1,53 +1,66 @@
 "use client";
 
 import { useState } from "react";
-import Footer from "../components/footer";
-import "../assets/css/antrianPages.css";
 import { Link } from "react-router-dom";
+import Footer from "../components/footer";
+import api from "../api"; // pastikan path-nya sesuai struktur folder
+import "../assets/css/antrianPages.css";
 
 const AntrianPages = () => {
   const [queueNumber, setQueueNumber] = useState("");
   const [queueDate, setQueueDate] = useState("");
   const [searchResult, setSearchResult] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleSearch = () => {
+  const handleSearch = async () => {
     if (!queueNumber.trim()) {
-      alert("Masukkan nomor antrian terlebih dahulu");
+      setErrorMessage("Masukkan nomor antrian terlebih dahulu.");
       return;
     }
     if (!queueDate.trim()) {
-      alert("Masukkan tanggal antrian terlebih dahulu");
+      setErrorMessage("Masukkan tanggal antrian terlebih dahulu.");
       return;
     }
 
     setIsLoading(true);
+    setSearchResult(null);
+    setErrorMessage(""); // Bersihkan error sebelumnya
 
-    // Simulate API call
-    setTimeout(() => {
-      // Mock data - in real app, this would come from API
-      const mockResult = {
-        queueNumber: queueNumber,
-        platNomor: "B 1901",
-        lokasi: "Tunas Toyota Cimone",
-        status: "Menunggu",
+    try {
+      const response = await api.get(
+        `/antrian/nomor/${encodeURIComponent(queueNumber)}?tanggalServis=${queueDate}`
+      );
+
+      const data = response.data;
+
+      setSearchResult({
+        queueNumber: data.nomorAntrian,
+        platNomor: data.platNomor,
+        lokasi: data.lokasi,
+        status: data.status,
         tanggal: queueDate,
         found: true,
-      };
-
-      setSearchResult(mockResult);
+      });
+    } catch (error) {
+      if (error.response?.status === 404) {
+        setErrorMessage("Antrian tidak ditemukan pada tanggal tersebut.");
+      } else {
+        setErrorMessage("Terjadi kesalahan saat mencari antrian.");
+      }
+    } finally {
       setIsLoading(false);
-    }, 1500);
+    }
   };
 
   const handleDisplayQueue = () => {
     alert("Membuka display antrian...");
-    // Add your display logic here
+    // Bisa redirect ke halaman display antrian jika tersedia
   };
 
   return (
     <div className="page-wrapper">
-      {/* Navbar khusus Antrian */}
+      {/* Navbar */}
       <nav className="navbar antrian-navbar">
         <div className="navbar-container">
           <img
@@ -72,7 +85,7 @@ const AntrianPages = () => {
             </p>
           </div>
 
-          {/* Queue Display Section */}
+          {/* Display Card */}
           <div className="queue-display-card">
             <div className="queue-display-content">
               <div className="queue-display-info">
@@ -85,7 +98,7 @@ const AntrianPages = () => {
             </div>
           </div>
 
-          {/* Search Queue Section */}
+          {/* Search Section */}
           <div className="section">
             <h2>Cari Antrian Anda</h2>
             <p>
@@ -128,21 +141,29 @@ const AntrianPages = () => {
                 )}
               </button>
             </div>
+
+            {/* Error Message */}
+            {errorMessage && (
+              <div className="alert-box">
+                <span className="alert-icon">⚠️</span>
+                <span className="alert-message">{errorMessage}</span>
+              </div>
+            )}
           </div>
 
-          {/* Search Result Section */}
+          {/* Result Section */}
           {searchResult && (
             <div className="result-section">
               <div className="result-header">
                 <h2 className="result-title">Antrian Ditemukan</h2>
-                <span className="result-status active">Aktif</span>
+                <span className={`result-status ${searchResult.status.toLowerCase()}`}>
+                  {searchResult.status}
+                </span>
               </div>
               <div className="result-content">
                 <div className="result-item">
                   <span className="result-label">Nomor Antrian:</span>
-                  <span className="result-value">
-                    #{searchResult.queueNumber}
-                  </span>
+                  <span className="result-value">{searchResult.queueNumber}</span>
                 </div>
                 <div className="result-item">
                   <span className="result-label">Plat Nomor:</span>
