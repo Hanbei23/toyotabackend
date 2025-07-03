@@ -3,6 +3,8 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import LandingPage from "./pages/landingPage";
 import Login from "./pages/login";
 import AntrianPages from "./pages/antrianPages"; 
+import Dashboard from "./pages/dashboard";
+
 
 function App() {
   return (
@@ -19,6 +21,9 @@ function App() {
 
         {/* Halaman cari antrian */}
         <Route path="/antrianPages" element={<AntrianPages />} />
+
+        {/* Halaman dashboard */}
+        <Route path="/dashboard" element={<Dashboard />} />
       </Routes>
     </Router>
   );

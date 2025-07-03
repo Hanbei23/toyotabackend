@@ -1,5 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion"; // Tambahkan ini
 import heroToyota from "../assets/img/heroToyota.png";
 import toyotaService from "../assets/img/toyotaService.png";
 import Navbar from "../components/navbar";
@@ -26,11 +27,16 @@ const LandingPage = () => {
   const navigate = useNavigate();
 
   const handleSignInClick = () => {
-    navigate("/login"); // arahkan ke route landingPage
+    navigate("/login");
   };
 
   return (
-    <div className="landing-page">
+    <motion.div
+      className="landing-page"
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8 }}
+    >
       <Navbar scrollToSection={scrollToSection} />
 
       <section className="hero-section-fixed">
@@ -145,7 +151,7 @@ const LandingPage = () => {
       </section>
 
       <Footer />
-    </div>
+    </motion.div>
   );
 };
 
