@@ -41,7 +41,9 @@ const LandingPage = () => {
           </button>
         </div>
         <div className="hero-button-container">
-          <a href="#keunggulan" className="hero-btn">Cari Antrian</a>
+          <a href="/antrianPages" className="hero-btn">
+            Cari Antrian
+          </a>
         </div>
       </section>
 
@@ -53,7 +55,7 @@ const LandingPage = () => {
             memberikan keandalan dan kualitas layanan terbaik Toyota.
           </p>
           <div className="card-grid">
-            {[ 
+            {[
               {
                 icon: <Users size={40} className="icon-red" />,
                 title: "Layanan Ekspres",
@@ -84,7 +86,8 @@ const LandingPage = () => {
         <div className="container-fluid">
           <h2 className="text-center">Keunggulan Service Tunas Toyota</h2>
           <p className="text-center">
-            Dapatkan layanan dengan standar internasional dari teknisi terbaik kami.
+            Dapatkan layanan dengan standar internasional dari teknisi terbaik
+            kami.
           </p>
           <div className="keunggulan-grid">
             <div className="image-container">
@@ -125,19 +128,12 @@ const LandingPage = () => {
         <div className="container-fluid">
           <h2>Siap Merasakan Keunggulan Layanan?</h2>
           <p>
-            Booking dengan cepat dan mudah melalui sistem online kami atau kunjungi langsung dealer terdekat Anda.
+            Booking dengan cepat dan mudah melalui sistem online kami atau
+            kunjungi langsung dealer terdekat Anda.
           </p>
-          <div className="cta-buttons">
-            <button className="cta-button">
-              <Calendar size={18} className="inline-icon" /> Booking Sekarang
-            </button>
-            <button className="cta-button secondary">Hubungi Kami</button>
-          </div>
           <div className="cta-info-grid">
             {[
-              { icon: <Globe size={28} />, text: "Booking Online 24/7" },
               { icon: <Phone size={28} />, text: "Call Center: 0800-1-TOYOTA" },
-              { icon: <MapPin size={28} />, text: "Dealer di 500+ Lokasi" },
             ].map((item, idx) => (
               <div className="cta-info" key={idx}>
                 {item.icon}

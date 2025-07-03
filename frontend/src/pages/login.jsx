@@ -21,7 +21,8 @@ const Login = () => {
         <div className="login-card">
           <h3>Masuk Service Center</h3>
           <p className="desc">
-            Akses dashboard manajemen antrian dan sistem administrasi service center
+            Akses dashboard manajemen antrian dan sistem administrasi service
+            center
           </p>
 
           <label htmlFor="serviceId">ID Service center</label>
@@ -43,7 +44,11 @@ const Login = () => {
           <button className="login-btn">Login</button>
 
           {/* Tombol kembali ke beranda */}
-          <div className="back-link" onClick={handleBackToHome} style={{ cursor: "pointer" }}>
+          <div
+            className="back-link"
+            onClick={handleBackToHome}
+            style={{ cursor: "pointer" }}
+          >
             Kembali ke beranda
           </div>
         </div>

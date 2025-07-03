@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import "../assets/css/antrianPages.css";
 import { Link } from "react-router-dom";
@@ -57,7 +56,6 @@ const AntrianPages = () => {
                 <p>Monitor antrian real-time seperti di service center</p>
               </div>
               <button onClick={handleDisplayQueue} className="display-button">
-                <span>📺</span>
                 Buka Display
               </button>
             </div>
@@ -85,7 +83,7 @@ const AntrianPages = () => {
               />
               <input className="input" type="date" />
               <button className="button" onClick={handleSearch}>
-                🔍 Cari
+                Cari
               </button>
             </div>
           </div>
