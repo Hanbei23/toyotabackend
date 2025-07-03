@@ -3,10 +3,9 @@ import { tambahAntrian, editAntrian, getAntrianByNomor} from '../controller/antr
 import { authorize } from '../middleware/auth.middleware.js';
 
 const antrianRouter = Router()
-antrianRouter.use(authorize)
 
-antrianRouter.post('/add', tambahAntrian);
-antrianRouter.put('/edit/:id', editAntrian);
+antrianRouter.post('/add', authorize, tambahAntrian);
+antrianRouter.put('/edit/:id', authorize, editAntrian);
 antrianRouter.get('/nomor/:nomorAntrian', getAntrianByNomor);
 
 export default antrianRouter;

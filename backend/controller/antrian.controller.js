@@ -16,8 +16,9 @@ export const tambahAntrian = async (req, res) => {
       return res.status(400).json({ message: "Semua field wajib diisi!" });
     }
 
-    const startOfDay = moment(tanggalServis).startOf("day").toDate();
-    const endOfDay = moment(tanggalServis).endOf("day").toDate();
+    const servisDate = moment(tanggalServis).startOf("day").toDate();
+    const startOfDay = moment(servisDate).startOf("day").toDate();
+    const endOfDay = moment(servisDate).endOf("day").toDate();
 
     const jumlahAntrianHariIni = await Antrian.countDocuments({
       tanggalServis: { $gte: startOfDay, $lte: endOfDay }
@@ -30,7 +31,7 @@ export const tambahAntrian = async (req, res) => {
       noHp,
       platNomor,
       jenisMobil,
-      tanggalServis,
+      tanggalServis: servisDate,
       keterangan,
       nomorAntrian,
       userId: req.user._id
@@ -89,23 +90,39 @@ export const editAntrian = async (req, res) => {
 };
 
 export const getAntrianByNomor = async (req, res) => {
-    try {
-        const { nomorAntrian } = req.params;
+  try {
+    const { nomorAntrian } = req.params;
+    const { tanggalServis } = req.query;
 
-        const antrian = await Antrian.findOne({ nomorAntrian: Number(nomorAntrian) });
-
-        if (!antrian) {
-            return res.status(404).json({ message: 'Antrian tidak ditemukan' });
-        }
-
-        res.status(200).json({
-            nomorAntrian: antrian.nomorAntrian,
-            platNomor: antrian.platNomor,
-            lokasi: antrian.lokasi,
-            status: antrian.status
-        });
-
-    } catch (error) {
-        res.status(500).json({ message: 'Terjadi kesalahan server', error: error.message });
+    if (!tanggalServis) {
+      return res.status(400).json({
+        message: "tanggal servis wajib diisi"
+      });
     }
+
+    const startOfDay = moment(tanggalServis).startOf("day").toDate();
+    const endOfDay = moment(tanggalServis).endOf("day").toDate();
+
+    const antrian = await Antrian.findOne({
+      nomorAntrian: Number(nomorAntrian),
+      tanggalServis: { $gte: startOfDay, $lte: endOfDay }
+    });
+
+    if (!antrian) {
+      return res.status(404).json({ message: "Antrian tidak ditemukan pada tanggal tersebut" });
+    }
+
+    return res.status(200).json({
+      nomorAntrian: antrian.nomorAntrian,
+      platNomor: antrian.platNomor,
+      lokasi: antrian.lokasi,
+      status: antrian.status
+    });
+
+  } catch (error) {
+    return res.status(500).json({
+      message: "Terjadi kesalahan server",
+      error: error.message
+    });
+  }
 };
