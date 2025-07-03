@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import heroToyota from "../assets/img/heroToyota.png";
 import toyotaService from "../assets/img/toyotaService.png";
 import Navbar from "../components/navbar";
@@ -22,16 +23,30 @@ const LandingPage = () => {
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
+  const navigate = useNavigate();
+
+  const handleSignInClick = () => {
+    navigate("/login"); // arahkan ke route landingPage
+  };
+
   return (
     <div className="landing-page">
       <Navbar scrollToSection={scrollToSection} />
 
-      {/* Hero Section - Fixed untuk tidak terpotong */}
       <section className="hero-section-fixed">
         <img src={heroToyota} alt="Toyota Hero" className="hero-image" />
+        <div className="hero-overlay">
+          <button className="signin-btn" onClick={handleSignInClick}>
+            Sign In
+          </button>
+        </div>
+        <div className="hero-button-container">
+          <a href="/antrianPages" className="hero-btn">
+            Cari Antrian
+          </a>
+        </div>
       </section>
 
-      {/* Layanan Section */}
       <section id="layanan" className="section-gray">
         <div className="container-fluid text-center">
           <h2>Pengalaman Layanan Premium</h2>
@@ -67,7 +82,6 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* Keunggulan Section */}
       <section id="keunggulan">
         <div className="container-fluid">
           <h2 className="text-center">Keunggulan Service Tunas Toyota</h2>
@@ -110,7 +124,6 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* CTA Section */}
       <section className="cta-section">
         <div className="container-fluid">
           <h2>Siap Merasakan Keunggulan Layanan?</h2>
@@ -118,26 +131,9 @@ const LandingPage = () => {
             Booking dengan cepat dan mudah melalui sistem online kami atau
             kunjungi langsung dealer terdekat Anda.
           </p>
-          <div className="cta-buttons">
-            <button className="cta-button">
-              <Calendar size={18} className="inline-icon" /> Booking Sekarang
-            </button>
-            <button className="cta-button secondary">Hubungi Kami</button>
-          </div>
           <div className="cta-info-grid">
             {[
-              {
-                icon: <Globe size={28} />,
-                text: "Booking Online 24/7",
-              },
-              {
-                icon: <Phone size={28} />,
-                text: "Call Center: 0800-1-TOYOTA",
-              },
-              {
-                icon: <MapPin size={28} />,
-                text: "Dealer di 500+ Lokasi",
-              },
+              { icon: <Phone size={28} />, text: "Call Center: 0800-1-TOYOTA" },
             ].map((item, idx) => (
               <div className="cta-info" key={idx}>
                 {item.icon}
