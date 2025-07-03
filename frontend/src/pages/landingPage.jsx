@@ -1,9 +1,9 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import heroToyota from "../assets/img/heroToyota.png";
-import toyotaService from "../assets/img/toyotaService.png";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
+import heroToyota from "../assets/img/heroToyota.png";
+import toyotaService from "../assets/img/toyotaService.png";
 import "../assets/css/landingPage.css";
 import {
   Users,
@@ -18,33 +18,35 @@ import {
 } from "lucide-react";
 
 const LandingPage = () => {
-  const scrollToSection = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
-
   const navigate = useNavigate();
 
-  const handleSignInClick = () => {
-    navigate("/login"); // arahkan ke route landingPage
+  const handleScrollToLayanan = () => {
+    const layananSection = document.getElementById("layanan");
+    if (layananSection) {
+      layananSection.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
     <div className="landing-page">
-      <Navbar scrollToSection={scrollToSection} />
+      <Navbar />
 
+      {/* Hero Section */}
       <section className="hero-section-fixed">
         <img src={heroToyota} alt="Toyota Hero" className="hero-image" />
         <div className="hero-overlay">
-          <button className="signin-btn" onClick={handleSignInClick}>
+          <button className="signin-btn" onClick={() => navigate("/login")}>
             Sign In
           </button>
         </div>
         <div className="hero-button-container">
-          <a href="#keunggulan" className="hero-btn">Cari Antrian</a>
+          <button className="hero-btn" onClick={handleScrollToLayanan}>
+            Cari Antrian
+          </button>
         </div>
       </section>
 
+      {/* Layanan */}
       <section id="layanan" className="section-gray">
         <div className="container-fluid text-center">
           <h2>Pengalaman Layanan Premium</h2>
@@ -80,6 +82,7 @@ const LandingPage = () => {
         </div>
       </section>
 
+      {/* Keunggulan */}
       <section id="keunggulan">
         <div className="container-fluid">
           <h2 className="text-center">Keunggulan Service Tunas Toyota</h2>
@@ -121,6 +124,7 @@ const LandingPage = () => {
         </div>
       </section>
 
+      {/* CTA Section */}
       <section className="cta-section">
         <div className="container-fluid">
           <h2>Siap Merasakan Keunggulan Layanan?</h2>
@@ -128,7 +132,10 @@ const LandingPage = () => {
             Booking dengan cepat dan mudah melalui sistem online kami atau kunjungi langsung dealer terdekat Anda.
           </p>
           <div className="cta-buttons">
-            <button className="cta-button">
+            <button
+              className="cta-button"
+              onClick={() => navigate("/tambah-antrian")}
+            >
               <Calendar size={18} className="inline-icon" /> Booking Sekarang
             </button>
             <button className="cta-button secondary">Hubungi Kami</button>

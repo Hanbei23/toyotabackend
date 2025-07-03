@@ -47,8 +47,7 @@ body {
 .hero-overlay {
   position: absolute;
   top: 20%;
-  left: 92%;
-  transform: translate(-50%, -50%);
+  right: 2%;
   z-index: 10;
 }
 
@@ -74,9 +73,8 @@ body {
 /* ===== Tombol Cari Antrian ===== */
 .hero-button-container {
   position: absolute;
-  bottom: 20%;
-  left: 9%;
-  transform: translateX(-50%);
+  bottom: 15%;
+  left: 5%;
   z-index: 10;
   text-align: center;
 }
@@ -86,7 +84,7 @@ body {
   color: #fff;
   border: none;
   border-radius: 999px;
-  padding: 0.5rem 1.5rem;
+  padding: 0.6rem 1.5rem;
   font-size: 0.9rem;
   font-weight: bold;
   cursor: pointer;
@@ -310,8 +308,8 @@ section p {
 @media (max-width: 768px) {
   .hero-overlay {
     top: 10%;
-    left: 85%;
-    transform: translate(-50%, -50%);
+    right: 5%;
+    transform: none;
   }
 
   .hero-button-container {
@@ -324,6 +322,8 @@ section p {
   .hero-btn {
     padding: 0.4rem 1rem;
     font-size: 0.8rem;
+    width: auto;
+    max-width: 140px;
   }
 
   .card-grid {
@@ -364,7 +364,7 @@ section p {
   }
 
   .hero-overlay {
-    left: 80%;
+    right: 4%;
   }
 
   .hero-btn {
