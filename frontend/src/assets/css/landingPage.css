@@ -53,9 +53,9 @@ body {
 }
 
 .signin-btn {
-  background-color: white;
-  color: #dc2626;
-  border: 2px solid #dc2626;
+  background-color: rgba(255, 255, 255, 0);
+  color: #ffffff;
+  border: 2px solid #ffffff;
   padding: 0.5rem 1.2rem;
   font-weight: 600;
   border-radius: 999px;
@@ -66,8 +66,8 @@ body {
 }
 
 .signin-btn:hover {
-  background-color: #dc2626;
-  color: white;
+  background-color: #ff0f0f40;
+  color: rgb(255, 255, 255);
   transform: translateY(-1px);
 }
 
@@ -95,7 +95,7 @@ body {
 }
 
 .hero-btn:hover {
-  background: #b91c1c;
+  background: #b91c1c70;
   transform: translateY(-2px);
 }
 

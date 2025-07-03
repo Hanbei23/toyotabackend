@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Eye, EyeOff } from "lucide-react";
 import "../assets/css/login.css";
 
 const Login = () => {
@@ -39,19 +38,13 @@ const Login = () => {
               id="password"
               placeholder="Masukkan kata sandi"
             />
-            <span
-              className="toggle-icon"
-              onClick={() => setShowPassword(!showPassword)}
-            >
-              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-            </span>
           </div>
 
           <button className="login-btn">Login</button>
 
           {/* Tombol kembali ke beranda */}
           <div className="back-link" onClick={handleBackToHome} style={{ cursor: "pointer" }}>
-            &lt; Kembali ke beranda
+            Kembali ke beranda
           </div>
         </div>
       </div>
