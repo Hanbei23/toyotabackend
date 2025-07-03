@@ -40,7 +40,7 @@ const LandingPage = () => {
             memberikan keandalan dan kualitas layanan terbaik Toyota.
           </p>
           <div className="card-grid">
-            {[
+            {[ 
               {
                 icon: <Users size={40} className="icon-red" />,
                 title: "Layanan Ekspres",

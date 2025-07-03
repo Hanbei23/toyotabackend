@@ -1,0 +1,406 @@
+/* ===== RESET & BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f9fafb;
+  color: #1f2937;
+  line-height: 1.6;
+}
+
+.page-wrapper {
+  min-height: 100vh;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* ===== HEADER (DIPERKECIL) ===== */
+.header {
+  background: linear-gradient(#f3f4f6, #fff);
+  border-bottom: 1px solid #e5e7eb;
+  padding: 10px 0; /* dikurangi dari 20px ke 10px */
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  width: 24px;   /* dari 32px jadi 24px */
+  height: 24px;
+  background-color: #dc2626;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.logo-text .main-text {
+  font-size: 10px; /* lebih kecil */
+  font-weight: bold;
+  line-height: 1.1;
+}
+
+.logo-text .sub-text {
+  font-size: 10px;
+  color: #6b7280;
+}
+
+.brand-name {
+  font-size: 16px; /* dari 20px jadi 16px */
+  font-weight: bold;
+  margin-left: 6px;
+}
+
+
+/* ===== BREADCRUMB ===== */
+/* ===== Breadcrumb Styles ===== */
+.breadcrumb {
+  margin: 16px 0;
+}
+
+.breadcrumb-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #374151;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  padding: 4px 8px;
+}
+
+.breadcrumb-button:hover {
+  color: #111827;
+  text-decoration: underline;
+}
+
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  padding-bottom: 40px;
+}
+
+/* ===== TITLE ===== */
+.title-section {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.main-title {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #6b7280;
+}
+
+/* ===== DISPLAY ANTRIAN ===== */
+.queue-display-card {
+  background-color: #2563eb;
+  color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  margin-bottom: 24px;
+}
+
+.queue-display-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.queue-display-info h2 {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+}
+
+.queue-display-info p {
+  font-size: 14px;
+  color: #dbeafe;
+}
+
+.display-button {
+  background-color: white;
+  color: #2563eb;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.display-button:hover {
+  background-color: #e0e7ff;
+}
+
+/* ===== SEARCH SECTION ===== */
+.section {
+  background-color: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  margin-bottom: 24px;
+}
+
+.section h2 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.section p {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.section > div {
+  margin-top: 16px;
+}
+
+.input {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  min-width: 260px;
+  flex: 1;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+input[type="date"] {
+  color: #4b5563;
+}
+
+.button {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0 24px;
+  font-size: 14px;
+  font-weight: bold;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #b91c1c;
+}
+
+/* ===== HELP SECTION ===== */
+.help-card {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.help-content {
+  padding: 24px;
+  text-align: center;
+}
+
+.help-title {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.help-description {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 16px;
+}
+
+.help-button {
+  background-color: transparent;
+  color: #dc2626;
+  border: 1px solid #fca5a5;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.help-button:hover {
+  background-color: #fee2e2;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background-color: #1f2937;
+  color: white;
+  padding-top: 40px;
+}
+
+.footer-content {
+  padding-bottom: 24px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+}
+
+.footer-section h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.footer-list {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-list li {
+  margin-bottom: 8px;
+}
+
+.footer-link {
+  color: #d1d5db;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-link:hover {
+  color: white;
+}
+
+.contact-info {
+  font-size: 14px;
+  color: #d1d5db;
+}
+
+.contact-item,
+.contact-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* ===== COPYRIGHT ===== */
+.copyright {
+  border-top: 1px solid #374151;
+  padding: 16px 0;
+  text-align: center;
+}
+
+.copyright-content p {
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .queue-display-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .input,
+  input[type="date"] {
+    min-width: 100%;
+  }
+
+  .button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.page-wrapper {
+  padding-top: 50px; /* beri jarak jika navbar fixed */
+}
+
+.antrian-navbar {
+  background-color: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 56px;
+  min-height: 56px;
+}
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+  height: 56px;
+  min-height: 56px;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.logo {
+  height: 32px;
+  object-fit: contain;
+  display: block;
+  margin: 0;
+}
+
+.back-to-home {
+  font-size: 14px;
+  color: #dc2626;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  line-height: 32px;
+}
+nav.antrian-navbar {
+  overflow: hidden;
+}

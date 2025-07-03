@@ -3,7 +3,7 @@ body {
   margin: 0;
   padding: 0;
   font-family: 'Helvetica Neue', sans-serif;
-  background-color: #fff;
+  background-color: #fff; /* Putih */
   color: #111;
   scroll-behavior: smooth;
 }
@@ -23,32 +23,29 @@ body {
 
 /* ===== Hero Section Fixed - Tidak akan terpotong ===== */
 .hero-section-fixed {
-  width: 100%;
-  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  background-color: #fff;
-  padding: 0;
+  background: #fff;
+  padding-top: 0;
   margin: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
 }
-
-.hero-section-fixed {
-  padding-top: 72px; /* agar tidak ketiban navbar */
-}
-
 
 .hero-image {
   display: block;
   width: 100%;
-  height: auto; /* Biarkan tinggi mengikuti rasio asli gambar */
+  height: auto;
   object-fit: contain;
   object-position: center center;
   position: relative;
   z-index: 1;
 }
-
 
 @media (max-width: 768px) {
   .hero-image {
@@ -58,7 +55,6 @@ body {
     object-position: center center;
   }
 }
-
 
 .hero-overlay {
   position: absolute;
@@ -74,7 +70,6 @@ body {
   padding: 2rem;
   box-sizing: border-box;
 }
-
 
 .hero-content {
   max-width: 800px;
@@ -106,17 +101,11 @@ body {
   line-height: 1.6;
 }
 
-
-
 @media (min-width: 481px) and (max-width: 768px) {
   .hero-section-fixed {
     min-height: 80vh;
   }
-  
-  .hero-image {
-    object-fit: contain;
-  }
-  
+
   .hero-content h1 {
     font-size: 2.2rem;
   }
@@ -130,7 +119,7 @@ body {
   .hero-section-fixed {
     min-height: 90vh;
   }
-  
+
   .hero-content h1 {
     font-size: 2.6rem;
   }
@@ -140,13 +129,12 @@ body {
   .hero-section-fixed {
     min-height: 100vh;
   }
-  
+
   .hero-content h1 {
     font-size: 3rem;
   }
 }
 
-/* Untuk gambar landscape yang sangat lebar */
 @media (min-aspect-ratio: 16/9) {
   .hero-image {
     width: 100%;
@@ -155,7 +143,6 @@ body {
   }
 }
 
-/* Untuk gambar portrait atau square */
 @media (max-aspect-ratio: 4/3) {
   .hero-image {
     width: auto;
@@ -182,7 +169,7 @@ body {
 
 /* ===== Section Umum ===== */
 .section-gray {
-  background-color: #f3f4f6;
+  background-color: #fff; /* ganti dari abu ke putih */
   padding: 5rem 1rem;
 }
 
@@ -208,7 +195,7 @@ section p {
 }
 
 .card {
-  background: white;
+  background: #fff; /* ganti dari abu ke putih */
   border-radius: 1rem;
   padding: 2rem;
   box-shadow: 0 10px 15px rgba(0, 0, 0, 0.08);
@@ -255,7 +242,7 @@ section p {
 
 /* ===== Keunggulan Section ===== */
 #keunggulan {
-  background: white;
+  background: #fff; /* ganti dari abu ke putih */
   padding: 5rem 1rem;
 }
 
@@ -337,7 +324,7 @@ section p {
 }
 
 .cta-button {
-  background-color: white;
+  background-color: #fff; /* putih */
   color: #b91c1c;
   font-weight: bold;
   padding: 0.75rem 2rem;
@@ -363,7 +350,7 @@ section p {
 }
 
 .cta-button.secondary:hover {
-  background-color: white;
+  background-color: #fff; /* putih */
   color: #b91c1c;
 }
 
@@ -448,6 +435,7 @@ section p {
     font-size: 1.5rem;
   }
 }
+
 .hero-btn {
   margin-top: 2rem;
   background: #dc2626;
