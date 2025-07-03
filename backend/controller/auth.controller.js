@@ -49,7 +49,7 @@ export const signIn = async (req, res) => {
     if (!user) {
       return res.status(401).json({
         success: false,
-        message: 'Email tidak ditemukan',
+        message: 'Email tidak terdaftar',
       });
     }
 
