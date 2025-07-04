@@ -1,7 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import "../assets/css/editAntrian.css";
-import Navbar from "../components/navbar"; //  pastikan huruf besar kecil sesuai nama file
+import AdminNavbar from "../components/AdminNavbar";
 import Footer from "../components/footer";
 
 const EditAntrian = () => {
@@ -12,19 +12,13 @@ const EditAntrian = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleBack = () => {
-    navigate("/"); // ubah ke / jika daftar antrian belum ada
-  };
 
   return (
     <div className="edit-antrian-page">
-      <Navbar />
+      <AdminNavbar />
 
       <div className="container">
-        <button className="back-link" onClick={handleBack}>
-          ← Kembali ke Daftar Antrian
-        </button>
-
+        
         <h1 className="title">Edit Data Antrian</h1>
         <p className="subtitle">
           Perbarui data pelanggan atau kendaraan pada antrian yang sudah ada

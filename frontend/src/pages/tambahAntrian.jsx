@@ -1,7 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import "../assets/css/tambahAntrian.css";
-import Navbar from "../components/navbar";
+import AdminNavbar from "../components/AdminNavbar";
 import Footer from "../components/footer";
 
 const TambahAntrian = () => {
@@ -12,18 +12,11 @@ const TambahAntrian = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleBackToLanding = () => {
-    navigate("/"); // arahkan ke LandingPage
-  };
-
   return (
     <div className="tambah-antrian-page">
-      <Navbar />
+      <AdminNavbar />
 
       <div className="container">
-        <button className="back-link" onClick={handleBackToLanding}>
-          ← Kembali ke Beranda
-        </button>
 
         <h1 className="title">Tambah Antrian Baru</h1>
         <p className="subtitle">

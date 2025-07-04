@@ -1,18 +1,21 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
+import { useNavigate, useLocation } from "react-router-dom"; // Changed from Next.js to React Router
 import "../assets/css/adminNavbar.css";
 
 const AdminNavbar = ({ activeMenu = "Dashboard", onMenuChange }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const userMenuRef = useRef(null);
+  const navigate = useNavigate(); // Changed from useRouter to useNavigate
+  const location = useLocation(); // Changed from usePathname to useLocation
 
   const menuItems = [
-    { id: "dashboard", label: "Dashboard" },
-    { id: "tambah-antrian", label: "Tambah Antrian" },
-    { id: "edit-status", label: "Edit Status" },
-    { id: "display-antrian", label: "Display Antrian" },
-    { id: "cari-antrian", label: "Cari Antrian" },
+    { id: "dashboard", label: "Dashboard", path: "/dashboard" },
+    { id: "tambah-antrian", label: "Tambah Antrian", path: "/tambah-antrian" },
+    { id: "edit-status", label: "Edit Status", path: "/edit-antrian" },
+    { id: "display-antrian", label: "Display Antrian", path: "/display-antrian" },
+    { id: "cari-antrian", label: "Cari Antrian", path: "/cari-antrian" },
   ];
 
   const userMenuItems = [
@@ -33,6 +36,12 @@ const AdminNavbar = ({ activeMenu = "Dashboard", onMenuChange }) => {
       ),
     },
   ];
+
+  // Get current active menu based on pathname
+  const getCurrentActiveMenu = () => {
+    const currentItem = menuItems.find(item => item.path === location.pathname);
+    return currentItem ? currentItem.label : activeMenu;
+  };
 
   // SweetAlert function
   const showLogoutConfirmation = () => {
@@ -437,14 +446,20 @@ const AdminNavbar = ({ activeMenu = "Dashboard", onMenuChange }) => {
 
     // Redirect after 2 seconds
     setTimeout(() => {
-      window.location.href = "/";
+      navigate("/"); // Changed from window.location.href to navigate
     }, 2000);
   };
 
-  const handleMenuClick = (menuId, menuLabel) => {
+  const handleMenuClick = (menuId, menuLabel, path) => {
+    // Navigate to the route
+    navigate(path); // Changed from router.push to navigate
+    
+    // Call the callback if provided
     if (onMenuChange) {
       onMenuChange(menuId, menuLabel);
     }
+    
+    // Close mobile menu
     setIsMobileMenuOpen(false);
   };
 
@@ -565,11 +580,9 @@ const AdminNavbar = ({ activeMenu = "Dashboard", onMenuChange }) => {
                 <button
                   key={item.id}
                   className={`nav-menu-item ${
-                    activeMenu.toLowerCase() === item.label.toLowerCase()
-                      ? "active"
-                      : ""
+                    location.pathname === item.path ? "active" : ""
                   }`}
-                  onClick={() => handleMenuClick(item.id, item.label)}
+                  onClick={() => handleMenuClick(item.id, item.label, item.path)}
                 >
                   {item.label}
                 </button>

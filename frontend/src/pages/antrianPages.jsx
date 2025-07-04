@@ -69,7 +69,7 @@ const AntrianPages = () => {
             className="logo"
           />
           <Link to="/" className="back-to-home">
-            ← Kembali ke beranda
+            ← Kembali ke dashboard
           </Link>
         </div>
       </nav>
