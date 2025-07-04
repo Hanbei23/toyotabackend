@@ -2,7 +2,8 @@ import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import LandingPage from "./pages/landingPage";
 import Login from "./pages/login";
-import TambahAntrian from "./pages/tambahAntrian"; //  Tambah ini
+import TambahAntrian from "./pages/tambahAntrian";
+import EditAntrian from "./pages/editAntrian"; //  perhatikan huruf kecil/besar
 
 function App() {
   return (
@@ -15,8 +16,11 @@ function App() {
         {/* Halaman login */}
         <Route path="/login" element={<Login />} />
 
-        {/*  Halaman tambah antrian */}
+        {/* Halaman tambah antrian */}
         <Route path="/tambah-antrian" element={<TambahAntrian />} />
+
+        {/*  Halaman edit antrian */}
+        <Route path="/edit-antrian" element={<EditAntrian />} />
       </Routes>
     </Router>
   );
