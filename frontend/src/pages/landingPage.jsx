@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
@@ -20,16 +20,25 @@ import {
 const LandingPage = () => {
   const navigate = useNavigate();
 
-  const handleScrollToLayanan = () => {
-    const layananSection = document.getElementById("layanan");
-    if (layananSection) {
-      layananSection.scrollIntoView({ behavior: "smooth" });
+  const layananRef = useRef(null);
+  const keunggulanRef = useRef(null);
+  const kontakRef = useRef(null);
+
+  const scrollToSection = (section) => {
+    if (section === "layanan" && layananRef.current) {
+      layananRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+    if (section === "keunggulan" && keunggulanRef.current) {
+      keunggulanRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+    if (section === "kontak" && kontakRef.current) {
+      kontakRef.current.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
     <div className="landing-page">
-      <Navbar />
+      <Navbar scrollToSection={scrollToSection} />
 
       {/* Hero Section */}
       <section className="hero-section-fixed">
@@ -40,14 +49,14 @@ const LandingPage = () => {
           </button>
         </div>
         <div className="hero-button-container">
-          <button className="hero-btn" onClick={handleScrollToLayanan}>
+          <button className="hero-btn" onClick={() => scrollToSection("layanan")}>
             Cari Antrian
           </button>
         </div>
       </section>
 
       {/* Layanan */}
-      <section id="layanan" className="section-gray">
+      <section ref={layananRef} id="layanan" className="section-gray">
         <div className="container-fluid text-center">
           <h2>Pengalaman Layanan Premium</h2>
           <p>
@@ -83,7 +92,7 @@ const LandingPage = () => {
       </section>
 
       {/* Keunggulan */}
-      <section id="keunggulan">
+      <section ref={keunggulanRef} id="keunggulan">
         <div className="container-fluid">
           <h2 className="text-center">Keunggulan Service Tunas Toyota</h2>
           <p className="text-center">
@@ -125,7 +134,7 @@ const LandingPage = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="cta-section">
+      <section ref={kontakRef} className="cta-section">
         <div className="container-fluid">
           <h2>Siap Merasakan Keunggulan Layanan?</h2>
           <p>
