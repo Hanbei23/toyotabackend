@@ -1,21 +1,22 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
-import { useNavigate, useLocation } from "react-router-dom"; // Changed from Next.js to React Router
+import { useNavigate, useLocation } from "react-router-dom";
 import "../assets/css/adminNavbar.css";
 
-const AdminNavbar = ({ activeMenu = "Dashboard", onMenuChange }) => {
+const AdminNavbar = ({ onMenuChange }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const userMenuRef = useRef(null);
-  const navigate = useNavigate(); // Changed from useRouter to useNavigate
-  const location = useLocation(); // Changed from usePathname to useLocation
+  const navigate = useNavigate();
+  const location = useLocation();
+
 
   const menuItems = [
     { id: "dashboard", label: "Dashboard", path: "/dashboard" },
     { id: "tambah-antrian", label: "Tambah Antrian", path: "/tambah-antrian" },
     { id: "edit-status", label: "Edit Status", path: "/edit-antrian" },
-    { id: "display-antrian", label: "Display Antrian", path: "/display-antrian" },
-    { id: "cari-antrian", label: "Cari Antrian", path: "/cari-antrian" },
+    { id: "display-antrian", label: "Display Antrian", path: "#" },
+    { id: "cari-antrian", label: "Cari Antrian", path: "#" },
   ];
 
   const userMenuItems = [
@@ -36,12 +37,6 @@ const AdminNavbar = ({ activeMenu = "Dashboard", onMenuChange }) => {
       ),
     },
   ];
-
-  // Get current active menu based on pathname
-  const getCurrentActiveMenu = () => {
-    const currentItem = menuItems.find(item => item.path === location.pathname);
-    return currentItem ? currentItem.label : activeMenu;
-  };
 
   // SweetAlert function
   const showLogoutConfirmation = () => {
@@ -446,20 +441,30 @@ const AdminNavbar = ({ activeMenu = "Dashboard", onMenuChange }) => {
 
     // Redirect after 2 seconds
     setTimeout(() => {
-      navigate("/"); // Changed from window.location.href to navigate
+      window.location.href = "/";
     }, 2000);
   };
 
-  const handleMenuClick = (menuId, menuLabel, path) => {
-    // Navigate to the route
-    navigate(path); // Changed from router.push to navigate
-    
-    // Call the callback if provided
+  const handleMenuClick = (menuId, menuLabel) => {
     if (onMenuChange) {
       onMenuChange(menuId, menuLabel);
     }
-    
-    // Close mobile menu
+
+    // Navigasi berdasarkan menuId
+    switch (menuId) {
+      case "dashboard":
+        navigate("/dashboard");
+        break;
+      case "tambah-antrian":
+        navigate("/tambah-antrian");
+        break;
+      case "edit-status":
+        navigate("/edit-antrian");
+        break;
+      default:
+        break;
+    }
+
     setIsMobileMenuOpen(false);
   };
 
@@ -576,17 +581,18 @@ const AdminNavbar = ({ activeMenu = "Dashboard", onMenuChange }) => {
             <nav
               className={`main-navigation ${isMobileMenuOpen ? "active" : ""}`}
             >
-              {menuItems.map((item) => (
+            {menuItems.map((item) => {
+              const pathMatch = location.pathname.startsWith(item.path);
+              return (
                 <button
                   key={item.id}
-                  className={`nav-menu-item ${
-                    location.pathname === item.path ? "active" : ""
-                  }`}
-                  onClick={() => handleMenuClick(item.id, item.label, item.path)}
+                  className={`nav-menu-item ${pathMatch ? "active" : ""}`}
+                  onClick={() => handleMenuClick(item.id, item.label)}
                 >
                   {item.label}
                 </button>
-              ))}
+              );
+            })}
             </nav>
 
             {/* User Menu */}
