@@ -1,15 +1,67 @@
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../assets/css/tambahAntrian.css";
 import AdminNavbar from "../components/AdminNavbar";
 import Footer from "../components/footer";
+import api from "../api";
+
+// Toast
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const TambahAntrian = () => {
   const navigate = useNavigate();
 
+  const [formData, setFormData] = useState({
+    nama: "",
+    noHp: "",
+    platNomor: "",
+    jenisMobil: "",
+    tanggalServis: "",
+    keterangan: "",
+  });
+
+  const [loading, setLoading] = useState(false);
+
   const handleCancel = () => {
-    document.querySelector("form").reset();
+    setFormData({
+      nama: "",
+      noHp: "",
+      platNomor: "",
+      jenisMobil: "",
+      tanggalServis: "",
+      keterangan: "",
+    });
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const { nama, noHp, platNomor, jenisMobil, tanggalServis } = formData;
+    if (!nama || !noHp || !platNomor || !jenisMobil || !tanggalServis) {
+      toast.warn("⚠️ Semua field wajib diisi!");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      await api.post("/antrian/add", formData);
+      toast.success("✅ Antrian berhasil ditambahkan!");
+
+      setTimeout(() => navigate("/dashboard"), 1500); // delay agar toast sempat tampil
+    } catch (error) {
+      console.error(error);
+      const msg = error.response?.data?.message || "Gagal menambahkan antrian";
+      toast.error("❌ " + msg);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -17,7 +69,6 @@ const TambahAntrian = () => {
       <AdminNavbar />
 
       <div className="container">
-
         <h1 className="title">Tambah Antrian Baru</h1>
         <p className="subtitle">
           Masukkan data pelanggan dan kendaraan untuk mendaftarkan antrian service Toyota
@@ -29,41 +80,77 @@ const TambahAntrian = () => {
             Lengkapi semua data yang diperlukan untuk mendaftarkan antrian service kendaraan
           </p>
 
-          <form>
+          <form onSubmit={handleSubmit}>
             <div className="form-row">
               <div className="form-group">
                 <label>Nama Pelanggan*</label>
-                <input type="text" placeholder="Masukkan nama lengkap" />
+                <input
+                  type="text"
+                  name="nama"
+                  placeholder="Masukkan nama lengkap"
+                  value={formData.nama}
+                  onChange={handleChange}
+                />
               </div>
               <div className="form-group">
                 <label>Nomor Hp*</label>
-                <input type="text" placeholder="08xxxxxxxxxx" />
+                <input
+                  type="text"
+                  name="noHp"
+                  placeholder="08xxxxxxxxxx"
+                  value={formData.noHp}
+                  onChange={handleChange}
+                />
               </div>
             </div>
 
             <div className="form-row">
               <div className="form-group">
                 <label>Plat Nomor*</label>
-                <input type="text" placeholder="B 1234 ABC" />
+                <input
+                  type="text"
+                  name="platNomor"
+                  placeholder="B 1234 ABC"
+                  value={formData.platNomor}
+                  onChange={handleChange}
+                />
               </div>
               <div className="form-group">
                 <label>Jenis Mobil*</label>
-                <input type="text" placeholder="Masukkan jenis mobil (contoh: Toyota Avanza)" />
+                <input
+                  type="text"
+                  name="jenisMobil"
+                  placeholder="Contoh: Toyota Avanza"
+                  value={formData.jenisMobil}
+                  onChange={handleChange}
+                />
               </div>
             </div>
 
             <div className="form-group">
               <label>Tanggal Service*</label>
-              <input type="date" />
+              <input
+                type="date"
+                name="tanggalServis"
+                value={formData.tanggalServis}
+                onChange={handleChange}
+              />
             </div>
 
             <div className="form-group">
               <label>Keterangan</label>
-              <textarea placeholder="Masukkan detail pekerjaan yang akan dilakukan (opsional)...."></textarea>
+              <textarea
+                name="keterangan"
+                placeholder="Detail pekerjaan (opsional)"
+                value={formData.keterangan}
+                onChange={handleChange}
+              ></textarea>
             </div>
 
             <div className="button-group">
-              <button type="submit" className="btn-save">🔒 Simpan Antrian</button>
+              <button type="submit" className="btn-save" disabled={loading}>
+                {loading ? "⏳ Menyimpan..." : "🔒 Simpan Antrian"}
+              </button>
               <button type="button" className="btn-cancel" onClick={handleCancel}>
                 Batal
               </button>
@@ -73,6 +160,7 @@ const TambahAntrian = () => {
       </div>
 
       <Footer />
+      <ToastContainer position="top-right" autoClose={3000} />
     </div>
   );
 };
