@@ -186,3 +186,46 @@ select {
 .save-btn:hover {
   background-color: #1e40af;
 }
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.status-waiting {
+  background-color: #fef9c3;
+  color: #b45309;
+}
+
+.status-done {
+  background-color: #bbf7d0;
+  color: #15803d;
+}
+
+.status-picked {
+  background-color: #e0e7ff;
+  color: #4338ca;
+}
+
+.status-select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  border: 1px solid #d1d5db;
+  background-color: #f9fafb;
+  color: #374151;
+  width: 100%;
+  max-width: 180px;
+  margin-top: 4px;
+}
+
+.status-select:focus {
+  outline: none;
+  border-color: #2563eb;
+  background-color: #fff;
+}

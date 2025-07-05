@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../assets/css/tambahAntrian.css";
 import AdminNavbar from "../components/AdminNavbar";
@@ -14,7 +14,15 @@ import { useQueues } from "../context/QueueContext";
 
 const TambahAntrian = () => {
   const navigate = useNavigate();
-  const { addQueue } = useQueues(); // 🆕 Tambah context
+  const { addQueue } = useQueues();
+
+  // 🛡️ Cek login di awal
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      navigate("/login");
+    }
+  }, [navigate]);
 
   const [formData, setFormData] = useState({
     nama: "",
@@ -55,9 +63,9 @@ const TambahAntrian = () => {
 
     try {
       setLoading(true);
-      const response = await api.post("/antrian/add", formData); // ⬅️ Pastikan API ini return data antrian baru
+      const response = await api.post("/antrian/add", formData);
 
-      addQueue(response.data); // 🆕 Tambahkan ke context
+      addQueue(response.data);
 
       toast.success("✅ Antrian berhasil ditambahkan!");
       setTimeout(() => navigate("/dashboard"), 1000);
@@ -147,7 +155,7 @@ const TambahAntrian = () => {
               <label>Keterangan</label>
               <textarea
                 name="keterangan"
-                placeholder="Detail pekerjaan (opsional)"
+                placeholder="(opsional)"
                 value={formData.keterangan}
                 onChange={handleChange}
               ></textarea>

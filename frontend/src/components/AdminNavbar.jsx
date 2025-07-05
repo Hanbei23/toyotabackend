@@ -284,6 +284,10 @@ const AdminNavbar = ({ onMenuChange }) => {
       // Simulate logout process
       await new Promise((resolve) => setTimeout(resolve, 1500));
 
+      // Hapus token dan user dari localStorage
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+
       // Close modal
       closeModal();
 
@@ -292,6 +296,7 @@ const AdminNavbar = ({ onMenuChange }) => {
         showLogoutSuccess();
       }, 400);
     });
+
 
     // Close on overlay click
     swalContainer
