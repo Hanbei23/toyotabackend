@@ -5,28 +5,22 @@ import Login from "./pages/login";
 import TambahAntrian from "./pages/tambahAntrian";
 import EditAntrian from "./pages/editStatusAntrian";
 import Dashboard from "./pages/dashboard";
+import { QueueProvider } from "./context/QueueContext"; // PASTIKAN path nya
 
 function App() {
   return (
-    <Router>
-      <Routes>
-        {/* Halaman utama */}
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/landingPage" element={<LandingPage />} />
-
-        {/* Halaman login */}
-        <Route path="/login" element={<Login />} />
-
-        {/* Halaman tambah antrian */}
-        <Route path="/tambah-antrian" element={<TambahAntrian />} />
-
-        {/*  Halaman edit antrian */}
-        <Route path="/edit-antrian" element={<EditAntrian />} />
-        
-        {/*  Halaman edit antrian */}
-        <Route path="/dashboard" element={<Dashboard />} />
-      </Routes>
-    </Router>
+    <QueueProvider>
+      <Router>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/landingPage" element={<LandingPage />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/tambah-antrian" element={<TambahAntrian />} />
+          <Route path="/edit-antrian" element={<EditAntrian />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+        </Routes>
+      </Router>
+    </QueueProvider>
   );
 }
 

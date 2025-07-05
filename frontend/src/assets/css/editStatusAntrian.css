@@ -1,107 +1,188 @@
-.edit-antrian-page {
-  background: #f9f9f9;
-  padding: 2rem;
+/* === EDIT STATUS WRAPPER === */
+.edit-status-wrapper {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f9fafb;
   min-height: 100vh;
-  font-family: sans-serif;
-}
-
-.notif-edited {
-  background-color: #e0edff;
-  color: #1d4ed8;
-  padding: 10px 15px;
-  border-radius: 8px;
-  margin-bottom: 20px;
-  font-weight: 500;
-  display: inline-block;
-}
-
-.antrian-list h3 {
-  margin-top: 1rem;
-}
-
-.antrian-card {
-  display: flex;
-  align-items: center;
-  background: #fff;
-  border-radius: 12px;
-  padding: 15px 20px;
-  margin-bottom: 15px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-}
-
-.nomor {
-  background-color: #dc2626;
-  color: white;
-  font-weight: bold;
-  font-size: 1.5rem;
-  width: 50px;
-  height: 50px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: 15px;
-}
-
-.info {
-  flex-grow: 1;
-}
-
-.status-box {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+}
+
+.edit-status-container {
+  flex: 1;
+  max-width: 1000px;
+  margin: 3rem auto;
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.page-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #1e3a8a;
+  margin-bottom: 0.3rem;
+}
+
+.page-subtitle {
+  font-size: 1rem;
+  color: #6b7280;
+  margin-bottom: 2rem;
+}
+
+.alert-box {
+  padding: 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.alert-box.success {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 1px solid #10b981;
+}
+
+.alert-box.info {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #3b82f6;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.2rem;
+}
+
+.section-subtitle {
+  font-size: 0.95rem;
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+}
+
+.queue-card {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.queue-number {
+  background-color: #d32f2f;
+  color: white;
+  font-weight: bold;
+  font-size: 1.1rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+}
+
+.queue-info {
+  flex: 1;
+  min-width: 200px;
+}
+
+.queue-info h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 0.25rem;
+}
+
+.queue-info p {
+  font-size: 0.9rem;
+  color: #4b5563;
+  margin: 0;
+}
+
+.queue-status {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 160px;
 }
 
 .status-label {
-  padding: 5px 10px;
-  border-radius: 12px;
-  font-weight: bold;
-  margin-bottom: 5px;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: white;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  text-align: center;
+  text-transform: uppercase;
+  width: fit-content;
 }
 
 .status-label.menunggu {
   background-color: #facc15;
-  color: #92400e;
+  color: #78350f;
 }
 
 .status-label.selesai {
-  background-color: #4ade80;
-  color: #166534;
+  background-color: #22c55e;
+  color: #065f46;
 }
 
-.status-label["sudah diambil"],
-.status-label.sudah.diambil {
-  background-color: #60a5fa;
+.status-label.sudah-diambil {
+  background-color: #3b82f6;
   color: #1e40af;
 }
 
 select {
-  padding: 5px;
+  padding: 0.5rem;
+  font-size: 0.9rem;
   border-radius: 6px;
-  border: 1px solid #ccc;
+  border: 1px solid #d1d5db;
+  background-color: #f9fafb;
+  font-weight: 500;
+  min-width: 150px;
 }
 
-.actions {
-  margin-top: 30px;
+.button-group {
   display: flex;
-  gap: 15px;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
 }
 
-.btn-cancel {
-  background: white;
-  border: 1px solid black;
-  padding: 10px 20px;
+.cancel-btn,
+.save-btn {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
   border-radius: 8px;
-  cursor: pointer;
-}
-
-.btn-save {
-  background: black;
-  color: white;
   border: none;
-  padding: 10px 20px;
-  border-radius: 8px;
   cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.cancel-btn {
+  background-color: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+.cancel-btn:hover {
+  background-color: #e5e7eb;
+}
+
+.save-btn {
+  background-color: #1e3a8a;
+  color: white;
+}
+
+.save-btn:hover {
+  background-color: #1e40af;
 }

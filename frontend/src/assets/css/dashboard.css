@@ -1,418 +1,181 @@
-/* ===== RESET & BASE ===== */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-  
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif;
-    background-color: #f8fafc;
-    color: #1f2937;
-    line-height: 1.6;
-  }
-  
-  .dashboard-wrapper {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  
-  /* ===== HEADER ===== */
-  .dashboard-header {
-    background-color: white;
-    border-bottom: 1px solid #e5e7eb;
-    padding: 0;
-  }
-  
-  .header-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 24px;
-  }
-  
-  .logo-section {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  
-  .toyota-logo {
-    width: 48px;
-    height: 48px;
-    background-color: #dc2626;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-weight: bold;
-    font-size: 10px;
-  }
-  
-  .header-text h1 {
-    font-size: 18px;
-    font-weight: bold;
-    color: #1f2937;
-    margin-bottom: 2px;
-  }
-  
-  .header-text p {
-    font-size: 12px;
-    color: #6b7280;
-  }
-  
-  .main-nav {
-    display: flex;
-    gap: 8px;
-  }
-  
-  .nav-item {
-    padding: 8px 16px;
-    background: none;
-    border: none;
-    color: #6b7280;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    border-radius: 6px;
-    transition: all 0.2s ease;
-  }
-  
-  .nav-item:hover {
-    background-color: #f3f4f6;
-    color: #1f2937;
-  }
-  
-  .nav-item.active {
-    background-color: #dc2626;
-    color: white;
-  }
-  
-  /* ===== MAIN CONTENT ===== */
-  .dashboard-main {
-    flex: 1;
-    padding: 32px 0;
-  }
-  
-  .dashboard-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-  
-  .dashboard-title {
-    margin-bottom: 32px;
-  }
-  
-  .dashboard-title h1 {
-    font-size: 32px;
-    font-weight: bold;
-    color: #1f2937;
-    margin-bottom: 8px;
-  }
-  
-  .dashboard-title p {
-    font-size: 16px;
-    color: #6b7280;
-  }
-  
-  /* ===== STATISTICS CARDS ===== */
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-    margin-bottom: 48px;
-  }
-  
+/* === DASHBOARD WRAPPER === */
+.dashboard-wrapper {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f4f6fa;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-container {
+  flex: 1;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+}
+
+.dashboard-title h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 0.25rem;
+}
+
+.dashboard-title p {
+  font-size: 1rem;
+  color: #6b7280;
+  margin-bottom: 2rem;
+}
+
+/* === STATISTICS BOXES === */
+.dashboard-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 200px;
+  background: white;
+  border-radius: 12px;
+  padding: 1.2rem 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 0.95rem;
+  color: #374151;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.stat-value.total {
+  color: #1e3a8a;
+}
+
+.stat-value.waiting {
+  color: #b45309;
+}
+
+.stat-value.selesai {
+  color: #15803d;
+}
+
+.stat-value.diambil {
+  color: #1d4ed8;
+}
+
+/* === SECTION TITLE === */
+.section-heading {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #1f2937;
+}
+
+.queue-subtitle {
+  font-size: 0.95rem;
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+}
+
+/* === QUEUE CARDS === */
+.queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.queue-card {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  padding: 1.2rem 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.queue-id {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: white;
+  background-color: #dc2626;
+  padding: 1rem;
+  border-radius: 10px;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.queue-data {
+  flex: 1;
+  min-width: 220px;
+  font-size: 0.95rem;
+  color: #374151;
+  line-height: 1.5;
+}
+
+.queue-name {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #1f2937;
+}
+
+.badge {
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 0.6rem 1rem;
+  border-radius: 9999px;
+  text-transform: capitalize;
+  min-width: 120px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.badge.menunggu {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.badge.selesai {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.badge.sudah-diambil {
+  background-color: #dbeafe;
+  color: #1e3a8a;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
   .stat-card {
-    background: white;
-    border-radius: 12px;
-    padding: 24px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    border: 1px solid #e5e7eb;
+    flex: 1 1 100%;
   }
-  
-  .stat-label {
-    font-size: 14px;
-    color: #6b7280;
-    margin-bottom: 8px;
-    font-weight: 500;
-  }
-  
-  .stat-number {
-    font-size: 36px;
-    font-weight: bold;
-    line-height: 1;
-  }
-  
-  .stat-card.blue .stat-number {
-    color: #2563eb;
-  }
-  
-  .stat-card.orange .stat-number {
-    color: #d97706;
-  }
-  
-  .stat-card.green .stat-number {
-    color: #059669;
-  }
-  
-  /* ===== QUEUE SECTION ===== */
-  .queue-section {
-    background: white;
-    border-radius: 12px;
-    padding: 32px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    border: 1px solid #e5e7eb;
-  }
-  
-  .queue-header {
-    margin-bottom: 32px;
-  }
-  
-  .queue-header h2 {
-    font-size: 24px;
-    font-weight: bold;
-    color: #1f2937;
-    margin-bottom: 8px;
-  }
-  
-  .queue-header p {
-    font-size: 16px;
-    color: #6b7280;
-  }
-  
-  .queue-list {
-    display: flex;
+
+  .queue-card {
     flex-direction: column;
-    gap: 24px;
-  }
-  
-  .queue-item {
-    display: flex;
-    gap: 20px;
-    padding: 20px 0;
-    border-bottom: 1px solid #f3f4f6;
-  }
-  
-  .queue-item:last-child {
-    border-bottom: none;
-  }
-  
-  .queue-number {
-    width: 48px;
-    height: 48px;
-    background-color: #dc2626;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-weight: bold;
-    font-size: 18px;
-    flex-shrink: 0;
-  }
-  
-  .queue-content {
-    flex: 1;
-  }
-  
-  .queue-main-info {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
-  }
-  
-  .queue-name {
-    font-size: 20px;
-    font-weight: bold;
-    color: #1f2937;
-  }
-  
-  .queue-status-badge {
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
-  }
-  
-  .queue-status-badge.blue {
-    background-color: #dbeafe;
-    color: #1d4ed8;
-  }
-  
-  .queue-status-badge.green {
-    background-color: #d1fae5;
-    color: #065f46;
-  }
-  
-  .queue-status-badge.orange {
-    background-color: #fef3c7;
-    color: #92400e;
-  }
-  
-  .queue-details {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-  }
-  
-  .queue-detail-item {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  
-  .detail-label {
-    font-size: 11px;
-    color: #9ca3af;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  
-  .detail-value {
-    font-size: 14px;
-    color: #1f2937;
-    font-weight: 600;
-  }
-  
-  .detail-value.status-blue {
-    color: #1d4ed8;
-  }
-  
-  .detail-value.status-green {
-    color: #065f46;
-  }
-  
-  .detail-value.status-orange {
-    color: #92400e;
-  }
-  
-  /* ===== FOOTER ===== */
-  .dashboard-footer {
-    background-color: #1f2937;
-    color: white;
-    margin-top: auto;
-  }
-  
-  .footer-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 48px 24px 24px;
-  }
-  
-  .footer-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 48px;
-    margin-bottom: 32px;
-  }
-  
-  .footer-section h3 {
-    font-size: 16px;
-    font-weight: 600;
-    margin-bottom: 16px;
-    color: white;
-  }
-  
-  .footer-section ul {
-    list-style: none;
-  }
-  
-  .footer-section li {
-    margin-bottom: 8px;
-    color: #d1d5db;
-    font-size: 14px;
-  }
-  
-  .contact-info {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  
-  .contact-item {
-    display: flex;
     align-items: flex-start;
-    gap: 8px;
-    color: #d1d5db;
-    font-size: 14px;
   }
-  
-  .footer-bottom {
-    border-top: 1px solid #374151;
-    padding-top: 24px;
-    text-align: center;
+
+  .queue-id,
+  .queue-data,
+  .badge {
+    width: 100%;
+    text-align: left;
   }
-  
-  .footer-bottom p {
-    color: #9ca3af;
-    font-size: 14px;
-  }
-  
-  /* ===== RESPONSIVE ===== */
-  @media (max-width: 1024px) {
-    .stats-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  
-    .queue-details {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  
-  @media (max-width: 768px) {
-    .header-container {
-      flex-direction: column;
-      gap: 16px;
-      align-items: flex-start;
-    }
-  
-    .main-nav {
-      flex-wrap: wrap;
-    }
-  
-    .stats-grid {
-      grid-template-columns: 1fr;
-    }
-  
-    .queue-details {
-      grid-template-columns: 1fr;
-    }
-  
-    .queue-main-info {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-    }
-  
-    .footer-grid {
-      grid-template-columns: 1fr;
-      gap: 32px;
-    }
-  
-    .dashboard-container,
-    .header-container,
-    .footer-container {
-      padding-left: 16px;
-      padding-right: 16px;
-    }
-  }
-  
-  @media (max-width: 480px) {
-    .queue-item {
-      flex-direction: column;
-      gap: 16px;
-    }
-  
-    .queue-number {
-      align-self: flex-start;
-    }
-  }
-  
+}

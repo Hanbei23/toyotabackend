@@ -1,208 +1,72 @@
-"use client";
-
-import { useState } from "react";
-import "../assets/css/dashboard.css";
+import { useQueues } from "../context/QueueContext";
 import AdminNavbar from "../components/AdminNavbar";
 import Footer from "../components/footer";
+import "../assets/css/dashboard.css";
+import { BarChart, Users, CheckCircle, Clock } from "lucide-react";
 
 const Dashboard = () => {
-  const [activeMenu, setActiveMenu] = useState("Dashboard");
+  const { queues } = useQueues();
 
-  // Mock data for queue statistics
   const stats = {
-    totalAntrian: 3,
-    menunggu: 1,
-    selesai: 1,
-    sudahDiambil: 1,
+    totalAntrian: queues.length,
+    menunggu: queues.filter((q) => q.status === "Menunggu").length,
+    selesai: queues.filter((q) => q.status === "Selesai").length,
+    sudahDiambil: queues.filter((q) => q.status === "Sudah Diambil").length,
   };
-
-  // Mock data for queue list
-  const queueList = [
-    {
-      id: 1,
-      name: "Deifanneo Putra",
-      phone: "091234567890",
-      plate: "B 1234 ABC",
-      status: "Sudah Diambil",
-      statusColor: "blue",
-    },
-    {
-      id: 2,
-      name: "Pandu Arga",
-      phone: "090987654321",
-      plate: "B 4321 ABC",
-      status: "Selesai",
-      statusColor: "green",
-    },
-    {
-      id: 3,
-      name: "Rafli Firmansyah",
-      phone: "081234567890",
-      plate: "B 2143 ABC",
-      status: "Menunggu",
-      statusColor: "orange",
-    },
-  ];
 
   return (
     <div className="dashboard-wrapper">
-      {/* Header */}
-      <AdminNavbar
-        activeMenu={activeMenu}
-        onMenuChange={(menuId, menuLabel) => setActiveMenu(menuLabel)}
-      />
+      <AdminNavbar activeMenu="Dashboard" />
 
-      {/* Main Content */}
-      <main className="dashboard-main">
-        <div className="dashboard-container">
-          {/* Title Section */}
-          <div className="dashboard-title">
-            <h1>Dashboard Antrian</h1>
-            <p>Monitoring real-time antrian service Toyota hari ini</p>
+      <main className="dashboard-container">
+        <div className="dashboard-title">
+          <h1>Dashboard Antrian</h1>
+          <p>Monitoring real-time antrian service Toyota hari ini</p>
+        </div>
+
+        <div className="dashboard-stats">
+          <div className="stat-card">
+            <span className="stat-label">Total Antrian</span>
+            <span className="stat-value total">{stats.totalAntrian}</span>
           </div>
-
-          {/* Statistics Cards */}
-          <div className="stats-grid">
-            <div className="stat-card blue">
-              <div className="stat-content">
-                <div className="stat-label">Total Antrian</div>
-                <div className="stat-number">{stats.totalAntrian}</div>
-              </div>
-            </div>
-            <div className="stat-card orange">
-              <div className="stat-content">
-                <div className="stat-label">Menunggu</div>
-                <div className="stat-number">{stats.menunggu}</div>
-              </div>
-            </div>
-            <div className="stat-card green">
-              <div className="stat-content">
-                <div className="stat-label">Selesai</div>
-                <div className="stat-number">{stats.selesai}</div>
-              </div>
-            </div>
-            <div className="stat-card blue">
-              <div className="stat-content">
-                <div className="stat-label">Sudah Diambil</div>
-                <div className="stat-number">{stats.sudahDiambil}</div>
-              </div>
-            </div>
+          <div className="stat-card">
+            <span className="stat-label">Menunggu</span>
+            <span className="stat-value waiting">{stats.menunggu}</span>
           </div>
-
-          {/* Queue List Section */}
-          <div className="queue-section">
-            <div className="queue-header">
-              <h2>Semua Antrian Hari Ini</h2>
-              <p>
-                Daftar lengkap antrian dengan status menunggu, selesai, dan
-                sudah diambil
-              </p>
-            </div>
-
-            <div className="queue-list">
-              {queueList.map((queue) => (
-                <div key={queue.id} className="queue-item">
-                  <div className="queue-number">
-                    <span>{queue.id}</span>
-                  </div>
-                  <div className="queue-content">
-                    <div className="queue-main-info">
-                      <h3 className="queue-name">{queue.name.split(" ")[0]}</h3>
-                      <div
-                        className={`queue-status-badge ${queue.statusColor}`}
-                      >
-                        {queue.status}
-                      </div>
-                    </div>
-                    <div className="queue-details">
-                      <div className="queue-detail-item">
-                        <span className="detail-label">NAMA</span>
-                        <span className="detail-value">{queue.name}</span>
-                      </div>
-                      <div className="queue-detail-item">
-                        <span className="detail-label">NOMOR HP</span>
-                        <span className="detail-value">{queue.phone}</span>
-                      </div>
-                      <div className="queue-detail-item">
-                        <span className="detail-label">PLAT NOMOR</span>
-                        <span className="detail-value">{queue.plate}</span>
-                      </div>
-                      <div className="queue-detail-item">
-                        <span className="detail-label">STATUS</span>
-                        <span
-                          className={`detail-value status-${queue.statusColor}`}
-                        >
-                          {queue.status}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
+          <div className="stat-card">
+            <span className="stat-label">Selesai</span>
+            <span className="stat-value selesai">{stats.selesai}</span>
           </div>
+          <div className="stat-card">
+            <span className="stat-label">Sudah Diambil</span>
+            <span className="stat-value diambil">{stats.sudahDiambil}</span>
+          </div>
+        </div>
+
+        <div className="queue-list">
+          <h2 className="section-heading">Semua Antrian Hari Ini</h2>
+          <p className="queue-subtitle">
+            Daftar lengkap antrian dengan status menunggu, selesai, dan sudah diambil
+          </p>
+
+          {queues.map((queue, index) => (
+            <div className="queue-card" key={queue.id}>
+              <div className="queue-id">{index + 1}</div>
+              <div className="queue-data">
+                <strong className="queue-name">{queue.name}</strong>
+                <p>Nama: {queue.name}</p>
+                <p>Nomor HP: {queue.phone}</p>
+                <p>Plat Nomor: {queue.plate}</p>
+              </div>
+              <div className={`badge ${queue.status.toLowerCase().replace(/\s/g, "-")}`}>
+                {queue.status}
+              </div>
+            </div>
+          ))}
         </div>
       </main>
 
-      {/* Footer */}
-      <Footer className="dashboard-footer">
-        <div className="footer-container">
-          <div className="footer-grid">
-            {/* Layanan */}
-            <div className="footer-section">
-              <h3>Layanan</h3>
-              <ul>
-                <li>Layanan Ekspres</li>
-                <li>Perawatan Terjadwal</li>
-                <li>Perbaikan Garansi</li>
-                <li>Suku Cadang & Aksesoris</li>
-              </ul>
-            </div>
-
-            {/* Dukungan */}
-            <div className="footer-section">
-              <h3>Dukungan</h3>
-              <ul>
-                <li>Status Antrian</li>
-                <li>Riwayat Layanan</li>
-                <li>Pemesanan Janji Temu</li>
-                <li>Dukungan Pelanggan</li>
-              </ul>
-            </div>
-
-            {/* Kontak */}
-            <div className="footer-section">
-              <h3>Kontak</h3>
-              <div className="contact-info">
-                <div className="contact-item">
-                  <span>📞</span>
-                  <span>(021) 5512730 TOYOTA-1</span>
-                </div>
-                <div className="contact-item">
-                  <span>📧</span>
-                  <span>tunas.toyota.tangerang</span>
-                </div>
-                <div className="contact-item">
-                  <span>📍</span>
-                  <span>
-                    Jl. Raya Merdeka No.8, RT.001/
-                    <br />
-                    RW.002, Cimone Jaya, Kec.
-                    <br />
-                    Karawaci, Kota Tangerang, Banten
-                    <br />
-                    15114
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="footer-bottom">
-            <p>© 2025 Toyota Service. Hak cipta dilindungi.</p>
-          </div>
-        </div>
-      </Footer>
+      <Footer />
     </div>
   );
 };
