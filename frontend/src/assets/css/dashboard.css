@@ -14,6 +14,7 @@
   padding: 1.5rem;
 }
 
+/* === TITLE === */
 .dashboard-title h1 {
   font-size: 1.8rem;
   font-weight: 700;
@@ -27,123 +28,130 @@
   margin-bottom: 2rem;
 }
 
-/* === STATISTICS BOXES === */
-.dashboard-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  margin-bottom: 2rem;
-}
-
-.stat-card {
-  flex: 1;
-  min-width: 200px;
-  background: white;
-  border-radius: 12px;
-  padding: 1.2rem 1rem;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-  text-align: center;
-}
-
-.stat-label {
-  font-size: 0.95rem;
-  color: #374151;
-  display: block;
-  margin-bottom: 0.4rem;
-}
-
-.stat-value {
-  font-size: 1.8rem;
-  font-weight: bold;
-}
-
-.stat-value.total {
-  color: #1e3a8a;
-}
-
-.stat-value.waiting {
-  color: #b45309;
-}
-
-.stat-value.selesai {
-  color: #15803d;
-}
-
-.stat-value.diambil {
-  color: #1d4ed8;
-}
-
-/* === SECTION TITLE === */
-.section-heading {
+.section-title {
   font-size: 1.5rem;
   font-weight: 600;
-  margin-bottom: 0.5rem;
-  color: #1f2937;
+  margin-bottom: 0.25rem;
+  color: #111827;
 }
 
-.queue-subtitle {
+.dashboard-sub {
   font-size: 0.95rem;
   color: #6b7280;
   margin-bottom: 1.5rem;
 }
 
-/* === QUEUE CARDS === */
+/* === STATS BOX === */
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 220px;
+  background-color: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-card .label {
+  font-size: 0.95rem;
+  color: #4b5563;
+}
+
+.stat-card .value {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #1e3a8a;
+}
+
+.stat-card.sky {
+  border-left: 5px solid #0ea5e9;
+  background-color: #e0f2fe;
+}
+
+.stat-card.orange {
+  border-left: 5px solid #f97316;
+  background-color: #fff7ed;
+}
+
+.stat-card.green {
+  border-left: 5px solid #22c55e;
+  background-color: #ecfdf5;
+}
+
+.stat-card.blue {
+  border-left: 5px solid #3b82f6;
+  background-color: #dbeafe;
+}
+
+/* === QUEUE LIST === */
 .queue-list {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
+/* === QUEUE ITEM === */
 .queue-card {
   display: flex;
   align-items: center;
   background-color: white;
-  padding: 1.2rem 1.5rem;
-  border-radius: 10px;
+  padding: 1.5rem;
+  border-radius: 12px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
 }
 
+/* === NUMBER BADGE === */
 .queue-id {
   font-size: 1.2rem;
   font-weight: bold;
   color: white;
   background-color: #dc2626;
-  padding: 1rem;
-  border-radius: 10px;
-  width: 50px;
-  height: 50px;
+  padding: 1.2rem 1.5rem;
+  border-radius: 0.75rem;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 }
 
+/* === QUEUE TEXT DATA === */
 .queue-data {
   flex: 1;
   min-width: 220px;
   font-size: 0.95rem;
   color: #374151;
-  line-height: 1.5;
 }
 
-.queue-name {
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  color: #1f2937;
+.queue-data strong {
+  font-size: 1.1rem;
+  color: #111827;
 }
 
+/* === BADGES === */
 .badge {
-  font-size: 0.8rem;
-  font-weight: bold;
-  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
   border-radius: 9999px;
-  text-transform: capitalize;
-  min-width: 120px;
   text-align: center;
-  white-space: nowrap;
+  min-width: 120px;
+  text-transform: capitalize;
 }
 
 .badge.menunggu {
@@ -158,7 +166,7 @@
 
 .badge.sudah-diambil {
   background-color: #dbeafe;
-  color: #1e3a8a;
+  color: #1e40af;
 }
 
 /* === RESPONSIVE === */
@@ -179,3 +187,5 @@
     text-align: left;
   }
 }
+
+

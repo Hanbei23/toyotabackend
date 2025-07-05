@@ -27,8 +27,23 @@ export const QueueProvider = ({ children }) => {
     },
   ]);
 
+  // ✅ Tambahkan fungsi addQueue untuk menyimpan data baru
+  const addQueue = (newQueue) => {
+    const nextId = queues.length > 0 ? Math.max(...queues.map((q) => q.id)) + 1 : 1;
+
+    const formattedQueue = {
+      id: nextId,
+      name: newQueue.nama,              // 🔁 ambil dari formData.nama
+      phone: newQueue.noHp,             // 🔁 ambil dari formData.noHp
+      plate: newQueue.platNomor,        // 🔁 ambil dari formData.platNomor
+      status: "Menunggu",               // default status
+    };
+
+    setQueues((prev) => [...prev, formattedQueue]);
+  };
+
   return (
-    <QueueContext.Provider value={{ queues, setQueues }}>
+    <QueueContext.Provider value={{ queues, setQueues, addQueue }}>
       {children}
     </QueueContext.Provider>
   );

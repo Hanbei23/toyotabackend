@@ -9,8 +9,12 @@ import api from "../api";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+// Context
+import { useQueues } from "../context/QueueContext";
+
 const TambahAntrian = () => {
   const navigate = useNavigate();
+  const { addQueue } = useQueues(); // 🆕 Tambah context
 
   const [formData, setFormData] = useState({
     nama: "",
@@ -51,10 +55,12 @@ const TambahAntrian = () => {
 
     try {
       setLoading(true);
-      await api.post("/antrian/add", formData);
-      toast.success("✅ Antrian berhasil ditambahkan!");
+      const response = await api.post("/antrian/add", formData); // ⬅️ Pastikan API ini return data antrian baru
 
-      setTimeout(() => navigate("/dashboard"), 1500); // delay agar toast sempat tampil
+      addQueue(response.data); // 🆕 Tambahkan ke context
+
+      toast.success("✅ Antrian berhasil ditambahkan!");
+      setTimeout(() => navigate("/dashboard"), 1000);
     } catch (error) {
       console.error(error);
       const msg = error.response?.data?.message || "Gagal menambahkan antrian";
