@@ -1,0 +1,107 @@
+.edit-antrian-page {
+  background: #f9f9f9;
+  padding: 2rem;
+  min-height: 100vh;
+  font-family: sans-serif;
+}
+
+.notif-edited {
+  background-color: #e0edff;
+  color: #1d4ed8;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.antrian-list h3 {
+  margin-top: 1rem;
+}
+
+.antrian-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.nomor {
+  background-color: #dc2626;
+  color: white;
+  font-weight: bold;
+  font-size: 1.5rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+}
+
+.info {
+  flex-grow: 1;
+}
+
+.status-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.status-label {
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-weight: bold;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+}
+
+.status-label.menunggu {
+  background-color: #facc15;
+  color: #92400e;
+}
+
+.status-label.selesai {
+  background-color: #4ade80;
+  color: #166534;
+}
+
+.status-label["sudah diambil"],
+.status-label.sudah.diambil {
+  background-color: #60a5fa;
+  color: #1e40af;
+}
+
+select {
+  padding: 5px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.actions {
+  margin-top: 30px;
+  display: flex;
+  gap: 15px;
+}
+
+.btn-cancel {
+  background: white;
+  border: 1px solid black;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-save {
+  background: black;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}

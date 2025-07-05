@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import LandingPage from "./pages/landingPage";
 import Login from "./pages/login";
 import TambahAntrian from "./pages/tambahAntrian";
-import EditAntrian from "./pages/editAntrian";
+import EditAntrian from "./pages/editStatusAntrian";
 import Dashboard from "./pages/dashboard";
 
 function App() {
