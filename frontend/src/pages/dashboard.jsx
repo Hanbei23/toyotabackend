@@ -1,16 +1,76 @@
-import { useQueues } from "../context/QueueContext";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import AdminNavbar from "../components/AdminNavbar";
 import Footer from "../components/footer";
+import api from "../api";
 import "../assets/css/dashboard.css";
 
 const Dashboard = () => {
-  const { queues, setQueues } = useQueues();
+  const navigate = useNavigate();
+  const [isAuthenticated, setIsAuthenticated] = useState(null);
+  const [queues, setQueues] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [stats, setStats] = useState({
+    totalAntrian: 0,
+    menunggu: 0,
+    selesai: 0,
+    sudahDiambil: 0,
+  });
 
-  const stats = {
-    totalAntrian: queues.length,
-    menunggu: queues.filter((q) => q.status === "Menunggu").length,
-    selesai: queues.filter((q) => q.status === "Selesai").length,
-    sudahDiambil: queues.filter((q) => q.status === "Sudah Diambil").length,
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      setIsAuthenticated(false);
+      navigate("/login");
+      return;
+    }
+    setIsAuthenticated(true);
+  }, [navigate]);
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+
+    const fetchAntrian = async () => {
+      try {
+        const response = await api.get("/antrian/now");
+        const { data, summary, total } = response.data;
+
+        const mapped = data.map((item) => ({
+          id: item.nomorAntrian,
+          name: item.nama,
+          phone: item.noHp,
+          plate: item.platNomor,
+          status: mapStatus(item.status),
+        }));
+
+        setQueues(mapped);
+        setStats({
+          totalAntrian: total,
+          menunggu: summary.menunggu,
+          selesai: summary.selesai,
+          sudahDiambil: summary.sudahDiambil,
+        });
+      } catch (error) {
+        console.error("Gagal memuat antrian:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchAntrian();
+  }, [isAuthenticated]);
+
+  const mapStatus = (status) => {
+    switch (status) {
+      case "menunggu":
+        return "Menunggu";
+      case "selesai":
+        return "Selesai";
+      case "sudah diambil":
+        return "Sudah Diambil";
+      default:
+        return status;
+    }
   };
 
   const handleDelete = (id) => {
@@ -20,15 +80,31 @@ const Dashboard = () => {
     }
   };
 
+  if (isAuthenticated === null) {
+    return <div className="dashboard-wrapper"><p>⏳ Memeriksa autentikasi...</p></div>;
+  }
+
+  if (isAuthenticated === false) {
+    return null;
+  }
+
+  if (loading) {
+    return (
+      <div className="dashboard-wrapper">
+        <AdminNavbar activeMenu="Dashboard" />
+        <main className="dashboard-container">
+          <p>⏳ Memuat data antrian...</p>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
   return (
     <div className="dashboard-wrapper">
       <AdminNavbar activeMenu="Dashboard" />
-
       <main className="dashboard-container">
-        <div className="dashboard-title">
-          <h1>Dashboard Antrian</h1>
-          <p>Monitoring real-time antrian service Toyota hari ini</p>
-        </div>
+        <h1>Dashboard Antrian</h1>
 
         <div className="stats-row">
           <div className="stat-card sky">
@@ -49,36 +125,26 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <h2 className="section-title">Semua Antrian Hari Ini</h2>
-        <p className="dashboard-sub">
-          Daftar lengkap antrian dengan status menunggu, selesai, dan sudah diambil
-        </p>
-
         <div className="queue-list">
           {queues.map((queue) => (
             <div className="queue-card" key={queue.id}>
               <div className="queue-id">{queue.id}</div>
-
               <div className="queue-data">
-                <strong>{queue.name || "Tanpa Nama"}</strong>
-                <p>Nama: {queue.name || "-"}</p>
-                <p>Nomor HP: {queue.phone || "-"}</p>
-                <p>Plat Nomor: {queue.plate || "-"}</p>
+                <strong>{queue.name}</strong>
+                <p>Nomor HP: {queue.phone}</p>
+                <p>Plat Nomor: {queue.plate}</p>
               </div>
-
-              <div
-                className={`badge ${
-                  queue.status.toLowerCase().replace(/\s/g, "-")
-                }`}
-              >
+              <div className={`badge ${queue.status.toLowerCase().replace(/\s/g, "-")}`}>
                 {queue.status}
               </div>
-
-                        </div>
+              <button className="btn-delete" onClick={() => handleDelete(queue.id)}>
+                Hapus
+              </button>
+            </div>
           ))}
+          {queues.length === 0 && <p>Tidak ada antrian hari ini.</p>}
         </div>
       </main>
-
       <Footer />
     </div>
   );
