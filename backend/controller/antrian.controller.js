@@ -126,3 +126,50 @@ export const getAntrianByNomor = async (req, res) => {
     });
   }
 };
+
+export const getAntrianHariIni = async (req, res) => {
+  try {
+    const today = moment().startOf("day").toDate();
+    const endOfToday = moment().endOf("day").toDate();
+    const { status } = req.query;
+
+    // Filter berdasarkan tanggal (dan status jika diberikan)
+    const filter = {
+      tanggalServis: { $gte: today, $lte: endOfToday }
+    };
+    if (status) {
+      filter.status = status;
+    }
+
+    // Ambil data antrian hari ini, hanya field tertentu
+    const antrianHariIni = await Antrian.find(filter)
+      .sort({ nomorAntrian: 1 })
+      .select("nama nomorAntrian noHp status platNomor");
+
+    // Hitung total tiap status
+    const [menunggu, selesai, sudahDiambil] = await Promise.all([
+      Antrian.countDocuments({ tanggalServis: { $gte: today, $lte: endOfToday }, status: "menunggu" }),
+      Antrian.countDocuments({ tanggalServis: { $gte: today, $lte: endOfToday }, status: "selesai" }),
+      Antrian.countDocuments({ tanggalServis: { $gte: today, $lte: endOfToday }, status: "sudah diambil" }),
+    ]);
+
+    return res.status(200).json({
+      message: "Daftar antrian untuk hari ini",
+      filterStatus: status || "semua",
+      total: antrianHariIni.length,
+      summary: {
+        menunggu,
+        selesai,
+        sudahDiambil,
+      },
+      data: antrianHariIni
+    });
+
+  } catch (error) {
+    console.error("Error getAntrianHariIni:", error);
+    return res.status(500).json({
+      message: "Terjadi kesalahan server",
+      error: error.message
+    });
+  }
+};
