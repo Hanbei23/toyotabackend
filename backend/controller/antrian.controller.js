@@ -173,3 +173,112 @@ export const getAntrianHariIni = async (req, res) => {
     });
   }
 };
+
+export const hapusAntrian = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const antrian = await Antrian.findById(id);
+    if (!antrian) {
+      return res.status(404).json({ message: "Data antrian tidak ditemukan" });
+    }
+
+    await Antrian.findByIdAndDelete(id);
+
+    return res.status(200).json({
+      message: "Data antrian berhasil dihapus",
+      data: {
+        id: antrian._id,
+        nama: antrian.nama,
+        nomorAntrian: antrian.nomorAntrian,
+        tanggalServis: antrian.tanggalServis,
+      },
+    });
+  } catch (error) {
+    console.error("Error hapusAntrian:", error);
+    return res.status(500).json({
+      message: "Terjadi kesalahan pada server",
+      error: error.message,
+    });
+  }
+};
+
+export const getAntrianByTanggal = async (req, res) => {
+  try {
+    const { tanggal } = req.query;
+
+    if (!tanggal) {
+      return res.status(400).json({
+        message: "Tanggal wajib diisi dalam format Date (ISO string)"
+      });
+    }
+
+    const parsedDate = new Date(tanggal);
+    if (isNaN(parsedDate.getTime())) {
+      return res.status(400).json({ message: "Format tanggal tidak valid" });
+    }
+
+    const startOfDay = moment(parsedDate).startOf("day").toDate();
+    const endOfDay = moment(parsedDate).endOf("day").toDate();
+
+    const antrian = await Antrian.find({
+      tanggalServis: { $gte: startOfDay, $lte: endOfDay }
+    })
+      .sort({ nomorAntrian: 1 })
+      .select("nama nomorAntrian noHp status platNomor");
+
+    return res.status(200).json({
+      message: `Daftar antrian untuk tanggal ${moment(parsedDate).format("YYYY-MM-DD")}`,
+      total: antrian.length,
+      data: antrian
+    });
+
+  } catch (error) {
+    console.error("Error getAntrianByTanggal:", error);
+    return res.status(500).json({
+      message: "Terjadi kesalahan server",
+      error: error.message
+    });
+  }
+};
+
+export const editStatusById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { status } = req.body;
+
+    // Validasi status
+    if (!status || !['menunggu', 'selesai', 'sudah diambil'].includes(status)) {
+      return res.status(400).json({ message: "Status tidak valid" });
+    }
+
+    // Cari antrian berdasarkan ID
+    const antrian = await Antrian.findById(id);
+    if (!antrian) {
+      return res.status(404).json({ message: "Data antrian tidak ditemukan" });
+    }
+
+    // Update status
+    antrian.status = status;
+    await antrian.save();
+
+    return res.status(200).json({
+      message: "Status antrian berhasil diperbarui",
+      data: {
+        id: antrian._id,
+        nama: antrian.nama,
+        nomorAntrian: antrian.nomorAntrian,
+        platNomor: antrian.platNomor,
+        status: antrian.status,
+        tanggalServis: antrian.tanggalServis,
+      }
+    });
+
+  } catch (error) {
+    console.error("Error editStatusById:", error);
+    return res.status(500).json({
+      message: "Terjadi kesalahan server",
+      error: error.message
+    });
+  }
+};
