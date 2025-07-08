@@ -9,11 +9,18 @@ export const tambahAntrian = async (req, res) => {
       platNomor,
       jenisMobil,
       tanggalServis,
-      keterangan = ""
+      keterangan = "",
+      lokasi = "Tunas Toyota Cimone",
+      oli
     } = req.body;
 
-    if (!nama || !noHp || !platNomor || !jenisMobil || !tanggalServis) {
-      return res.status(400).json({ message: "Semua field wajib diisi!" });
+    if (!nama || !noHp || !platNomor || !jenisMobil || !tanggalServis || !oli) {
+      return res.status(400).json({ message: "Semua field wajib diisi termasuk jenis oli!" });
+    }
+
+    const validOli = ['synthetic', 'full synthtic', 'gold'];
+    if (!validOli.includes(oli)) {
+      return res.status(400).json({ message: "Jenis oli tidak valid!" });
     }
 
     const servisDate = moment(tanggalServis).startOf("day").toDate();
@@ -29,12 +36,13 @@ export const tambahAntrian = async (req, res) => {
     const antrianBaru = new Antrian({
       nama,
       noHp,
-      platNomor,
+      platNomor: platNomor.toUpperCase(),
       jenisMobil,
       tanggalServis: servisDate,
       keterangan,
       nomorAntrian,
-      userId: req.user._id
+      lokasi,
+      oli
     });
 
     await antrianBaru.save();

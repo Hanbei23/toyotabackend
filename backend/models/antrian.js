@@ -53,6 +53,10 @@ const antrianSchema = new mongoose.Schema({
         default: 'Tunas Toyota Cimone',
         trim: true,
     },
+    oli: {
+        type : String,
+        enum: ['synthetic', 'full synthtic', 'gold']
+    },
 }, { timestamps: true });
 
 
