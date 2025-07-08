@@ -163,7 +163,7 @@ const TambahAntrian = () => {
 
             <div className="button-group">
               <button type="submit" className="btn-save" disabled={loading}>
-                {loading ? "⏳ Menyimpan..." : "🔒 Simpan Antrian"}
+                {loading ? "⏳ Menyimpan..." : " Simpan Antrian"}
               </button>
               <button type="button" className="btn-cancel" onClick={handleCancel}>
                 Batal

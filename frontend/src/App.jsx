@@ -5,6 +5,7 @@ import Login from "./pages/login";
 import TambahAntrian from "./pages/tambahAntrian";
 import EditAntrian from "./pages/editStatusAntrian";
 import Dashboard from "./pages/dashboard";
+import CariAntrian from "./pages/antrianPages";
 import { QueueProvider } from "./context/QueueContext"; // PASTIKAN path nya
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
           <Route path="/tambah-antrian" element={<TambahAntrian />} />
           <Route path="/edit-antrian" element={<EditAntrian />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/cari-antrian" element={<CariAntrian />} />
         </Routes>
       </Router>
     </QueueProvider>
