@@ -49,8 +49,8 @@ const LandingPage = () => {
           </button>
         </div>
         <div className="hero-button-container">
-          <button className="hero-btn" onClick={() => scrollToSection("layanan")}>
-            Cari Antrian
+          <button className="signin-btn" onClick={() => navigate("/antrianPages")}>
+          Cari Antrian
           </button>
         </div>
       </section>
@@ -96,7 +96,8 @@ const LandingPage = () => {
         <div className="container-fluid">
           <h2 className="text-center">Keunggulan Service Tunas Toyota</h2>
           <p className="text-center">
-            Dapatkan layanan dengan standar internasional dari teknisi terbaik kami.
+            Dapatkan layanan dengan standar internasional dari teknisi terbaik
+            kami.
           </p>
           <div className="keunggulan-grid">
             <div className="image-container">
@@ -138,7 +139,8 @@ const LandingPage = () => {
         <div className="container-fluid">
           <h2>Siap Merasakan Keunggulan Layanan?</h2>
           <p>
-            Booking dengan cepat dan mudah melalui sistem online kami atau kunjungi langsung dealer terdekat Anda.
+            Booking dengan cepat dan mudah melalui sistem online kami atau
+            kunjungi langsung dealer terdekat Anda.
           </p>
           <div className="cta-buttons">
             <button

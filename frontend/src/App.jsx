@@ -5,8 +5,9 @@ import Login from "./pages/login";
 import TambahAntrian from "./pages/tambahAntrian";
 import EditAntrian from "./pages/editStatusAntrian";
 import Dashboard from "./pages/dashboard";
-import CariAntrian from "./pages/antrianPages";
-import { QueueProvider } from "./context/QueueContext"; // PASTIKAN path nya
+import AntrianPages from "./pages/antrianPages";
+import Display from "./pages/display"; // <-- Tambahkan ini
+import { QueueProvider } from "./context/QueueContext";
 
 function App() {
   return (
@@ -19,7 +20,8 @@ function App() {
           <Route path="/tambah-antrian" element={<TambahAntrian />} />
           <Route path="/edit-antrian" element={<EditAntrian />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/cari-antrian" element={<CariAntrian />} />
+          <Route path="/antrianPages" element={<AntrianPages />} />
+          <Route path="/display" element={<Display />} /> {/* Tambahkan ini */}
         </Routes>
       </Router>
     </QueueProvider>

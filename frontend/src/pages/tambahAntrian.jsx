@@ -16,7 +16,6 @@ const TambahAntrian = () => {
   const navigate = useNavigate();
   const { addQueue } = useQueues();
 
-  // 🛡️ Cek login di awal
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (!token) {
@@ -31,6 +30,7 @@ const TambahAntrian = () => {
     jenisMobil: "",
     tanggalServis: "",
     keterangan: "",
+    jenisOli: "", // ✅ field baru
   });
 
   const [loading, setLoading] = useState(false);
@@ -43,6 +43,7 @@ const TambahAntrian = () => {
       jenisMobil: "",
       tanggalServis: "",
       keterangan: "",
+      jenisOli: "",
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -54,9 +55,17 @@ const TambahAntrian = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const { nama, noHp, platNomor, jenisMobil, tanggalServis, jenisOli } =
+      formData;
 
-    const { nama, noHp, platNomor, jenisMobil, tanggalServis } = formData;
-    if (!nama || !noHp || !platNomor || !jenisMobil || !tanggalServis) {
+    if (
+      !nama ||
+      !noHp ||
+      !platNomor ||
+      !jenisMobil ||
+      !tanggalServis ||
+      !jenisOli
+    ) {
       toast.warn("⚠️ Semua field wajib diisi!");
       return;
     }
@@ -64,9 +73,7 @@ const TambahAntrian = () => {
     try {
       setLoading(true);
       const response = await api.post("/antrian/add", formData);
-
       addQueue(response.data);
-
       toast.success("✅ Antrian berhasil ditambahkan!");
       setTimeout(() => navigate("/dashboard"), 1000);
     } catch (error) {
@@ -85,13 +92,15 @@ const TambahAntrian = () => {
       <div className="container">
         <h1 className="title">Tambah Antrian Baru</h1>
         <p className="subtitle">
-          Masukkan data pelanggan dan kendaraan untuk mendaftarkan antrian service Toyota
+          Masukkan data pelanggan dan kendaraan untuk mendaftarkan antrian
+          service Toyota
         </p>
 
         <div className="form-card">
           <h2 className="form-title">Formulir Pendaftaran Antrian</h2>
           <p className="form-subtitle">
-            Lengkapi semua data yang diperlukan untuk mendaftarkan antrian service kendaraan
+            Lengkapi semua data yang diperlukan untuk mendaftarkan antrian
+            service kendaraan
           </p>
 
           <form onSubmit={handleSubmit}>
@@ -141,14 +150,34 @@ const TambahAntrian = () => {
               </div>
             </div>
 
-            <div className="form-group">
-              <label>Tanggal Service*</label>
-              <input
-                type="date"
-                name="tanggalServis"
-                value={formData.tanggalServis}
-                onChange={handleChange}
-              />
+            <div className="form-row">
+              <div className="form-group">
+                <label>Jenis Oli*</label>
+                <select
+                  name="jenisOli"
+                  value={formData.jenisOli}
+                  onChange={handleChange}
+                  className="input-field"
+                >
+                  <option value="">-- Pilih Jenis Oli --</option>
+                  <option value="gold">🟨 Gold (Premium)</option>
+                  <option value="synthetic">⚪ Synthetic (Standar)</option>
+                  <option value="full-synthetic">
+                    🟩 Full Synthetic (Optimal)
+                  </option>
+                </select>
+              </div>
+
+              <div className="form-group">
+                <label>Tanggal Servis*</label>
+                <input
+                  type="date"
+                  name="tanggalServis"
+                  value={formData.tanggalServis}
+                  onChange={handleChange}
+                  className="input-field"
+                />
+              </div>
             </div>
 
             <div className="form-group">
@@ -158,6 +187,7 @@ const TambahAntrian = () => {
                 placeholder="(opsional)"
                 value={formData.keterangan}
                 onChange={handleChange}
+                className="textarea-field"
               ></textarea>
             </div>
 
@@ -165,7 +195,11 @@ const TambahAntrian = () => {
               <button type="submit" className="btn-save" disabled={loading}>
                 {loading ? "⏳ Menyimpan..." : " Simpan Antrian"}
               </button>
-              <button type="button" className="btn-cancel" onClick={handleCancel}>
+              <button
+                type="button"
+                className="btn-cancel"
+                onClick={handleCancel}
+              >
                 Batal
               </button>
             </div>
