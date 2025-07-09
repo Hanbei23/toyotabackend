@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import Footer from "../components/footer";
 import api from "../api"; // pastikan path-nya sesuai struktur folder
-import "../assets/css/antrianPages.css";
+import "../assets/css/antrianPages.css"; // tetap import CSS antrian
 
 const AntrianPages = () => {
   const [queueNumber, setQueueNumber] = useState("");
@@ -25,7 +25,7 @@ const AntrianPages = () => {
 
     setIsLoading(true);
     setSearchResult(null);
-    setErrorMessage(""); // Bersihkan error sebelumnya
+    setErrorMessage("");
 
     try {
       const response = await api.get(
@@ -54,15 +54,13 @@ const AntrianPages = () => {
   };
 
   const handleDisplayQueue = () => {
-    alert("Membuka display antrian...");
-    // Bisa redirect ke halaman display antrian jika tersedia
+    window.open("/display", "_blank");
   };
 
   return (
-    <div className="page-wrapper">
-      {/* Navbar */}
-      <nav className="navbar antrian-navbar">
-        <div className="navbar-container">
+    <div className="antrian-wrapper">
+      <nav className="antrian-navbar">
+        <div className="antrian-navbar-container">
           <img
             src="https://logos-world.net/wp-content/uploads/2020/04/Toyota-Logo.png"
             alt="Toyota Logo"
@@ -74,137 +72,79 @@ const AntrianPages = () => {
         </div>
       </nav>
 
-      {/* Main Content */}
-      <main className="container">
-        <div className="main-content">
-          {/* Title Section */}
-          <div className="title-section">
-            <h1 className="main-title">Cari Status Antrian</h1>
-            <p className="subtitle">
-              Masukkan nomor antrian untuk melihat antrian layanan Toyota Anda
-            </p>
+      <main className="antrian-container">
+        <div className="antrian-main-content">
+          <div className="antrian-title">
+            <h1>Cari Status Antrian</h1>
+            <p>Masukkan nomor antrian untuk melihat layanan Toyota Anda</p>
           </div>
 
-          {/* Display Card */}
-          <div className="queue-display-card">
-            <div className="queue-display-content">
-              <div className="queue-display-info">
-                <h2>Lihat Display Antrian</h2>
-                <p>Monitor antrian real-time seperti di service center</p>
-              </div>
-              <button onClick={handleDisplayQueue} className="display-button">
-                Buka Display
-              </button>
+          <div className="antrian-display-card">
+            <div className="antrian-display-content">
+              <h2>Lihat Display Antrian</h2>
+              <p>Monitor antrian real-time seperti di service center</p>
+              <button onClick={handleDisplayQueue}>Buka Display</button>
             </div>
           </div>
 
-          {/* Search Section */}
-          <div className="section">
+          <div className="antrian-search-section">
             <h2>Cari Antrian Anda</h2>
-            <p>
-              Masukkan nomor antrian yang terdaftar untuk melihat status antrian
-            </p>
-            <div
-              style={{
-                display: "flex",
-                gap: "10px",
-                marginTop: 10,
-                flexWrap: "wrap",
-              }}
-            >
+            <div className="antrian-input-row">
               <input
-                className="input"
-                placeholder="Masukkan nomor antrian (contoh: A-2025-001)"
+                placeholder="Nomor antrian (contoh: A-2025-001)"
                 value={queueNumber}
                 onChange={(e) => setQueueNumber(e.target.value)}
                 disabled={isLoading}
               />
               <input
-                className="input"
                 type="date"
                 value={queueDate}
                 onChange={(e) => setQueueDate(e.target.value)}
                 disabled={isLoading}
               />
-              <button
-                className={`button ${isLoading ? "loading" : ""}`}
-                onClick={handleSearch}
-                disabled={isLoading}
-              >
-                {isLoading ? (
-                  <>
-                    <span className="spinner"></span>
-                    Mencari...
-                  </>
-                ) : (
-                  "Cari"
-                )}
+              <button onClick={handleSearch} disabled={isLoading}>
+                {isLoading ? "Mencari..." : "Cari"}
               </button>
             </div>
-
-            {/* Error Message */}
-            {errorMessage && (
-              <div className="alert-box">
-                <span className="alert-icon">⚠️</span>
-                <span className="alert-message">{errorMessage}</span>
-              </div>
-            )}
+            {errorMessage && <p className="antrian-error">{errorMessage}</p>}
           </div>
 
-          {/* Result Section */}
           {searchResult && (
-            <div className="result-section">
-              <div className="result-header">
-                <h2 className="result-title">Antrian Ditemukan</h2>
-                <span className={`result-status ${searchResult.status.toLowerCase()}`}>
-                  {searchResult.status}
-                </span>
+            <div className="antrian-result-section">
+              <h2>Antrian Ditemukan</h2>
+              <div className="antrian-result-item">
+                <span>Nomor:</span>
+                <span>{searchResult.queueNumber}</span>
               </div>
-              <div className="result-content">
-                <div className="result-item">
-                  <span className="result-label">Nomor Antrian:</span>
-                  <span className="result-value">{searchResult.queueNumber}</span>
-                </div>
-                <div className="result-item">
-                  <span className="result-label">Plat Nomor:</span>
-                  <span className="result-value">{searchResult.platNomor}</span>
-                </div>
-                <div className="result-item">
-                  <span className="result-label">Lokasi:</span>
-                  <span className="result-value">{searchResult.lokasi}</span>
-                </div>
-                <div className="result-item">
-                  <span className="result-label">Status:</span>
-                  <span className="result-value status-waiting">
-                    {searchResult.status}
-                  </span>
-                </div>
-                <div className="result-item">
-                  <span className="result-label">Tanggal:</span>
-                  <span className="result-value">{searchResult.tanggal}</span>
-                </div>
+              <div className="antrian-result-item">
+                <span>Plat Nomor:</span>
+                <span>{searchResult.platNomor}</span>
+              </div>
+              <div className="antrian-result-item">
+                <span>Lokasi:</span>
+                <span>{searchResult.lokasi}</span>
+              </div>
+              <div className="antrian-result-item">
+                <span>Status:</span>
+                <span>{searchResult.status}</span>
+              </div>
+              <div className="antrian-result-item">
+                <span>Tanggal:</span>
+                <span>{searchResult.tanggal}</span>
               </div>
             </div>
           )}
 
-          {/* Help Section */}
-          <div className="help-card">
-            <div className="help-content">
-              <h3 className="help-title">Butuh Bantuan ?</h3>
-              <p className="help-description">
-                Jika Anda tidak dapat menemukan antrian atau mengalami masalah,
-                hubungi customer service kami
-              </p>
-              <button className="help-button">
-                <span>📞</span>
-                Telepon (021) 5512730 TOYOTA-1
-              </button>
-            </div>
+          <div className="antrian-help-section">
+            <h3>Butuh Bantuan?</h3>
+            <p>
+              Jika tidak dapat menemukan antrian atau mengalami kendala, hubungi customer service kami.
+            </p>
+            <button>📞 Telepon (021) 5512730 TOYOTA-1</button>
           </div>
         </div>
       </main>
 
-      {/* Footer */}
       <Footer />
     </div>
   );
