@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Footer from "../components/footer";
 import api from "../api"; // pastikan path-nya sesuai struktur folder
 import "../assets/css/antrianPages.css"; // tetap import CSS antrian
@@ -12,6 +12,7 @@ const AntrianPages = () => {
   const [searchResult, setSearchResult] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const navigate = useNavigate();
 
   const handleSearch = async () => {
     if (!queueNumber.trim()) {
@@ -83,7 +84,9 @@ const AntrianPages = () => {
             <div className="antrian-display-content">
               <h2>Lihat Display Antrian</h2>
               <p>Monitor antrian real-time seperti di service center</p>
-              <button onClick={handleDisplayQueue}>Buka Display</button>
+          <button className="signin-btn" onClick={() => navigate("/display")}>
+            Buka Display
+          </button>
             </div>
           </div>
 
