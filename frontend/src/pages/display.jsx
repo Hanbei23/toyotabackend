@@ -1,44 +1,51 @@
+"use client";
+
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../assets/css/display.css";
-
 const Display = () => {
-  const navigate = useNavigate();
-  const [currentQueue, setCurrentQueue] = useState(1); // Tambahkan ini!
+  const router = useNavigate();
+  const [currentQueue, setCurrentQueue] = useState(1);
   const [rotationSpeed, setRotationSpeed] = useState(3);
   const [queueData, setQueueData] = useState({
     1: {
       status: "PROCESS",
+      plateNumber: "B 1847 KLM",
       color: "white",
       oil: "gold",
       startTime: Date.now(),
     },
     2: {
       status: "FINISH",
+      plateNumber: "D 2956 XYZ",
       color: "white",
       oil: "green",
       startTime: Date.now() - 300000,
     },
     3: {
       status: "PROCESS",
+      plateNumber: "F 3721 ABC",
       color: "white",
       oil: "gray",
       startTime: Date.now() - 180000,
     },
     4: {
       status: "TAKEN",
+      plateNumber: "AA 4638 DE",
       color: "white",
       oil: "gray",
       startTime: Date.now() - 600000,
     },
     5: {
       status: "PROCESS",
+      plateNumber: "B 5492 FGH",
       color: "white",
       oil: "green",
       startTime: Date.now() - 120000,
     },
     6: {
-      status: "PROCESS",
+      status: "FINISH",
+      plateNumber: "L 6183 IJK",
       color: "white",
       oil: "gold",
       startTime: Date.now() - 90000,
@@ -46,23 +53,9 @@ const Display = () => {
   });
   const [currentTime, setCurrentTime] = useState(new Date());
   const [showSettings, setShowSettings] = useState(false);
-
-  // Replace this section:
-  // const youtubeVideos = [
-  //   "dQw4w9WgXcQ", // Rick Roll
-  //   "9bZkp7q19f0", // Gangnam Style
-  //   "kJQP7kiw5Fk", // Despacito
-  //   "fJ9rUzIMcZQ", // Bohemian Rhapsody
-  //   "hTWKbfoikeg", // Smells Like Teen Spirit
-  //   "YQHsXMglC9A", // Hello - Adele
-  //   "CevxZvSJLk8", // Katy Perry - Roar
-  //   "JGwWNGJdvx8", // Shape of You
-  // ]
-
-  // const [currentVideoId, setCurrentVideoId] = useState(youtubeVideos[0])
-
-  // With this:
-  const [videoUrl, setVideoUrl] = useState(""); // Will be set with provided URL
+  const [showVideoInput, setShowVideoInput] = useState(false);
+  const [videoUrl, setVideoUrl] = useState("");
+  const [tempVideoUrl, setTempVideoUrl] = useState("");
   const [isVideoReady, setIsVideoReady] = useState(false);
 
   // Update current time every second
@@ -73,93 +66,101 @@ const Display = () => {
     return () => clearInterval(timer);
   }, []);
 
-  // Auto-rotate queue based on rotation speed
+  // Check for overdue cars every 30 seconds and update colors - ALL STATUSES
   useEffect(() => {
-    const queueTimer = setInterval(() => {
-      setCurrentQueue((prev) => (prev >= 6 ? 1 : prev + 1));
-    }, rotationSpeed * 1000);
-
-    return () => clearInterval(queueTimer);
-  }, [rotationSpeed]);
-
-  // Check for overtime cars (5+ minutes)
-  useEffect(() => {
-    const overtimeTimer = setInterval(() => {
+    const overdueTimer = setInterval(() => {
       const now = Date.now();
-      setQueueData((prev) => {
-        const updated = { ...prev };
-        Object.keys(updated).forEach((key) => {
-          const queue = updated[key];
+      const FIVE_MINUTES = 5 * 60 * 1000; // 5 minutes in milliseconds
+
+      setQueueData((prevData) => {
+        const updatedData = { ...prevData };
+        let hasChanges = false;
+
+        Object.keys(updatedData).forEach((queueNum) => {
+          const queue = updatedData[queueNum];
+          const elapsedTime = now - queue.startTime;
+
+          // Check ALL statuses: PROCESS, FINISH, and TAKEN
           if (
-            queue.status === "PROCESS" &&
-            now - queue.startTime >= 5 * 60 * 1000
+            queue.status === "PROCESS" ||
+            queue.status === "FINISH" ||
+            queue.status === "TAKEN"
           ) {
-            updated[key] = { ...queue, color: "red" };
+            // If more than 5 minutes have passed and car is still white, change to red
+            if (elapsedTime >= FIVE_MINUTES && queue.color === "white") {
+              updatedData[queueNum] = {
+                ...queue,
+                color: "red",
+              };
+              hasChanges = true;
+
+              // Different console messages for different statuses
+              const statusMessages = {
+                PROCESS: "🚨 OVERDUE PROCESSING",
+                FINISH: "🚨 OVERDUE PICKUP",
+                TAKEN: "🚨 OVERDUE COLLECTION",
+              };
+
+              console.log(
+                `${statusMessages[queue.status]} - Queue ${queueNum} (${
+                  queue.plateNumber
+                }) overdue! Changed to RED after ${Math.floor(
+                  elapsedTime / 60000
+                )} minutes`
+              );
+            }
           }
         });
-        return updated;
-      });
-    }, 1000);
 
-    return () => clearInterval(overtimeTimer);
+        return hasChanges ? updatedData : prevData;
+      });
+    }, 30000); // Check every 30 seconds
+
+    return () => clearInterval(overdueTimer);
   }, []);
 
-  // Remove this useEffect:
-  // useEffect(() => {
-  //   const videoTimer = setInterval(() => {
-  //     const randomIndex = Math.floor(Math.random() * youtubeVideos.length)
-  //     setCurrentVideoId(youtubeVideos[randomIndex])
-  //   }, 30000)
-
-  //   return () => clearInterval(videoTimer)
-  // }, [])
-
-  // Add this function instead:
-  const setVideoFromUrl = (url) => {
-    setVideoUrl(url);
-    setIsVideoReady(true);
-  };
+  // Sequential queue rotation
+  useEffect(() => {
+    const queueTimer = setInterval(() => {
+      setCurrentQueue((prev) => {
+        return prev >= 6 ? 1 : prev + 1;
+      });
+    }, rotationSpeed * 1000);
+    return () => clearInterval(queueTimer);
+  }, [rotationSpeed]);
 
   // Get oil color based on type
   const getOilColor = (type) => {
     switch (type) {
       case "gold":
-        return "#FFD700";
+        return "#D4AF37";
       case "green":
-        return "#22c55e";
+        return "#16A34A";
       case "gray":
-        return "#6b7280";
+        return "#6B7280";
       default:
-        return "#FFD700";
+        return "#D4AF37";
     }
   };
 
-  // Get section background color based on status
-  const getSectionColor = (status) => {
-    switch (status) {
-      case "FINISH":
-        return "section-green"; // Green
-      case "PROCESS":
-        return "section-blue"; // Blue
-      case "TAKEN":
-        return "section-yellow"; // Yellow
-      default:
-        return "section-blue";
+  // Get car color based on queue data
+  const getCarColor = (queueColor, isMainDisplay = false) => {
+    if (queueColor === "red") {
+      return isMainDisplay
+        ? "rgba(239, 68, 68, 0.95)"
+        : "rgba(239, 68, 68, 0.9)"; // Red color
     }
+    return isMainDisplay ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.9)"; // White color
   };
 
-  // Get status indicator color
-  const getStatusColor = (status) => {
-    switch (status) {
-      case "FINISH":
-        return "green";
-      case "PROCESS":
-        return "blue";
-      case "TAKEN":
-        return "yellow";
-      default:
-        return "blue";
-    }
+  // Get overdue message based on status
+  const getOverdueMessage = (status) => {
+    const messages = {
+      PROCESS: "⚠️ OVERDUE PROCESSING",
+      FINISH: "⚠️ OVERDUE PICKUP",
+      TAKEN: "⚠️ OVERDUE COLLECTION",
+    };
+    return messages[status] || "⚠️ OVERDUE";
   };
 
   // Format time
@@ -172,37 +173,320 @@ const Display = () => {
     });
   };
 
-  // Handle back to queue menu
+  // Handle back to queue search
   const handleBackToQueue = () => {
-    router.push("/antrian");
+    router.push("/cariAntrian");
   };
 
-  // Replace handleChangeVideo function:
-  const handleChangeVideo = () => {
-    // This will be used to refresh/reload the current video
-    if (videoUrl) {
-      setIsVideoReady(false);
-      setTimeout(() => {
-        setIsVideoReady(true);
-      }, 100);
+  // Handle video URL change
+  const handleVideoChange = () => {
+    if (tempVideoUrl.trim()) {
+      setVideoUrl(tempVideoUrl);
+      setIsVideoReady(true);
+      setShowVideoInput(false);
+      setTempVideoUrl("");
     }
   };
 
-  // Add function to set video URL (can be called from outside)
-  const updateVideoUrl = (newUrl) => {
-    setVideoFromUrl(newUrl);
+  // Admin function to manually reset car color (for testing/admin control)
+  const resetCarColor = (queueNum) => {
+    setQueueData((prevData) => ({
+      ...prevData,
+      [queueNum]: {
+        ...prevData[queueNum],
+        color: "white",
+        startTime: Date.now(), // Reset timer
+      },
+    }));
   };
 
-  // Expose function globally for external access
-  useEffect(() => {
-    window.updateDisplayVideo = updateVideoUrl;
-    return () => {
-      delete window.updateDisplayVideo;
+  // Admin function to manually set car to red (for testing/admin control)
+  const setCarToRed = (queueNum) => {
+    setQueueData((prevData) => ({
+      ...prevData,
+      [queueNum]: {
+        ...prevData[queueNum],
+        color: "red",
+      },
+    }));
+  };
+
+  // Get dynamic main section color based on current queue
+  const getMainSectionClass = (queueNum) => {
+    const classes = {
+      1: "main-section-slate",
+      2: "main-section-emerald",
+      3: "main-section-blue",
+      4: "main-section-red",
+      5: "main-section-indigo",
+      6: "main-section-amber",
     };
-  }, []);
+    return classes[queueNum] || "main-section-slate";
+  };
+
+  // Generate random license plates
+  const generateRandomPlate = () => {
+    const letters = ["B", "D", "F", "AA", "L", "N", "T", "AG", "AD"];
+    const randomLetter = letters[Math.floor(Math.random() * letters.length)];
+    const randomNumber = Math.floor(Math.random() * 9000) + 1000;
+    const suffixes = [
+      "ABC",
+      "XYZ",
+      "KLM",
+      "DEF",
+      "GHI",
+      "JKL",
+      "MNO",
+      "PQR",
+      "STU",
+    ];
+    const randomSuffix = suffixes[Math.floor(Math.random() * suffixes.length)];
+    return `${randomLetter} ${randomNumber} ${randomSuffix}`;
+  };
+
+  // Professional Oil Drop Component
+  const ProfessionalOilDrop = ({
+    oilType = "gold",
+    size = "large",
+    queueId,
+  }) => {
+    const isLarge = size === "large";
+    const width = isLarge ? 40 : 16;
+    const height = isLarge ? 52 : 21;
+
+    return (
+      <svg
+        width={width}
+        height={height}
+        viewBox={`0 0 ${width} ${height}`}
+        className="oil-drop"
+      >
+        <defs>
+          <linearGradient
+            id={`oilGradient-${queueId}`}
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%"
+          >
+            <stop
+              offset="0%"
+              stopColor={getOilColor(oilType)}
+              stopOpacity="1"
+            />
+            <stop
+              offset="100%"
+              stopColor={getOilColor(oilType)}
+              stopOpacity="0.85"
+            />
+          </linearGradient>
+          <radialGradient id={`oilShine-${queueId}`} cx="35%" cy="30%" r="30%">
+            <stop offset="0%" stopColor="rgba(255,255,255,0.4)" />
+            <stop offset="100%" stopColor="rgba(255,255,255,0)" />
+          </radialGradient>
+        </defs>
+
+        <path
+          d={
+            isLarge
+              ? "M20 6 C26 12, 32 22, 32 32 C32 41, 26.5 46, 20 46 C13.5 46, 8 41, 8 32 C8 22, 14 12, 20 6 Z"
+              : "M8 2.5 C10.5 5, 13 9, 13 13 C13 16.5, 10.75 18.5, 8 18.5 C5.25 18.5, 3 16.5, 3 13 C3 9, 5.5 5, 8 2.5 Z"
+          }
+          fill={`url(#oilGradient-${queueId})`}
+        />
+
+        <ellipse
+          cx={isLarge ? "22" : "9"}
+          cy={isLarge ? "18" : "7"}
+          rx={isLarge ? "3" : "1.25"}
+          ry={isLarge ? "4" : "1.5"}
+          fill={`url(#oilShine-${queueId})`}
+        />
+      </svg>
+    );
+  };
+
+  // Professional Car Component with dynamic color support
+  const ProfessionalCarIcon = ({
+    size = "large",
+    fillColor = "#374151",
+    queueData = null,
+    isMainDisplay = false,
+  }) => {
+    const isLarge = size === "large";
+    const viewBox = isLarge ? "0 0 180 108" : "0 0 80 48";
+    const className = isLarge ? "car-icon-large" : "car-icon-small";
+
+    // Use dynamic color if queueData is provided
+    const actualFillColor = queueData
+      ? getCarColor(queueData.color, isMainDisplay)
+      : fillColor;
+
+    // Add pulsing effect for red cars
+    const shouldPulse = queueData && queueData.color === "red";
+
+    return (
+      <svg
+        viewBox={viewBox}
+        className={`${className} ${shouldPulse ? "car-overdue" : ""}`}
+      >
+        <defs>
+          <linearGradient
+            id={`carBodyGradient-${size}-${queueData?.color || "default"}`}
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%"
+          >
+            <stop offset="0%" stopColor={actualFillColor} />
+            <stop offset="100%" stopColor={actualFillColor} stopOpacity="0.9" />
+          </linearGradient>
+          <linearGradient
+            id={`windowGradient-${size}`}
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%"
+          >
+            <stop offset="0%" stopColor="rgba(255,255,255,0.1)" />
+            <stop offset="100%" stopColor="rgba(255,255,255,0.05)" />
+          </linearGradient>
+        </defs>
+
+        <path
+          d={
+            isLarge
+              ? "M 36 58 L 144 58 L 140 76 L 40 76 Z"
+              : "M 16 26 L 64 26 L 62 34 L 18 34 Z"
+          }
+          fill={`url(#carBodyGradient-${size}-${
+            queueData?.color || "default"
+          })`}
+          stroke="rgba(0,0,0,0.1)"
+          strokeWidth="0.5"
+        />
+
+        <path
+          d={
+            isLarge
+              ? "M 50 58 L 130 58 L 121 40 L 59 40 Z"
+              : "M 22 26 L 58 26 L 54 18 L 26 18 Z"
+          }
+          fill={`url(#carBodyGradient-${size}-${
+            queueData?.color || "default"
+          })`}
+          stroke="rgba(0,0,0,0.1)"
+          strokeWidth="0.5"
+        />
+
+        <path
+          d={
+            isLarge
+              ? "M 54 56 L 126 56 L 119 43 L 61 43 Z"
+              : "M 24 25 L 56 25 L 53 19 L 27 19 Z"
+          }
+          fill={`url(#windowGradient-${size})`}
+          stroke="rgba(0,0,0,0.05)"
+          strokeWidth="0.5"
+        />
+
+        <circle
+          cx={isLarge ? "59" : "26"}
+          cy={isLarge ? "76" : "34"}
+          r={isLarge ? "7" : "3"}
+          fill="#2D3748"
+        />
+        <circle
+          cx={isLarge ? "121" : "54"}
+          cy={isLarge ? "76" : "34"}
+          r={isLarge ? "7" : "3"}
+          fill="#2D3748"
+        />
+        <circle
+          cx={isLarge ? "59" : "26"}
+          cy={isLarge ? "76" : "34"}
+          r={isLarge ? "4.5" : "2"}
+          fill="#4A5568"
+        />
+        <circle
+          cx={isLarge ? "121" : "54"}
+          cy={isLarge ? "76" : "34"}
+          r={isLarge ? "4.5" : "2"}
+          fill="#4A5568"
+        />
+
+        <circle
+          cx={isLarge ? "144" : "64"}
+          cy={isLarge ? "63" : "28"}
+          r={isLarge ? "3.5" : "1.5"}
+          fill="rgba(255,255,255,0.9)"
+        />
+        <circle
+          cx={isLarge ? "144" : "64"}
+          cy={isLarge ? "71" : "32"}
+          r={isLarge ? "3.5" : "1.5"}
+          fill="rgba(255,255,255,0.9)"
+        />
+
+        <rect
+          x={isLarge ? "140" : "62"}
+          y={isLarge ? "65" : "29"}
+          width={isLarge ? "4" : "2"}
+          height={isLarge ? "4" : "2"}
+          fill={actualFillColor}
+          opacity="0.8"
+        />
+      </svg>
+    );
+  };
 
   // Get current queue data
   const currentQueueData = queueData[currentQueue];
+
+  // Get other queues for bottom display
+  const getOtherQueues = () => {
+    const allQueues = [1, 2, 3, 4, 5, 6];
+    return allQueues.filter((num) => num !== currentQueue);
+  };
+
+  // Get bottom card class based on status and number
+  const getBottomCardClass = (num, status) => {
+    const baseClass = "bottom-card";
+    switch (status) {
+      case "FINISH":
+        return `${baseClass} card-emerald`;
+      case "PROCESS":
+        if (num === 2) return `${baseClass} card-slate`;
+        else if (num === 5) return `${baseClass} card-blue`;
+        else if (num === 6) return `${baseClass} card-amber`;
+        else return `${baseClass} card-indigo`;
+      case "TAKEN":
+        return `${baseClass} card-red`;
+      default:
+        return `${baseClass} card-slate`;
+    }
+  };
+
+  // Randomize license plates periodically
+  useEffect(() => {
+    const plateTimer = setInterval(() => {
+      setQueueData((prev) => {
+        const updated = { ...prev };
+        const keysToUpdate = Object.keys(updated)
+          .sort(() => 0.5 - Math.random())
+          .slice(0, Math.floor(Math.random() * 2) + 1);
+        keysToUpdate.forEach((key) => {
+          updated[key] = {
+            ...updated[key],
+            plateNumber: generateRandomPlate(),
+          };
+        });
+        return updated;
+      });
+    }, 15000);
+
+    return () => clearInterval(plateTimer);
+  }, []);
 
   return (
     <div className="display-container">
@@ -210,19 +494,17 @@ const Display = () => {
       <div className="header">
         <div className="header-left">
           <div className="toyota-logo">
-            <div className="toyota-oval-outer">
-              <div className="toyota-oval-inner">
-                <div className="toyota-symbol">
-                  <div className="toyota-ring-outer"></div>
-                  <div className="toyota-ring-inner"></div>
-                  <div className="toyota-ring-center"></div>
-                </div>
+            <div className="toyota-oval">
+              <div className="toyota-rings">
+                <div className="ring ring-1"></div>
+                <div className="ring ring-2"></div>
+                <div className="ring ring-3"></div>
               </div>
             </div>
           </div>
           <div className="header-text">
-            <div className="service-center">TOYOTA SERVICE CENTER</div>
-            <div className="digital-system">Sistem Antrian Digital</div>
+            <div className="service-center-title">TOYOTA SERVICE CENTER</div>
+            <div className="digital-system-subtitle">Digital Queue System</div>
           </div>
         </div>
         <div className="header-right">
@@ -233,433 +515,158 @@ const Display = () => {
 
       {/* Main Content */}
       <div className="main-content">
-        {/* Large Process Section */}
-        <div className="main-section">
+        {/* Left Section - Current Queue */}
+        <div className={`main-section ${getMainSectionClass(currentQueue)}`}>
           <div className="queue-number">{currentQueue}</div>
 
           <div className="main-center">
-            <div className="car-container">
-              <svg
-                viewBox="0 0 240 160"
-                className={`car-svg-main ${
-                  currentQueueData.color === "red" ? "overtime" : ""
-                }`}
-              >
-                {/* Car shadow */}
-                <ellipse
-                  cx="120"
-                  cy="145"
-                  rx="85"
-                  ry="8"
-                  fill="rgba(0,0,0,0.1)"
-                />
-
-                {/* Main car body */}
-                <path
-                  d="M 60 100 L 180 100 L 175 130 L 65 130 Z"
-                  fill={currentQueueData.color}
-                />
-
-                {/* Car roof/windshield */}
-                <path
-                  d="M 75 100 L 165 100 L 155 70 L 85 70 Z"
-                  fill={currentQueueData.color}
-                />
-
-                {/* Windshield glass with holographic effect */}
-                <path
-                  d="M 80 95 L 160 95 L 152 75 L 88 75 Z"
-                  fill="url(#windshieldGradient)"
-                  stroke="rgba(139, 92, 246, 0.5)"
-                  strokeWidth="1"
-                />
-
-                {/* Gradient definitions */}
-                <defs>
-                  <linearGradient
-                    id="windshieldGradient"
-                    x1="0%"
-                    y1="0%"
-                    x2="100%"
-                    y2="100%"
-                  >
-                    <stop offset="0%" stopColor="rgba(139, 92, 246, 0.2)" />
-                    <stop offset="50%" stopColor="rgba(139, 92, 246, 0.1)" />
-                    <stop offset="100%" stopColor="rgba(139, 92, 246, 0.3)" />
-                  </linearGradient>
-                  <radialGradient
-                    id="headlightGradient"
-                    cx="50%"
-                    cy="50%"
-                    r="50%"
-                  >
-                    <stop offset="0%" stopColor="rgba(255,255,255,1)" />
-                    <stop offset="70%" stopColor="rgba(255,255,255,0.8)" />
-                    <stop offset="100%" stopColor="rgba(255,255,255,0.4)" />
-                  </radialGradient>
-                </defs>
-
-                {/* Front grille */}
-                <rect
-                  x="175"
-                  y="105"
-                  width="8"
-                  height="20"
-                  rx="2"
-                  fill={currentQueueData.color}
-                />
-
-                {/* Headlights with glow effect */}
-                <circle
-                  cx="85"
-                  cy="115"
-                  r="8"
-                  fill={currentQueueData.color}
-                  stroke="rgba(0,0,0,0.1)"
-                  strokeWidth="1"
-                />
-                <circle
-                  cx="155"
-                  cy="115"
-                  r="8"
-                  fill={currentQueueData.color}
-                  stroke="rgba(0,0,0,0.1)"
-                  strokeWidth="1"
-                />
-                <circle cx="85" cy="115" r="5" fill="url(#headlightGradient)" />
-                <circle
-                  cx="155"
-                  cy="115"
-                  r="5"
-                  fill="url(#headlightGradient)"
-                />
-
-                {/* Wheels with premium design */}
-                <circle cx="90" cy="130" r="12" fill="#1a1a1a" />
-                <circle cx="150" cy="130" r="12" fill="#1a1a1a" />
-                <circle cx="90" cy="130" r="8" fill="#333" />
-                <circle cx="150" cy="130" r="8" fill="#333" />
-                <circle cx="90" cy="130" r="4" fill="#666" />
-                <circle cx="150" cy="130" r="4" fill="#666" />
-                <circle cx="90" cy="130" r="2" fill="#999" />
-                <circle cx="150" cy="130" r="2" fill="#999" />
-
-                {/* Car details and reflections */}
-                <rect
-                  x="95"
-                  y="108"
-                  width="50"
-                  height="2"
-                  rx="1"
-                  fill="rgba(0,0,0,0.1)"
-                />
-                <rect
-                  x="100"
-                  y="112"
-                  width="40"
-                  height="1"
-                  rx="0.5"
-                  fill="rgba(0,0,0,0.1)"
-                />
-
-                {/* Side mirror */}
-                <ellipse
-                  cx="75"
-                  cy="95"
-                  rx="3"
-                  ry="2"
-                  fill={currentQueueData.color}
-                />
-                <ellipse
-                  cx="165"
-                  cy="95"
-                  rx="3"
-                  ry="2"
-                  fill={currentQueueData.color}
-                />
-              </svg>
+            <div className="license-plate">
+              <div className="plate-text">{currentQueueData.plateNumber}</div>
             </div>
-            <div className="process-label">{currentQueueData.status}</div>
-            <div className="elapsed-time">
-              {Math.floor((Date.now() - currentQueueData.startTime) / 60000)}{" "}
-              menit
+
+            <div className="car-container">
+              <ProfessionalCarIcon
+                size="large"
+                queueData={currentQueueData}
+                isMainDisplay={true}
+              />
+            </div>
+
+            <div className="status-text">
+              {currentQueueData.status}
+              {currentQueueData.color === "red" && (
+                <div className="overdue-indicator">
+                  {getOverdueMessage(currentQueueData.status)}
+                </div>
+              )}
             </div>
           </div>
 
-          <div className="oil-container">
-            <svg viewBox="0 0 80 100" className="oil-svg-main">
-              {/* Oil container shadow */}
-              <ellipse cx="45" cy="92" rx="20" ry="3" fill="rgba(0,0,0,0.1)" />
-
-              {/* Gradient definitions for oil */}
-              <defs>
-                <linearGradient
-                  id="oilGradient"
-                  x1="0%"
-                  y1="0%"
-                  x2="100%"
-                  y2="0%"
-                >
-                  <stop
-                    offset="0%"
-                    stopColor={getOilColor(currentQueueData.oil)}
-                  />
-                  <stop
-                    offset="50%"
-                    stopColor={getOilColor(currentQueueData.oil)}
-                    stopOpacity="0.8"
-                  />
-                  <stop
-                    offset="100%"
-                    stopColor={getOilColor(currentQueueData.oil)}
-                    stopOpacity="0.6"
-                  />
-                </linearGradient>
-                <radialGradient id="oilShine" cx="30%" cy="30%" r="40%">
-                  <stop offset="0%" stopColor="rgba(255,255,255,0.4)" />
-                  <stop offset="100%" stopColor="rgba(255,255,255,0)" />
-                </radialGradient>
-              </defs>
-
-              {/* Main oil container body */}
-              <path
-                d="M 25 40 L 60 40 L 58 85 L 27 85 Z"
-                fill="url(#oilGradient)"
-              />
-
-              {/* Shine effect */}
-              <path
-                d="M 25 40 L 60 40 L 58 85 L 27 85 Z"
-                fill="url(#oilShine)"
-              />
-
-              {/* Container neck */}
-              <rect
-                x="30"
-                y="30"
-                width="25"
-                height="15"
-                rx="2"
-                fill={getOilColor(currentQueueData.oil)}
-              />
-
-              {/* Container cap */}
-              <rect
-                x="32"
-                y="20"
-                width="21"
-                height="15"
-                rx="3"
-                fill={getOilColor(currentQueueData.oil)}
-              />
-              <rect
-                x="34"
-                y="22"
-                width="17"
-                height="3"
-                rx="1"
-                fill="rgba(0,0,0,0.1)"
-              />
-
-              {/* Handle with 3D effect */}
-              <path
-                d="M 18 50 Q 15 55 15 65 Q 15 75 18 80 L 25 78 Q 22 73 22 65 Q 22 57 25 52 Z"
-                fill={getOilColor(currentQueueData.oil)}
-              />
-
-              {/* Handle connector */}
-              <rect
-                x="25"
-                y="55"
-                width="8"
-                height="20"
-                rx="2"
-                fill={getOilColor(currentQueueData.oil)}
-              />
-
-              {/* Premium label */}
-              <rect
-                x="30"
-                y="50"
-                width="25"
-                height="20"
-                rx="2"
-                fill="rgba(255,255,255,0.2)"
-              />
-              <rect
-                x="32"
-                y="55"
-                width="21"
-                height="2"
-                rx="1"
-                fill="rgba(0,0,0,0.1)"
-              />
-              <rect
-                x="32"
-                y="60"
-                width="15"
-                height="2"
-                rx="1"
-                fill="rgba(0,0,0,0.1)"
-              />
-
-              {/* Oil type indicator */}
-              <circle cx="50" cy="65" r="3" fill="rgba(255,255,255,0.3)" />
-              <text
-                x="50"
-                y="67"
-                textAnchor="middle"
-                fontSize="4"
-                fill="rgba(0,0,0,0.6)"
-              >
-                {currentQueueData.oil === "gold"
-                  ? "G"
-                  : currentQueueData.oil === "green"
-                  ? "F"
-                  : "S"}
-              </text>
-            </svg>
+          <div className="oil-drop-container">
+            <ProfessionalOilDrop
+              oilType={currentQueueData.oil}
+              size="large"
+              queueId={`main-${currentQueue}`}
+            />
           </div>
         </div>
 
-        {/* Replace the YouTube iframe section with a video element: */}
+        {/* Right Section - YouTube Video */}
         <div className="youtube-section">
-          <div className="video-container-full">
-            {isVideoReady ? (
-              <video
-                src={videoUrl}
-                autoPlay
-                muted
-                loop
-                className="video-element-full"
-                onError={() => setIsVideoReady(false)}
-              />
-            ) : (
-              <div className="video-placeholder">
-                <div className="placeholder-content">
-                  <div className="placeholder-icon">🎥</div>
-                  <div className="placeholder-text">Video akan dimuat...</div>
-                  <div className="placeholder-subtext">Menunggu URL video</div>
+          {isVideoReady && videoUrl ? (
+            <iframe
+              src={
+                videoUrl.includes("youtube.com/watch?v=")
+                  ? videoUrl.replace(
+                      "youtube.com/watch?v=",
+                      "youtube.com/embed/"
+                    ) + "?autoplay=1&mute=1&loop=1"
+                  : videoUrl.includes("youtu.be/")
+                  ? videoUrl.replace("youtu.be/", "youtube.com/embed/") +
+                    "?autoplay=1&mute=1&loop=1"
+                  : videoUrl
+              }
+              className="youtube-iframe"
+              allow="autoplay; encrypted-media"
+              allowFullScreen
+              onError={() => setIsVideoReady(false)}
+            />
+          ) : (
+            <div className="youtube-placeholder">
+              <div className="youtube-logo-container">
+                <div className="youtube-play-button">
+                  <div className="play-triangle"></div>
                 </div>
+                <span className="youtube-text">YouTube</span>
               </div>
-            )}
-
-            <div className="video-overlay">
-              <div className="video-brand">
-                <div className="video-status">
-                  {isVideoReady ? "🔴 LIVE" : "⏸️ STANDBY"}
-                </div>
-              </div>
+              <p className="youtube-instruction">
+                Click "Ganti Video" to add YouTube content
+              </p>
             </div>
-          </div>
+          )}
         </div>
       </div>
 
-      {/* Bottom Sections */}
-      <div className="bottom-sections">
-        {[2, 3, 4, 5, 6].map((num) => {
-          const queueInfo = queueData[num];
-          const isActive = num === currentQueue;
+      {/* Bottom Queue Cards */}
+      <div className="bottom-section">
+        <div className="bottom-cards-container">
+          {getOtherQueues().map((num) => {
+            const queueInfo = queueData[num];
 
-          return (
-            <div
-              key={num}
-              className={`section ${getSectionColor(queueInfo.status)} ${
-                isActive ? "active" : ""
-              }`}
-            >
-              <div className="section-number">{num}</div>
-              <div className="section-content">
-                <svg viewBox="0 0 100 70" className="small-car-svg">
-                  <path
-                    d="M 20 45 L 80 45 L 78 60 L 22 60 Z"
-                    fill={queueInfo.color}
-                  />
-                  <path
-                    d="M 28 45 L 72 45 L 68 35 L 32 35 Z"
-                    fill={queueInfo.color}
-                  />
-                  <path
-                    d="M 30 42 L 70 42 L 67 37 L 33 37 Z"
-                    fill="rgba(255,255,255,0.3)"
-                  />
-                  <circle cx="35" cy="52" r="5" fill={queueInfo.color} />
-                  <circle cx="65" cy="52" r="5" fill={queueInfo.color} />
-                  <circle cx="35" cy="52" r="3" fill="rgba(255,255,255,0.8)" />
-                  <circle cx="65" cy="52" r="3" fill="rgba(255,255,255,0.8)" />
-                  <circle cx="30" cy="60" r="4" fill="#333" />
-                  <circle cx="70" cy="60" r="4" fill="#333" />
-                </svg>
-                <div className="section-status">{queueInfo.status}</div>
-              </div>
+            return (
               <div
-                className={`status-indicator ${getStatusColor(
-                  queueInfo.status
-                )}`}
-              ></div>
-              <div className="oil-indicator">
-                <svg viewBox="0 0 24 30" className="small-oil-svg">
-                  <path
-                    d="M 6 12 L 18 12 L 17 26 L 7 26 Z"
-                    fill={queueInfo.oil}
+                key={num}
+                className={getBottomCardClass(num, queueInfo.status)}
+              >
+                <div className="card-queue-number">{num}</div>
+
+                <div className="card-oil-drop">
+                  <ProfessionalOilDrop
+                    oilType={queueInfo.oil}
+                    size="small"
+                    queueId={`card-${num}`}
                   />
-                  <rect
-                    x="8"
-                    y="8"
-                    width="8"
-                    height="6"
-                    rx="1"
-                    fill={queueInfo.oil}
-                  />
-                  <rect
-                    x="9"
-                    y="6"
-                    width="6"
-                    height="4"
-                    rx="1"
-                    fill={queueInfo.oil}
-                  />
-                  <path
-                    d="M 4 15 Q 3 16 3 20 Q 3 24 4 25 L 6 24 Q 5 22 5 20 Q 5 18 6 16 Z"
-                    fill={queueInfo.oil}
-                  />
-                </svg>
+                </div>
+
+                <div className="card-content">
+                  <div className="card-license-plate">
+                    {queueInfo.plateNumber}
+                  </div>
+
+                  <div className="card-car-container">
+                    <ProfessionalCarIcon
+                      size="small"
+                      queueData={queueInfo}
+                      isMainDisplay={false}
+                    />
+                  </div>
+
+                  <div className="card-status">
+                    {queueInfo.status}
+                    {queueInfo.color === "red" && (
+                      <span className="overdue-badge">⚠️</span>
+                    )}
+                  </div>
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
 
       {/* Footer */}
-      <div className="footer-display">
-        <button className="footer-button left" onClick={handleBackToQueue}>
+      <div className="footer">
+        <button className="footer-button" onClick={handleBackToQueue}>
           ← Kembali ke Pencarian Antrian
         </button>
-        <div className="footer-center">
-          <button
-            className="settings-button"
-            onClick={() => setShowSettings(!showSettings)}
-          >
-            ⚙️ Auto: {rotationSpeed}s
-          </button>
-        </div>
-        <button className="footer-button right" onClick={handleChangeVideo}>
-          Ganti Video 🎥
+
+        <button
+          className="footer-button"
+          onClick={() => setShowSettings(!showSettings)}
+        >
+          ⚙️ Auto: {rotationSpeed}s
+        </button>
+
+        <button
+          className="footer-button"
+          onClick={() => setShowVideoInput(!showVideoInput)}
+        >
+          🎥 Ganti Video
         </button>
       </div>
 
       {/* Settings Panel */}
       {showSettings && (
-        <div className="settings-panel">
-          <div className="settings-content">
-            <h3>Pengaturan Rotasi Antrian</h3>
-            <div className="speed-controls">
-              <label>Kecepatan Rotasi (detik):</label>
+        <div className="modal-overlay">
+          <div className="settings-modal">
+            <h3 className="modal-title">Pengaturan Rotasi Antrian</h3>
+            <div className="settings-content">
+              <label className="settings-label">Kecepatan Rotasi:</label>
               <div className="speed-buttons">
                 {[1, 2, 3, 4, 5, 10].map((speed) => (
                   <button
                     key={speed}
-                    className={`speed-btn ${
+                    className={`speed-button ${
                       rotationSpeed === speed ? "active" : ""
                     }`}
                     onClick={() => setRotationSpeed(speed)}
@@ -669,12 +676,50 @@ const Display = () => {
                 ))}
               </div>
             </div>
-            <button
-              className="close-settings"
-              onClick={() => setShowSettings(false)}
-            >
-              Tutup
-            </button>
+            <div className="modal-actions">
+              <button
+                className="close-button"
+                onClick={() => setShowSettings(false)}
+              >
+                Tutup
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Video Input Panel */}
+      {showVideoInput && (
+        <div className="modal-overlay">
+          <div className="video-modal">
+            <h3 className="modal-title">Ganti Video YouTube</h3>
+            <div className="video-input-content">
+              <label className="video-input-label">URL YouTube:</label>
+              <input
+                type="url"
+                value={tempVideoUrl}
+                onChange={(e) => setTempVideoUrl(e.target.value)}
+                placeholder="https://www.youtube.com/watch?v=..."
+                className="video-input"
+              />
+              <p className="video-input-help">
+                Masukkan URL YouTube yang valid
+              </p>
+            </div>
+            <div className="modal-actions">
+              <button className="apply-button" onClick={handleVideoChange}>
+                Terapkan Video
+              </button>
+              <button
+                className="cancel-button"
+                onClick={() => {
+                  setShowVideoInput(false);
+                  setTempVideoUrl("");
+                }}
+              >
+                Batal
+              </button>
+            </div>
           </div>
         </div>
       )}

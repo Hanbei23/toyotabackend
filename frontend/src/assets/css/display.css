@@ -1,951 +1,664 @@
 /* Reset and base styles */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Main container */
+.display-container {
+  min-height: 100vh;
+  background-color: #f9fafb;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+}
+
+/* Header styles */
+.header {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: white;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.toyota-logo {
+  display: flex;
+  align-items: center;
+}
+
+.toyota-oval {
+  background: white;
+  border-radius: 50%;
+  width: 40px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.toyota-rings {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid #dc2626;
+  border-radius: 50%;
+}
+
+.ring-1 {
+  width: 24px;
+  height: 16px;
+}
+
+.ring-2 {
+  width: 16px;
+  height: 24px;
+}
+
+.ring-3 {
+  width: 8px;
+  height: 8px;
+}
+
+.header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.service-center-title {
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 0.025em;
+  line-height: 1;
+}
+
+.digital-system-subtitle {
+  font-size: 12px;
+  opacity: 0.9;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.header-right {
+  text-align: right;
+}
+
+.date {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.9;
+  margin-bottom: 2px;
+  line-height: 1;
+}
+
+.time {
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+/* Main content */
+.main-content {
+  display: flex;
+  flex: 1;
+  max-height: calc(100vh - 200px);
+}
+
+/* Main section (left side) */
+.main-section {
+  flex: 1;
+  color: white;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.main-section-slate {
+  background: linear-gradient(135deg, #475569 0%, #334155 100%);
+}
+
+.main-section-emerald {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+.main-section-blue {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+.main-section-red {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+.main-section-indigo {
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+}
+
+.main-section-amber {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+}
+
+.queue-number {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  font-size: 72px;
+  font-weight: 900;
+  opacity: 0.8;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.main-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-top: 8px;
+}
+
+.license-plate {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.plate-text {
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  text-align: center;
+  line-height: 1;
+}
+
+.car-container {
+  margin: 12px 0;
+}
+
+.status-text {
+  font-size: 36px;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  opacity: 0.95;
+  line-height: 1;
+  text-align: center;
+}
+
+.overdue-indicator {
+  font-size: 16px;
+  color: #fbbf24;
+  margin-top: 8px;
+  animation: pulse 2s infinite;
+  font-weight: 600;
+}
+
+.oil-drop-container {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+}
+
+/* Car overdue animation */
+.car-overdue {
+  animation: carPulse 2s infinite;
+}
+
+@keyframes carPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
   }
-  
-  .display-container {
-    width: 100%;
-    min-height: 100vh;
-    font-family: "Arial", sans-serif;
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    overflow-x: hidden;
-    position: relative;
-    z-index: 9999;
-  }
-  
-  
-  /* Header Styles */
-  .header {
-    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-    color: white;
-    padding: 12px 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 70px;
-    flex-shrink: 0;
-  }
-  
-  .header-left {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-  }
-  
-  .toyota-logo {
-    display: flex;
-    align-items: center;
-  }
-  
-  .toyota-oval-outer {
-    background: white;
-    width: 52px;
-    height: 34px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2px;
-  }
-  
-  .toyota-oval-inner {
-    background: white;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-  
-  .toyota-symbol {
-    position: relative;
-    width: 100%;
-    height: 100%;
-  }
-  
-  .toyota-ring-outer {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 28px;
-    height: 18px;
-    border: 2px solid #dc2626;
-    border-radius: 50%;
-  }
-  
-  .toyota-ring-inner {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 18px;
-    height: 28px;
-    border: 2px solid #dc2626;
-    border-radius: 50%;
-  }
-  
-  .toyota-ring-center {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 12px;
-    height: 12px;
-    border: 2px solid #dc2626;
-    border-radius: 50%;
-  }
-  
-  .header-text {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-  }
-  
-  .service-center {
-    font-size: 18px;
-    font-weight: bold;
-    line-height: 1;
-  }
-  
-  .digital-system {
-    font-size: 11px;
-    opacity: 0.9;
-    line-height: 1;
-  }
-  
-  .header-right {
-    text-align: right;
-  }
-  
-  .date {
-    font-size: 13px;
-    margin-bottom: 2px;
-    line-height: 1;
-  }
-  
-  .time {
-    font-size: 26px;
-    font-weight: bold;
-    line-height: 1;
-  }
-  
-  /* Main Content */
-  .main-content {
-    display: flex;
-    flex: 1;
-    gap: 0;
-  }
-  
-  .main-section {
-    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    position: relative;
-    padding: 30px;
-  }
-  
-  .queue-number {
-    position: absolute;
-    top: 25px;
-    left: 25px;
-    font-size: 160px;
-    font-weight: 900;
-    color: white;
-    line-height: 1;
-    font-family: "Arial Black", sans-serif;
-  }
-  
-  .main-center {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    margin-top: 10px;
-  }
-  
-  .car-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  
-  .car-svg-main {
-    width: 200px;
-    height: 133px;
-    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.2));
-    transition: all 0.3s ease;
-  }
-  
-  .car-svg-main.overtime {
-    animation: overtimeAlert 1s infinite;
-    filter: drop-shadow(0 8px 16px rgba(239, 68, 68, 0.4));
-  }
-  
-  @keyframes overtimeAlert {
-    0%,
-    100% {
-      transform: scale(1);
-    }
-    50% {
-      transform: scale(1.05);
-    }
-  }
-  
-  .process-label {
-    font-size: 32px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    line-height: 1;
-  }
-  
-  .elapsed-time {
-    font-size: 15px;
-    opacity: 0.85;
-    background: rgba(255, 255, 255, 0.15);
-    padding: 6px 16px;
-    border-radius: 16px;
-  }
-  
-  .oil-container {
-    position: absolute;
-    top: 35px;
-    right: 35px;
-  }
-  
-  .oil-svg-main {
-    width: 65px;
-    height: 82px;
-    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
-  }
-  
-  /* YouTube Section */
-  .youtube-section {
-    flex: 1;
-    background: #000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-  }
-  
-  .video-container-full {
-    width: 100%;
-    height: 100%;
-    position: relative;
-  }
-  
-  .youtube-iframe-full {
-    width: 100%;
-    height: 100%;
-    border: none;
-  }
-  
-  .video-element-full {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border: none;
-  }
-  
-  .video-placeholder {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  
-  .placeholder-content {
-    text-align: center;
-    color: white;
-  }
-  
-  .placeholder-icon {
-    font-size: 64px;
-    margin-bottom: 20px;
-    opacity: 0.7;
-    animation: pulse 2s infinite;
-  }
-  
-  .placeholder-text {
-    font-size: 24px;
-    font-weight: 600;
-    margin-bottom: 8px;
-    opacity: 0.9;
-  }
-  
-  .placeholder-subtext {
-    font-size: 16px;
-    opacity: 0.6;
-  }
-  
-  @keyframes pulse {
-    0%,
-    100% {
-      opacity: 0.7;
-    }
-    50% {
-      opacity: 0.3;
-    }
-  }
-  
-  .video-overlay {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    z-index: 10;
-  }
-  
-  .youtube-brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(0, 0, 0, 0.8);
-    padding: 8px 12px;
-    border-radius: 8px;
-    backdrop-filter: blur(10px);
-  }
-  
-  .youtube-logo-small {
-    width: 28px;
-    height: 20px;
-  }
-  
-  .youtube-text-small {
-    font-size: 12px;
-    color: white;
-    font-weight: 600;
-  }
-  
-  .video-status {
-    font-size: 14px;
-    color: white;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  
-  /* Bottom Sections */
-  .bottom-sections {
-    display: flex;
-    height: 120px;
-    flex-shrink: 0;
-  }
-  
-  .section {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    position: relative;
-    padding: 15px;
-    transition: transform 0.2s ease;
-  }
-  
-  .section.active {
+  50% {
+    opacity: 0.8;
     transform: scale(1.05);
   }
-  
-  /* New Color Scheme */
-  .section-green {
-    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
   }
-  
-  .section-blue {
-    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  50% {
+    opacity: 0.5;
   }
-  
-  .section-yellow {
-    background: linear-gradient(135deg, #eab308 0%, #d97706 100%);
-  }
-  
-  .section-number {
-    position: absolute;
-    top: 10px;
-    left: 12px;
-    font-size: 26px;
-    font-weight: bold;
-    color: rgba(255, 255, 255, 0.85);
-    line-height: 1;
-  }
-  
-  .section-content {
-    display: flex;
+}
+
+/* YouTube section (right side) */
+.youtube-section {
+  flex: 1;
+  background: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.youtube-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.youtube-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.youtube-logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.youtube-play-button {
+  width: 48px;
+  height: 36px;
+  background: #dc2626;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.play-triangle {
+  width: 0;
+  height: 0;
+  border-left: 8px solid white;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  margin-left: 2px;
+}
+
+.youtube-text {
+  font-size: 36px;
+  font-weight: bold;
+}
+
+.youtube-instruction {
+  color: #9ca3af;
+  text-align: center;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* Bottom section */
+.bottom-section {
+  background: #f3f4f6;
+  padding: 12px 16px;
+}
+
+.bottom-cards-container {
+  display: flex;
+  gap: 12px;
+}
+
+.bottom-card {
+  flex: 1;
+  color: white;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 100px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.card-emerald {
+  background: #10b981;
+}
+
+.card-slate {
+  background: #475569;
+}
+
+.card-blue {
+  background: #3b82f6;
+}
+
+.card-amber {
+  background: #f59e0b;
+}
+
+.card-indigo {
+  background: #6366f1;
+}
+
+.card-red {
+  background: #ef4444;
+}
+
+.card-queue-number {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  font-size: 24px;
+  font-weight: bold;
+  opacity: 0.8;
+  line-height: 1;
+}
+
+.card-oil-drop {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.card-license-plate {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.9;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.card-car-container {
+  margin: 4px 0;
+}
+
+.card-status {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.025em;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.overdue-badge {
+  font-size: 10px;
+  animation: pulse 2s infinite;
+}
+
+/* Footer */
+.footer {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+  color: white;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.footer-button {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.footer-button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+/* SVG Icons */
+.oil-drop {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+.car-icon-large {
+  width: 144px;
+  height: 96px;
+}
+
+.car-icon-small {
+  width: 40px;
+  height: 24px;
+}
+
+/* Modal styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  backdrop-filter: blur(4px);
+}
+
+.settings-modal,
+.video-modal {
+  background: white;
+  padding: 32px;
+  border-radius: 16px;
+  min-width: 400px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.video-modal {
+  min-width: 500px;
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 24px;
+  text-align: center;
+  color: #1f2937;
+}
+
+.settings-content,
+.video-input-content {
+  margin-bottom: 24px;
+}
+
+.settings-label,
+.video-input-label {
+  display: block;
+  margin-bottom: 16px;
+  color: #374151;
+  font-weight: 600;
+}
+
+.video-input-label {
+  margin-bottom: 12px;
+}
+
+.speed-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.speed-button {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 2px solid #e5e7eb;
+  background: #f9fafb;
+  color: #374151;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.speed-button:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+.speed-button.active {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: white;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transform: scale(1.05);
+}
+
+.video-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: all 0.2s ease;
+}
+
+.video-input:focus {
+  outline: none;
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.video-input-help {
+  font-size: 14px;
+  color: #6b7280;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.close-button,
+.apply-button,
+.cancel-button {
+  padding: 10px 24px;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.close-button,
+.apply-button {
+  background: #dc2626;
+  color: white;
+}
+
+.close-button:hover,
+.apply-button:hover {
+  background: #b91c1c;
+}
+
+.cancel-button {
+  background: #6b7280;
+  color: white;
+}
+
+.cancel-button:hover {
+  background: #4b5563;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .main-content {
     flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    margin-top: 8px;
   }
-  
-  .small-car-svg {
-    width: 60px;
-    height: 42px;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
-  }
-  
-  .section-status {
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 0.5px;
-    line-height: 1;
-  }
-  
-  .status-indicator {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-  }
-  
-  .status-indicator.green {
-    background: #22c55e;
-  }
-  
-  .status-indicator.blue {
-    background: #3b82f6;
-  }
-  
-  .status-indicator.yellow {
-    background: #eab308;
-  }
-  
-  .oil-indicator {
-    position: absolute;
-    top: 10px;
-    right: 30px;
-  }
-  
-  .small-oil-svg {
-    width: 18px;
-    height: 22px;
-    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.2));
-  }
-  
-  /* Footer */
-  .footer-display {
-    background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
-    color: white;
-    padding: 12px 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 45px;
-    flex-shrink: 0;
-  }
-  
-  .footer-center {
-    display: flex;
-    align-items: center;
-  }
-  
-  .footer-button {
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: white;
-    font-size: 13px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    padding: 8px 16px;
-    border-radius: 6px;
-    font-weight: 500;
-  }
-  
-  .footer-button:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-1px);
-  }
-  
-  .settings-button {
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: white;
-    font-size: 13px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    padding: 8px 16px;
-    border-radius: 6px;
-    font-weight: 500;
-  }
-  
-  .settings-button:hover {
-    background: rgba(255, 255, 255, 0.2);
-  }
-  
-  /* Settings Panel */
-  .settings-panel {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.8);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 10000;
-  }
-  
-  .settings-content {
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-    min-width: 400px;
-    text-align: center;
-  }
-  
-  .settings-content h3 {
-    margin-bottom: 20px;
-    color: #333;
-    font-size: 20px;
-  }
-  
-  .speed-controls {
-    margin-bottom: 20px;
-  }
-  
-  .speed-controls label {
-    display: block;
-    margin-bottom: 15px;
-    color: #666;
-    font-weight: 500;
-  }
-  
-  .speed-buttons {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
+
+  .bottom-cards-container {
     flex-wrap: wrap;
   }
-  
-  .speed-btn {
-    background: #f3f4f6;
-    border: 2px solid #e5e7eb;
-    color: #374151;
-    padding: 10px 15px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: all 0.3s ease;
-  }
-  
-  .speed-btn:hover {
-    background: #e5e7eb;
-  }
-  
-  .speed-btn.active {
-    background: #3b82f6;
-    border-color: #3b82f6;
-    color: white;
-  }
-  
-  .close-settings {
-    background: #dc2626;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: all 0.3s ease;
-  }
-  
-  .close-settings:hover {
-    background: #b91c1c;
-  }
-  
-  /* Responsive Design */
-  @media (max-width: 768px) {
-    .main-content {
-      display: flex;
-      flex-direction: column-reverse; /* ubah ke column-reverse agar video di atas */
-      padding: 1rem;
-      gap: 1rem;
-    }
-  
-    .process-label {
-      font-size: 28px;
-    }
-  
-    .car-svg-main {
-      width: 140px;
-      height: 84px;
-    }
-  }
-  
-  @media (max-width: 768px) {
-    .main-content {
-      display: flex;
-      flex-direction: column-reverse; /* ubah ke column-reverse agar video di atas */
-      padding: 1rem;
-      gap: 1rem;
-    }
-  
-    .bottom-sections {
-      flex-wrap: wrap;
-      height: auto;
-    }
-  
-    .section {
-      min-height: 100px;
-      flex: 1 1 50%;
-    }
-  
-    .header {
-      padding: 8px 15px;
-      height: 55px;
-    }
-  
-    .service-center {
-      font-size: 14px;
-    }
-  
-    .time {
-      font-size: 20px;
-    }
-  
-    .queue-number {
-      font-size: 80px;
-    }
-  }
-  
-  /* Reset and base styles */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-  
-  .display-container {
-    width: 100%;
-    min-height: 100vh;
-    overflow-y: auto;
-    overflow-x: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-  
-  /* Header Styles */
-  .header {
-    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-    color: white;
-    padding: 12px 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 70px;
-    flex-shrink: 0;
-  }
-  
-  .header-left {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-  }
-  
-  .toyota-logo {
-    display: flex;
-    align-items: center;
-  }
-  
-  .toyota-oval-outer {
-    background: white;
-    width: 52px;
-    height: 34px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2px;
-  }
-  
-  .toyota-oval-inner {
-    background: white;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-  
-  .toyota-symbol {
-    position: relative;
-    width: 100%;
-    height: 100%;
-  }
-  
-  .toyota-ring-outer,
-  .toyota-ring-inner,
-  .toyota-ring-center {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    border: 2px solid #dc2626;
-    border-radius: 50%;
-  }
-  
-  .toyota-ring-outer {
-    width: 28px;
-    height: 18px;
-  }
-  
-  .toyota-ring-inner {
-    width: 18px;
-    height: 28px;
-  }
-  
-  .toyota-ring-center {
-    width: 12px;
-    height: 12px;
-  }
-  
-  .header-text {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-  }
-  
-  .service-center {
-    font-size: 18px;
-    font-weight: bold;
-    line-height: 1;
-  }
-  
-  .digital-system {
-    font-size: 11px;
-    opacity: 0.9;
-    line-height: 1;
-  }
-  
-  .header-right {
-    text-align: right;
-  }
-  
-  .date {
-    font-size: 13px;
-    margin-bottom: 2px;
-    line-height: 1;
-  }
-  
-  .time {
-    font-size: 26px;
-    font-weight: bold;
-    line-height: 1;
-  }
-  
-  /* Main Content */
-  .main-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    flex: 1;
-    padding: 1rem 2rem;
-  }
-  
-  .main-section {
-    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    position: relative;
-    padding: 30px;
-  }
-  
-  .youtube-section {
-    background: #000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-  }
-  
-  /* Bottom Sections */
-  .bottom-sections {
-    display: flex;
-    justify-content: space-between;
-    align-items: stretch;
-    padding: 0 1.5rem;
-    margin-top: 1rem;
-    gap: 1rem;
-    height: auto;
-  }
-  
-  .section {
-    flex: 1;
-    border-radius: 10px;
-    padding: 0.75rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .small-car-svg {
-    width: 80px;
-    height: 55px;
-  }
-  
-  .small-oil-svg {
-    width: 20px;
-    height: 25px;
-  }
-  
-  /* Responsive Layout */
-  @media (max-width: 768px) {
-    .main-content {
-      grid-template-columns: 1fr;
-    }
-    .bottom-sections {
-      flex-wrap: wrap;
-    }
-    .section {
-      flex: 1 1 48%;
-      min-height: 100px;
-    }
-  }
-  
-  /* ===== Responsive Design Enhancements ===== */
 
-/* Ukuran layar menengah */
-@media (max-width: 1200px) {
-    .queue-number {
-      font-size: 120px;
-    }
-  
-    .process-label {
-      font-size: 26px;
-    }
-  
-    .car-svg-main {
-      width: 160px;
-      height: 110px;
-    }
+  .bottom-card {
+    flex: 1 1 48%;
+    min-height: 80px;
   }
-  
-  /* Ukuran layar tablet */
-  @media (max-width: 992px) {
-    .main-content {
-      grid-template-columns: 1fr;
-      padding: 1rem;
-      gap: 1rem;
-    }
-  
-    .youtube-section,
-    .main-section {
-      min-height: 300px;
-    }
-  
-    .header {
-      height: auto;
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 10px 15px;
-      gap: 10px;
-    }
-  
-    .time {
-      font-size: 22px;
-    }
-  
-    .service-center {
-      font-size: 16px;
-    }
-  
-    .digital-system {
-      font-size: 10px;
-    }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 16px;
   }
-  
-  /* Ukuran layar mobile */
-  @media (max-width: 768px) {
-    .queue-number {
-      font-size: 90px;
-    }
-  
-    .oil-svg-main {
-      width: 48px;
-      height: 65px;
-    }
-  
-    .car-svg-main {
-      width: 120px;
-      height: 85px;
-    }
-  
-    .bottom-sections {
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 10px;
-    }
-  
-    .section {
-      flex: 1 1 48%;
-      padding: 12px;
-    }
-  
-    .section-number {
-      font-size: 20px;
-    }
-  
-    .small-car-svg {
-      width: 50px;
-      height: 35px;
-    }
-  
-    .footer-display {
-      flex-direction: column;
-      height: auto;
-      gap: 10px;
-      padding: 10px 15px;
-    }
+
+  .queue-number {
+    font-size: 48px;
+    top: 16px;
+    left: 16px;
   }
-  
-  /* Ukuran layar sangat kecil */
-  @media (max-width: 480px) {
-    .queue-number {
-      font-size: 64px;
-      top: 20px;
-      left: 15px;
-    }
-  
-    .main-section {
-      padding: 15px;
-    }
-  
-    .process-label {
-      font-size: 20px;
-    }
-  
-    .elapsed-time {
-      font-size: 12px;
-      padding: 4px 10px;
-    }
-  
-    .footer-button,
-    .settings-button {
-      font-size: 11px;
-      padding: 6px 12px;
-    }
+
+  .status-text {
+    font-size: 24px;
   }
-  
-  /* Sisanya tidak berubah dari CSS kamu sebelumnya */
+
+  .footer {
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .queue-number {
+    font-size: 36px;
+  }
+
+  .main-section {
+    padding: 16px;
+  }
+
+  .status-text {
+    font-size: 20px;
+  }
+
+  .plate-text {
+    font-size: 16px;
+  }
+
+  .footer-button {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
