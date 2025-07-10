@@ -30,7 +30,7 @@ const TambahAntrian = () => {
     jenisMobil: "",
     tanggalServis: "",
     keterangan: "",
-    jenisOli: "", // ✅ field baru
+    oli: "", // ✅ field baru
   });
 
   const [loading, setLoading] = useState(false);
@@ -43,7 +43,7 @@ const TambahAntrian = () => {
       jenisMobil: "",
       tanggalServis: "",
       keterangan: "",
-      jenisOli: "",
+      oli: "",
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -55,7 +55,7 @@ const TambahAntrian = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const { nama, noHp, platNomor, jenisMobil, tanggalServis, jenisOli } =
+    const { nama, noHp, platNomor, jenisMobil, tanggalServis, oli } =
       formData;
 
     if (
@@ -64,7 +64,7 @@ const TambahAntrian = () => {
       !platNomor ||
       !jenisMobil ||
       !tanggalServis ||
-      !jenisOli
+      !oli
     ) {
       toast.warn("⚠️ Semua field wajib diisi!");
       return;
@@ -154,8 +154,8 @@ const TambahAntrian = () => {
               <div className="form-group">
                 <label>Jenis Oli*</label>
                 <select
-                  name="jenisOli"
-                  value={formData.jenisOli}
+                  name="oli"
+                  value={formData.oli}
                   onChange={handleChange}
                   className="input-field"
                 >

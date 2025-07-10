@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { tambahAntrian, editAntrian, getAntrianByNomor, getAntrianHariIni, hapusAntrian, getAntrianByTanggal, editStatusById} from '../controller/antrian.controller.js';
+import { tambahAntrian, editAntrian, getAntrianByNomor, getAntrianHariIni, hapusAntrian, getAntrianByTanggal, editStatusById, getAntrianOliHariIni} from '../controller/antrian.controller.js';
 import { authorize } from '../middleware/auth.middleware.js';
 
 const antrianRouter = Router()
@@ -11,5 +11,6 @@ antrianRouter.delete('/nomor/:id', authorize, hapusAntrian);
 antrianRouter.get('/now', authorize, getAntrianHariIni);
 antrianRouter.get('/tanggal', authorize, getAntrianByTanggal);
 antrianRouter.put('/nomor/:id', authorize, editStatusById);
+antrianRouter.get('/display', getAntrianOliHariIni);
 
 export default antrianRouter;

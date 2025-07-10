@@ -290,3 +290,29 @@ export const editStatusById = async (req, res) => {
     });
   }
 };
+
+export const getAntrianOliHariIni = async (req, res) => {
+  try {
+    const startOfDay = moment().startOf("day").toDate();
+    const endOfDay = moment().endOf("day").toDate();
+
+    const antrianHariIni = await Antrian.find({
+      tanggalServis: { $gte: startOfDay, $lte: endOfDay }
+    })
+      .sort({ nomorAntrian: 1 })
+      .select("nomorAntrian platNomor oli status pengerjaan");
+
+    return res.status(200).json({
+      message: "Daftar antrian hari ini (dengan oli)",
+      total: antrianHariIni.length,
+      data: antrianHariIni
+    });
+
+  } catch (error) {
+    console.error("Error getAntrianOliHariIni:", error);
+    return res.status(500).json({
+      message: "Terjadi kesalahan server",
+      error: error.message
+    });
+  }
+};
