@@ -3,60 +3,19 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../assets/css/display.css";
+import api from "../api";
 const Display = () => {
   const router = useNavigate();
   const [currentQueue, setCurrentQueue] = useState(1);
   const [rotationSpeed, setRotationSpeed] = useState(3);
-  const [queueData, setQueueData] = useState({
-    1: {
-      status: "PROCESS",
-      plateNumber: "B 1847 KLM",
-      color: "white",
-      oil: "gold",
-      startTime: Date.now(),
-    },
-    2: {
-      status: "FINISH",
-      plateNumber: "D 2956 XYZ",
-      color: "white",
-      oil: "green",
-      startTime: Date.now() - 300000,
-    },
-    3: {
-      status: "PROCESS",
-      plateNumber: "F 3721 ABC",
-      color: "white",
-      oil: "gray",
-      startTime: Date.now() - 180000,
-    },
-    4: {
-      status: "TAKEN",
-      plateNumber: "AA 4638 DE",
-      color: "white",
-      oil: "gray",
-      startTime: Date.now() - 600000,
-    },
-    5: {
-      status: "PROCESS",
-      plateNumber: "B 5492 FGH",
-      color: "white",
-      oil: "green",
-      startTime: Date.now() - 120000,
-    },
-    6: {
-      status: "FINISH",
-      plateNumber: "L 6183 IJK",
-      color: "white",
-      oil: "gold",
-      startTime: Date.now() - 90000,
-    },
-  });
   const [currentTime, setCurrentTime] = useState(new Date());
   const [showSettings, setShowSettings] = useState(false);
   const [showVideoInput, setShowVideoInput] = useState(false);
   const [videoUrl, setVideoUrl] = useState("");
   const [tempVideoUrl, setTempVideoUrl] = useState("");
   const [isVideoReady, setIsVideoReady] = useState(false);
+  const [queueData, setQueueData] = useState({});
+
 
   // Update current time every second
   useEffect(() => {
@@ -66,68 +25,67 @@ const Display = () => {
     return () => clearInterval(timer);
   }, []);
 
-  // Check for overdue cars every 30 seconds and update colors - ALL STATUSES
   useEffect(() => {
-    const overdueTimer = setInterval(() => {
-      const now = Date.now();
-      const FIVE_MINUTES = 5 * 60 * 1000; // 5 minutes in milliseconds
+    const fetchData = async () => {
+      try {
+        const res = await api.get("/antrian/display");
+        const backendData = res.data.data;
 
-      setQueueData((prevData) => {
-        const updatedData = { ...prevData };
-        let hasChanges = false;
-
-        Object.keys(updatedData).forEach((queueNum) => {
-          const queue = updatedData[queueNum];
-          const elapsedTime = now - queue.startTime;
-
-          // Check ALL statuses: PROCESS, FINISH, and TAKEN
-          if (
-            queue.status === "PROCESS" ||
-            queue.status === "FINISH" ||
-            queue.status === "TAKEN"
-          ) {
-            // If more than 5 minutes have passed and car is still white, change to red
-            if (elapsedTime >= FIVE_MINUTES && queue.color === "white") {
-              updatedData[queueNum] = {
-                ...queue,
-                color: "red",
-              };
-              hasChanges = true;
-
-              // Different console messages for different statuses
-              const statusMessages = {
-                PROCESS: "🚨 OVERDUE PROCESSING",
-                FINISH: "🚨 OVERDUE PICKUP",
-                TAKEN: "🚨 OVERDUE COLLECTION",
-              };
-
-              console.log(
-                `${statusMessages[queue.status]} - Queue ${queueNum} (${
-                  queue.plateNumber
-                }) overdue! Changed to RED after ${Math.floor(
-                  elapsedTime / 60000
-                )} minutes`
-              );
-            }
-          }
+        const newQueueData = {};
+        backendData.forEach((item) => {
+          const nomor = item.nomorAntrian;
+          newQueueData[nomor] = {
+            status:
+              item.status === "menunggu"
+                ? "PROCESS"
+                : item.status === "selesai"
+                ? "FINISH"
+                : "TAKEN",
+            plateNumber: item.platNomor,
+            color: item.pengerjaan === "merah" ? "red" : "white",
+            oil:
+              item.oli === "synthetic"
+                ? "gray"
+                : item.oli === "full synthtic"
+                ? "green"
+                : "gold",
+            startTime: Date.now(),
+          };
         });
 
-        return hasChanges ? updatedData : prevData;
-      });
-    }, 30000); // Check every 30 seconds
+        setQueueData(newQueueData);
 
-    return () => clearInterval(overdueTimer);
+        // Jika hanya 1 data, set currentQueue ke satu-satunya nomorAntrian
+        if (Object.keys(newQueueData).length === 1) {
+          setCurrentQueue(Number(Object.keys(newQueueData)[0]));
+        }
+      } catch (err) {
+        console.error("Gagal fetch antrian:", err);
+      }
+    };
+
+    fetchData();
   }, []);
 
   // Sequential queue rotation
-  useEffect(() => {
-    const queueTimer = setInterval(() => {
-      setCurrentQueue((prev) => {
-        return prev >= 6 ? 1 : prev + 1;
-      });
-    }, rotationSpeed * 1000);
-    return () => clearInterval(queueTimer);
-  }, [rotationSpeed]);
+useEffect(() => {
+  const totalQueues = Object.keys(queueData).length;
+
+  if (totalQueues <= 1) return; // Jangan lakukan rotasi
+
+  const queueTimer = setInterval(() => {
+    setCurrentQueue((prev) => {
+      // Dapatkan semua nomor queue dari queueData
+      const allQueueNumbers = Object.keys(queueData).map(Number).sort();
+      const currentIndex = allQueueNumbers.indexOf(prev);
+      const nextIndex = (currentIndex + 1) % allQueueNumbers.length;
+      return allQueueNumbers[nextIndex];
+    });
+  }, rotationSpeed * 1000);
+
+  return () => clearInterval(queueTimer);
+}, [rotationSpeed, queueData]);
+
 
   // Get oil color based on type
   const getOilColor = (type) => {
@@ -222,26 +180,6 @@ const Display = () => {
       6: "main-section-amber",
     };
     return classes[queueNum] || "main-section-slate";
-  };
-
-  // Generate random license plates
-  const generateRandomPlate = () => {
-    const letters = ["B", "D", "F", "AA", "L", "N", "T", "AG", "AD"];
-    const randomLetter = letters[Math.floor(Math.random() * letters.length)];
-    const randomNumber = Math.floor(Math.random() * 9000) + 1000;
-    const suffixes = [
-      "ABC",
-      "XYZ",
-      "KLM",
-      "DEF",
-      "GHI",
-      "JKL",
-      "MNO",
-      "PQR",
-      "STU",
-    ];
-    const randomSuffix = suffixes[Math.floor(Math.random() * suffixes.length)];
-    return `${randomLetter} ${randomNumber} ${randomSuffix}`;
   };
 
   // Professional Oil Drop Component
@@ -467,27 +405,6 @@ const Display = () => {
     }
   };
 
-  // Randomize license plates periodically
-  useEffect(() => {
-    const plateTimer = setInterval(() => {
-      setQueueData((prev) => {
-        const updated = { ...prev };
-        const keysToUpdate = Object.keys(updated)
-          .sort(() => 0.5 - Math.random())
-          .slice(0, Math.floor(Math.random() * 2) + 1);
-        keysToUpdate.forEach((key) => {
-          updated[key] = {
-            ...updated[key],
-            plateNumber: generateRandomPlate(),
-          };
-        });
-        return updated;
-      });
-    }, 15000);
-
-    return () => clearInterval(plateTimer);
-  }, []);
-
   return (
     <div className="display-container">
       {/* Header */}
@@ -521,7 +438,7 @@ const Display = () => {
 
           <div className="main-center">
             <div className="license-plate">
-              <div className="plate-text">{currentQueueData.plateNumber}</div>
+              <div className="plate-text">{currentQueueData?.plateNumber || "..."}</div>
             </div>
 
             <div className="car-container">
@@ -533,21 +450,23 @@ const Display = () => {
             </div>
 
             <div className="status-text">
-              {currentQueueData.status}
-              {currentQueueData.color === "red" && (
+              {currentQueueData?.status || "LOADING"}
+              {currentQueueData?.color === "red" && (
                 <div className="overdue-indicator">
-                  {getOverdueMessage(currentQueueData.status)}
+                  {getOverdueMessage(currentQueueData?.status)}
                 </div>
               )}
             </div>
           </div>
 
           <div className="oil-drop-container">
-            <ProfessionalOilDrop
-              oilType={currentQueueData.oil}
-              size="large"
-              queueId={`main-${currentQueue}`}
-            />
+            {currentQueueData && (
+              <ProfessionalOilDrop
+                oilType={currentQueueData.oil}
+                size="large"
+                queueId={`main-${currentQueue}`}
+              />
+            )}
           </div>
         </div>
 
@@ -592,6 +511,8 @@ const Display = () => {
         <div className="bottom-cards-container">
           {getOtherQueues().map((num) => {
             const queueInfo = queueData[num];
+
+            if (!queueInfo) return null; // 🔐 AMANKAN
 
             return (
               <div

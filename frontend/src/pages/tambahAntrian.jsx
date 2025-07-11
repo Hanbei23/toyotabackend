@@ -162,7 +162,7 @@ const TambahAntrian = () => {
                   <option value="">-- Pilih Jenis Oli --</option>
                   <option value="gold">🟨 Gold (Premium)</option>
                   <option value="synthetic">⚪ Synthetic (Standar)</option>
-                  <option value="full-synthetic">
+                  <option value="full synthtic">
                     🟩 Full Synthetic (Optimal)
                   </option>
                 </select>
