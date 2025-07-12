@@ -233,7 +233,7 @@ export const getAntrianByTanggal = async (req, res) => {
       tanggalServis: { $gte: startOfDay, $lte: endOfDay }
     })
       .sort({ nomorAntrian: 1 })
-      .select("nama nomorAntrian noHp status platNomor");
+      .select("nama nomorAntrian noHp status platNomor pengerjaan createdAt");
 
     return res.status(200).json({
       message: `Daftar antrian untuk tanggal ${moment(parsedDate).format("YYYY-MM-DD")}`,
@@ -253,11 +253,16 @@ export const getAntrianByTanggal = async (req, res) => {
 export const editStatusById = async (req, res) => {
   try {
     const { id } = req.params;
-    const { status } = req.body;
+    const { status, pengerjaan } = req.body;
 
-    // Validasi status
-    if (!status || !['menunggu', 'selesai', 'sudah diambil'].includes(status)) {
+    // Validasi status (jika ada)
+    if (status && !['menunggu', 'selesai', 'sudah diambil'].includes(status)) {
       return res.status(400).json({ message: "Status tidak valid" });
+    }
+
+    // Validasi pengerjaan (jika ada)
+    if (pengerjaan && !['putih', 'merah'].includes(pengerjaan)) {
+      return res.status(400).json({ message: "Pengerjaan tidak valid" });
     }
 
     // Cari antrian berdasarkan ID
@@ -266,18 +271,27 @@ export const editStatusById = async (req, res) => {
       return res.status(404).json({ message: "Data antrian tidak ditemukan" });
     }
 
-    // Update status
-    antrian.status = status;
+    // Update status jika disediakan
+    if (status) {
+      antrian.status = status;
+    }
+
+    // Update pengerjaan jika disediakan
+    if (pengerjaan) {
+      antrian.pengerjaan = pengerjaan;
+    }
+
     await antrian.save();
 
     return res.status(200).json({
-      message: "Status antrian berhasil diperbarui",
+      message: "Data antrian berhasil diperbarui",
       data: {
         id: antrian._id,
         nama: antrian.nama,
         nomorAntrian: antrian.nomorAntrian,
         platNomor: antrian.platNomor,
         status: antrian.status,
+        pengerjaan: antrian.pengerjaan,
         tanggalServis: antrian.tanggalServis,
       }
     });

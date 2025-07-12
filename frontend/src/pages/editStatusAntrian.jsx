@@ -6,14 +6,12 @@ import AdminNavbar from "../components/AdminNavbar";
 import Footer from "../components/footer";
 import "../assets/css/editStatusAntrian.css";
 import moment from "moment";
-import api from "../api"; // Axios instance
+import api from "../api";
 import { Phone, Car } from "lucide-react";
 
 const EditStatus = () => {
   const [queues, setQueues] = useState([]);
-  const [selectedDate, setSelectedDate] = useState(
-    moment().format("YYYY-MM-DD")
-  );
+  const [selectedDate, setSelectedDate] = useState(moment().format("YYYY-MM-DD"));
   const [alert, setAlert] = useState(null);
   const navigate = useNavigate();
 
@@ -27,19 +25,17 @@ const EditStatus = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await api.get(
-          `/antrian/tanggal?tanggal=${selectedDate}`
-        );
+        const response = await api.get(`/antrian/tanggal?tanggal=${selectedDate}`);
         const data = response.data.data;
         const mapped = data.map((item) => ({
           _id: item._id,
-          id: item.nomorAntrian, // Ini akan menjadi nomor antrian utama
+          id: item.nomorAntrian,
           name: item.nama,
           phone: item.noHp,
           plate: item.platNomor,
           status: mapStatus(item.status),
-          vehicleColor: item.vehicleColor || "putih", // Ini akan menjadi kondisi kendaraan
-          waitingTime: item.waitingTime || 0, // Menit tetap ada untuk logika
+          vehicleColor: item.pengerjaan || "putih",
+          waitingTime: item.waitingTime || 0,
           createdAt: item.createdAt || new Date().toISOString(),
         }));
         setQueues(mapped);
@@ -103,8 +99,7 @@ const EditStatus = () => {
         const status = reverseMapStatus(q.status);
         const updateData = {
           status,
-          vehicleColor: q.vehicleColor,
-          waitingTime: calculateWaitingTime(q.createdAt),
+          pengerjaan: q.vehicleColor,
         };
         console.log(`PUT /antrian/nomor/${q._id} =>`, updateData);
         await api.put(`/antrian/nomor/${q._id}`, updateData);
@@ -157,9 +152,7 @@ const EditStatus = () => {
         ) : (
           <div className="queue-grid">
             {queues.map((queue) => {
-              const waitingTime = calculateWaitingTime(queue.createdAt);
               const isRed = queue.vehicleColor === "merah";
-
               return (
                 <div
                   key={queue._id}
@@ -213,7 +206,7 @@ const EditStatus = () => {
                         }
                       >
                         <option value="putih">Dikerjakan</option>
-                        <option value="merah">Belum dikerjakan</option>
+                        <option value="merah">Belum Dikerjakan</option>
                       </select>
                     </div>
                   </div>

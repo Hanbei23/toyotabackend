@@ -57,7 +57,7 @@ const antrianSchema = new mongoose.Schema({
         type : String,
         enum: ['synthetic', 'full synthtic', 'gold']
     },
-        pengerjaan: {
+    pengerjaan: {
         type: String,
         enum: ['putih', 'merah'],
         default: 'putih',
