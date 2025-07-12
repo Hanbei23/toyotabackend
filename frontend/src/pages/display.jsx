@@ -2,7 +2,50 @@
 import { useState, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
 import "../assets/css/display.css"
-import api from "../api"
+import api from "../api" // Axios instance, assuming it's in the same directory or accessible
+
+// Mock components (as they were in the provided PreviewEditStatus.jsx)
+const AdminNavbar = ({ activeMenu }) => (
+  <nav
+    style={{
+      background: "#343a40",
+      color: "white",
+      padding: "15px 20px",
+      display: "flex",
+      justifyContent: "space-between",
+      alignItems: "center",
+    }}
+  >
+    <div className="header-left">
+      <div className="toyota-logo">
+        <img
+          src="https://logos-world.net/wp-content/uploads/2020/04/Toyota-Logo.png"
+          alt="Toyota Logo"
+          className="toyota-logo-img"
+        />
+      </div>
+      <div className="header-text">
+        <div className="service-center-title">TOYOTA SERVICE CENTER</div>
+        <div className="digital-system-subtitle">Digital Queue System</div>
+      </div>
+    </div>
+    <div style={{ color: "#17a2b8" }}>{activeMenu}</div>
+  </nav>
+)
+
+const Footer = () => (
+  <footer
+    style={{
+      background: "#343a40",
+      color: "white",
+      textAlign: "center",
+      padding: "20px",
+      marginTop: "auto",
+    }}
+  >
+    <p>&copy; 2025 Queue Management System. All rights reserved.</p>
+  </footer>
+)
 
 const Display = () => {
   const router = useNavigate()
@@ -59,7 +102,6 @@ const Display = () => {
       .map(Number)
       .sort((a, b) => a - b)
     if (availableQueues.length <= 1) return // Jangan lakukan rotasi
-
     const queueTimer = setInterval(() => {
       setCurrentQueue((prev) => {
         const currentIndex = availableQueues.indexOf(prev)
@@ -67,7 +109,6 @@ const Display = () => {
         return availableQueues[nextIndex]
       })
     }, rotationSpeed * 1000)
-
     return () => clearInterval(queueTimer)
   }, [rotationSpeed, queueData])
 
@@ -131,25 +172,21 @@ const Display = () => {
   // Convert YouTube URL to embeddable format - FIXED
   const getEmbedUrl = (url) => {
     if (!url) return ""
-
     try {
       // Handle youtube.com/watch?v= format
       if (url.includes("youtube.com/watch?v=")) {
         const videoId = url.split("v=")[1].split("&")[0]
         return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=1&modestbranding=1&rel=0`
       }
-
       // Handle youtu.be/ format
       if (url.includes("youtu.be/")) {
         const videoId = url.split("youtu.be/")[1].split("?")[0]
         return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=1&modestbranding=1&rel=0`
       }
-
       // Handle youtube.com/embed/ format (already embedded)
       if (url.includes("youtube.com/embed/")) {
         return url
       }
-
       return url
     } catch (error) {
       console.error("Error converting YouTube URL:", error)
@@ -162,13 +199,11 @@ const Display = () => {
     if (!queueData || !queueData.oil) {
       return "main-section-default"
     }
-
     const oilClasses = {
       gold: "main-section-gold",
       green: "main-section-green",
       gray: "main-section-gray",
     }
-
     return oilClasses[queueData.oil] || "main-section-default"
   }
 
@@ -178,29 +213,24 @@ const Display = () => {
     const availableQueues = Object.keys(queueData)
       .map(Number)
       .sort((a, b) => a - b)
-
     if (availableQueues.length <= 6) {
       // If 6 or fewer queues, show all except current
       return availableQueues.filter((num) => num !== currentQueue)
     }
-
     // For more than 6 queues, implement sliding window
     const currentIndex = availableQueues.indexOf(currentQueue)
     const otherQueues = []
-
     // Get 5 queues around the current queue (sliding window)
     for (let i = 1; i <= 5; i++) {
       const nextIndex = (currentIndex + i) % availableQueues.length
       otherQueues.push(availableQueues[nextIndex])
     }
-
     return otherQueues
   }
 
   // FIXED: Get bottom card class based on oil type and status - Now properly follows oil colors
   const getBottomCardClass = (queueInfo, status) => {
     const baseClass = "bottom-card"
-
     // Override color based on status for visual priority
     switch (status) {
       case "FINISH":
@@ -263,13 +293,10 @@ const Display = () => {
     const isLarge = size === "large"
     const viewBox = isLarge ? "0 0 180 108" : "0 0 80 48"
     const className = isLarge ? "car-icon-large" : "car-icon-small"
-
     // Use dynamic color if queueData is provided
     const actualFillColor = queueData ? getCarColor(queueData.color, isMainDisplay) : fillColor
-
     // Add pulsing effect for red cars
     const shouldPulse = queueData && queueData.color === "red"
-
     return (
       <svg viewBox={viewBox} className={`${className} ${shouldPulse ? "car-overdue" : ""}`}>
         <defs>
@@ -343,13 +370,11 @@ const Display = () => {
       <div className="header">
         <div className="header-left">
           <div className="toyota-logo">
-            <div className="toyota-oval">
-              <div className="toyota-rings">
-                <div className="ring ring-1"></div>
-                <div className="ring ring-2"></div>
-                <div className="ring ring-3"></div>
-              </div>
-            </div>
+            <img
+              src="https://logos-world.net/wp-content/uploads/2020/04/Toyota-Logo.png"
+              alt="Toyota Logo"
+              className="toyota-logo-img"
+            />
           </div>
           <div className="header-text">
             <div className="service-center-title">TOYOTA SERVICE CENTER</div>
@@ -361,7 +386,6 @@ const Display = () => {
           <div className="time">{formatTime(currentTime)}</div>
         </div>
       </div>
-
       {/* Main Content */}
       <div className="main-content">
         {/* Left Section - Current Queue */}
@@ -387,7 +411,6 @@ const Display = () => {
             )}
           </div>
         </div>
-
         {/* Right Section - YouTube Video - FIXED EMBED */}
         <div className="youtube-section">
           {isVideoReady && videoUrl ? (
@@ -418,14 +441,12 @@ const Display = () => {
           )}
         </div>
       </div>
-
       {/* Bottom Queue Cards */}
       <div className="bottom-section">
         <div className="bottom-cards-container">
           {getOtherQueues().map((num) => {
             const queueInfo = queueData[num]
             if (!queueInfo) return null
-
             return (
               <div key={num} className={getBottomCardClass(queueInfo, queueInfo.status)}>
                 <div className="card-queue-number">{num}</div>
@@ -447,7 +468,6 @@ const Display = () => {
           })}
         </div>
       </div>
-
       {/* Footer */}
       <div className="footer">
         <button className="footer-button" onClick={handleBackToQueue}>
@@ -460,7 +480,6 @@ const Display = () => {
           🎥 Ganti Video
         </button>
       </div>
-
       {/* Settings Panel */}
       {showSettings && (
         <div className="modal-overlay">
@@ -488,7 +507,6 @@ const Display = () => {
           </div>
         </div>
       )}
-
       {/* Video Input Panel */}
       {showVideoInput && (
         <div className="modal-overlay">
@@ -527,5 +545,4 @@ const Display = () => {
     </div>
   )
 }
-
 export default Display
