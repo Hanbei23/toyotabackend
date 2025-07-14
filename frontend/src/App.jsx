@@ -9,6 +9,7 @@ import AntrianPages from "./pages/antrianPages";
 import Display from "./pages/display";
 import NotFoundPage from "./pages/404";
 import Displayuser from "./pages/displayuser";
+import Antrianadmin from "./pages/antrianAdmin";
 import { QueueProvider } from "./context/QueueContext";
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
           <Route path="/antrianPages" element={<AntrianPages />} />
           <Route path="/display" element={<Display />} />
           <Route path="/display-user" element={<Displayuser />} />
+          <Route path="/antrian-admin" element={<Antrianadmin />} />
 
           {/* ⛔️ Route wildcard untuk semua rute yang tidak dikenali */}
           <Route path="*" element={<NotFoundPage />} />

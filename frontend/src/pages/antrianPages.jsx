@@ -55,7 +55,7 @@ const AntrianPages = () => {
   };
 
   const handleDisplayQueue = () => {
-    window.open("/display", "_blank");
+    window.open("/display-user", "_blank");
   };
 
   return (
@@ -68,7 +68,7 @@ const AntrianPages = () => {
             className="logo"
           />
           <Link to="/" className="back-to-home">
-            ← Kembali ke dashboard
+            ← Kembali ke Dashboard
           </Link>
         </div>
       </nav>
@@ -84,7 +84,7 @@ const AntrianPages = () => {
             <div className="antrian-display-content">
               <h2>Lihat Display Antrian</h2>
               <p>Monitor antrian real-time seperti di service center</p>
-          <button className="signin-btn" onClick={() => navigate("/display")}>
+          <button className="signin-btn" onClick={() => navigate("/display-user")}>
             Buka Display
           </button>
             </div>

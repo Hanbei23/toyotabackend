@@ -332,3 +332,31 @@ body {
     padding: 16px;
   }
 }
+.antrian-wrapper {
+  margin: 0;
+  padding: 0;
+}
+
+.antrian-container {
+  margin-top: 0; /* pastikan tidak ada jarak dari navbar */
+  padding-top: 0;
+}
+.button-red {
+  background-color: #b91c1c; /* default merah tua */
+  color: white;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.button-red:hover {
+  background-color: #991b1b; /* efek hover */
+}
+
+.button-red.active {
+  background-color: #dc2626; /* saat diklik */
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.2); /* efek fokus/klik */
+}

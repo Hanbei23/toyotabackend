@@ -16,7 +16,7 @@ const AdminNavbar = ({ onMenuChange }) => {
     { id: "tambah-antrian", label: "Tambah Antrian", path: "/tambah-antrian" },
     { id: "edit-status", label: "Edit Status", path: "/edit-antrian" },
     { id: "display-antrian", label: "Display Antrian", path: "/display" },
-    { id: "cari-antrian", label: "Cari Antrian", path: "/antrianPages" },
+{ id: "cari-antrian", label: "Cari Antrian", path: "/antrian-admin" },
   ];
 
   const userMenuItems = [
@@ -470,7 +470,7 @@ const AdminNavbar = ({ onMenuChange }) => {
         navigate("/display");
         break;
       case "cari-antrian":
-        navigate("/antrianPages");
+        navigate("/antrian-admin");
         break;
       default:
         break;

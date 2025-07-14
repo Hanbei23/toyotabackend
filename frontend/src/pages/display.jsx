@@ -502,7 +502,7 @@ const Display = () => {
       {/* Footer */}
       <div className="footer">
         <button className="footer-button" onClick={() => router("/dashboard")}>
-          ← Kembali ke Pencarian Antrian
+          ← Kembali ke Dashboard
         </button>
         <button
           className="footer-button"
