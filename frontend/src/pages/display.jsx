@@ -1,7 +1,7 @@
 "use client"
 import { useState, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
-import "../assets/css/display.css"
+import "../assets/css/displayuser.css"
 import api from "../api" // Axios instance, assuming it's in the same directory or accessible
 
 // Mock components (as they were in the provided PreviewEditStatus.jsx)
@@ -389,25 +389,39 @@ const Display = () => {
       {/* Main Content */}
       <div className="main-content">
         {/* Left Section - Current Queue */}
-        <div className={`main-section ${getMainSectionClass(currentQueueData)}`}>
+        <div
+          className={`main-section ${getMainSectionClass(currentQueueData)}`}
+        >
           <div className="queue-number">{currentQueue}</div>
           <div className="main-center">
             <div className="license-plate">
-              <div className="plate-text">{currentQueueData?.plateNumber || "..."}</div>
+              <div className="plate-text">
+                {currentQueueData?.plateNumber || "..."}
+              </div>
             </div>
             <div className="car-container">
-              <ProfessionalCarIcon size="large" queueData={currentQueueData} isMainDisplay={true} />
+              <ProfessionalCarIcon
+                size="large"
+                queueData={currentQueueData}
+                isMainDisplay={true}
+              />
             </div>
             <div className="status-text">
               {currentQueueData?.status || "LOADING"}
               {currentQueueData?.color === "red" && (
-                <div className="overdue-indicator">{getOverdueMessage(currentQueueData?.status)}</div>
+                <div className="overdue-indicator">
+                  {getOverdueMessage(currentQueueData?.status)}
+                </div>
               )}
             </div>
           </div>
           <div className="oil-drop-container">
             {currentQueueData && (
-              <ProfessionalOilDrop oilType={currentQueueData.oil} size="large" queueId={`main-${currentQueue}`} />
+              <ProfessionalOilDrop
+                oilType={currentQueueData.oil}
+                size="large"
+                queueId={`main-${currentQueue}`}
+              />
             )}
           </div>
         </div>
@@ -421,11 +435,11 @@ const Display = () => {
               allowFullScreen
               referrerPolicy="strict-origin-when-cross-origin"
               onError={() => {
-                console.error("YouTube iframe error")
-                setIsVideoReady(false)
+                console.error("YouTube iframe error");
+                setIsVideoReady(false);
               }}
               onLoad={() => {
-                console.log("YouTube iframe loaded successfully")
+                console.log("YouTube iframe loaded successfully");
               }}
             />
           ) : (
@@ -436,7 +450,9 @@ const Display = () => {
                 </div>
                 <span className="youtube-text">YouTube</span>
               </div>
-              <p className="youtube-instruction">Click "Ganti Video" to add YouTube content</p>
+              <p className="youtube-instruction">
+                Click "Ganti Video" to add YouTube content
+              </p>
             </div>
           )}
         </div>
@@ -445,38 +461,59 @@ const Display = () => {
       <div className="bottom-section">
         <div className="bottom-cards-container">
           {getOtherQueues().map((num) => {
-            const queueInfo = queueData[num]
-            if (!queueInfo) return null
+            const queueInfo = queueData[num];
+            if (!queueInfo) return null;
             return (
-              <div key={num} className={getBottomCardClass(queueInfo, queueInfo.status)}>
+              <div
+                key={num}
+                className={getBottomCardClass(queueInfo, queueInfo.status)}
+              >
                 <div className="card-queue-number">{num}</div>
                 <div className="card-oil-drop">
-                  <ProfessionalOilDrop oilType={queueInfo.oil} size="small" queueId={`card-${num}`} />
+                  <ProfessionalOilDrop
+                    oilType={queueInfo.oil}
+                    size="small"
+                    queueId={`card-${num}`}
+                  />
                 </div>
                 <div className="card-content">
-                  <div className="card-license-plate">{queueInfo.plateNumber}</div>
+                  <div className="card-license-plate">
+                    {queueInfo.plateNumber}
+                  </div>
                   <div className="card-car-container">
-                    <ProfessionalCarIcon size="small" queueData={queueInfo} isMainDisplay={false} />
+                    <ProfessionalCarIcon
+                      size="small"
+                      queueData={queueInfo}
+                      isMainDisplay={false}
+                    />
                   </div>
                   <div className="card-status">
                     {queueInfo.status}
-                    {queueInfo.color === "red" && <span className="overdue-badge">⚠️</span>}
+                    {queueInfo.color === "red" && (
+                      <span className="overdue-badge">⚠️</span>
+                    )}
                   </div>
                 </div>
               </div>
-            )
+            );
           })}
         </div>
       </div>
       {/* Footer */}
       <div className="footer">
-        <button className="footer-button" onClick={handleBackToQueue}>
+        <button className="footer-button" onClick={() => router("/dashboard")}>
           ← Kembali ke Pencarian Antrian
         </button>
-        <button className="footer-button" onClick={() => setShowSettings(!showSettings)}>
+        <button
+          className="footer-button"
+          onClick={() => setShowSettings(!showSettings)}
+        >
           ⚙️ Auto: {rotationSpeed}s
         </button>
-        <button className="footer-button" onClick={() => setShowVideoInput(!showVideoInput)}>
+        <button
+          className="footer-button"
+          onClick={() => setShowVideoInput(!showVideoInput)}
+        >
           🎥 Ganti Video
         </button>
       </div>
@@ -491,7 +528,9 @@ const Display = () => {
                 {[1, 2, 3, 4, 5, 10].map((speed) => (
                   <button
                     key={speed}
-                    className={`speed-button ${rotationSpeed === speed ? "active" : ""}`}
+                    className={`speed-button ${
+                      rotationSpeed === speed ? "active" : ""
+                    }`}
                     onClick={() => setRotationSpeed(speed)}
                   >
                     {speed}s
@@ -500,7 +539,10 @@ const Display = () => {
               </div>
             </div>
             <div className="modal-actions">
-              <button className="close-button" onClick={() => setShowSettings(false)}>
+              <button
+                className="close-button"
+                onClick={() => setShowSettings(false)}
+              >
                 Tutup
               </button>
             </div>
@@ -522,7 +564,8 @@ const Display = () => {
                 className="video-input"
               />
               <p className="video-input-help">
-                Masukkan URL YouTube yang valid (contoh: https://www.youtube.com/watch?v=dQw4w9WgXcQ)
+                Masukkan URL YouTube yang valid (contoh:
+                https://www.youtube.com/watch?v=dQw4w9WgXcQ)
               </p>
             </div>
             <div className="modal-actions">
@@ -532,8 +575,8 @@ const Display = () => {
               <button
                 className="cancel-button"
                 onClick={() => {
-                  setShowVideoInput(false)
-                  setTempVideoUrl("")
+                  setShowVideoInput(false);
+                  setTempVideoUrl("");
                 }}
               >
                 Batal
@@ -543,6 +586,7 @@ const Display = () => {
         </div>
       )}
     </div>
-  )
+  );
 }
+
 export default Display
