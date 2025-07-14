@@ -15,8 +15,8 @@ const AdminNavbar = ({ onMenuChange }) => {
     { id: "dashboard", label: "Dashboard", path: "/dashboard" },
     { id: "tambah-antrian", label: "Tambah Antrian", path: "/tambah-antrian" },
     { id: "edit-status", label: "Edit Status", path: "/edit-antrian" },
-    { id: "display-antrian", label: "Display Antrian", path: "#" },
-    { id: "cari-antrian", label: "Cari Antrian", path: "#" },
+    { id: "display-antrian", label: "Display Antrian", path: "/display" },
+    { id: "cari-antrian", label: "Cari Antrian", path: "/antrianPages" },
   ];
 
   const userMenuItems = [
@@ -466,12 +466,19 @@ const AdminNavbar = ({ onMenuChange }) => {
       case "edit-status":
         navigate("/edit-antrian");
         break;
+      case "display-antrian":
+        navigate("/display");
+        break;
+      case "cari-antrian":
+        navigate("/antrianPages");
+        break;
       default:
         break;
     }
 
     setIsMobileMenuOpen(false);
   };
+  
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
