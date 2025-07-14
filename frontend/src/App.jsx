@@ -6,8 +6,8 @@ import TambahAntrian from "./pages/tambahAntrian";
 import EditAntrian from "./pages/editStatusAntrian";
 import Dashboard from "./pages/dashboard";
 import AntrianPages from "./pages/antrianPages";
-import Display from "./pages/display"; // <-- Tambahkan ini
-import DisplayUser from "./pages/displayuser";
+import Display from "./pages/display";
+import NotFoundPage from "./pages/404"; // ⬅️ Import halaman 404
 import { QueueProvider } from "./context/QueueContext";
 
 function App() {
@@ -22,8 +22,10 @@ function App() {
           <Route path="/edit-antrian" element={<EditAntrian />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/antrianPages" element={<AntrianPages />} />
-          <Route path="/display" element={<Display />} /> {/* Tambahkan ini */}
-          <Route path="/displayuser" element={<DisplayUser />} />
+          <Route path="/display" element={<Display />} />
+
+          {/* ⛔️ Route wildcard untuk semua rute yang tidak dikenali */}
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Router>
     </QueueProvider>
@@ -31,3 +33,4 @@ function App() {
 }
 
 export default App;
+                                    
