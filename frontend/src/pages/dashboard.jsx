@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
 import AdminNavbar from "../components/AdminNavbar";
 import Footer from "../components/footer";
 import api from "../api";
@@ -36,12 +37,13 @@ const Dashboard = () => {
         const { data, summary, total } = response.data;
 
         const mapped = data.map((item) => ({
-          id: item.nomorAntrian,
+          id: item._id,
           name: item.nama,
           phone: item.noHp,
           plate: item.platNomor,
-          status: item.status, // simpan status asli
-          displayStatus: mapStatus(item.status), // hanya untuk ditampilkan
+          nomorAntrian: item.nomorAntrian,
+          status: item.status,
+          displayStatus: mapStatus(item.status),
         }));
 
         setQueues(mapped);
@@ -74,10 +76,33 @@ const Dashboard = () => {
     }
   };
 
-  const handleDelete = (id) => {
-    if (confirm("Yakin ingin menghapus antrian ini?")) {
-      const updated = queues.filter((q) => q.id !== id);
-      setQueues(updated);
+  const handleDelete = async (id) => {
+    const result = await Swal.fire({
+      title: "Yakin ingin menghapus?",
+      text: "Data antrian ini akan dihapus secara permanen.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Ya, hapus!",
+      cancelButtonText: "Batal",
+    });
+
+    if (result.isConfirmed) {
+      try {
+        const token = localStorage.getItem("token");
+        await api.delete(`/antrian/nomor/${id}`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        const updated = queues.filter((q) => q.id !== id);
+        setQueues(updated);
+
+        Swal.fire("Berhasil!", "Data antrian berhasil dihapus.", "success");
+      } catch (error) {
+        console.error("Gagal menghapus antrian:", error);
+        Swal.fire("Gagal!", "Terjadi kesalahan saat menghapus.", "error");
+      }
     }
   };
 
@@ -129,7 +154,7 @@ const Dashboard = () => {
         <div className="queue-list">
           {queues.map((queue) => (
             <div className="queue-card" key={queue.id}>
-              <div className="queue-id">{queue.id}</div>
+              <div className="queue-id">{queue.nomorAntrian}</div>
               <div className="queue-data">
                 <strong>{queue.name}</strong>
                 <p>Nomor HP: {queue.phone}</p>
