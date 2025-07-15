@@ -169,6 +169,29 @@
   color: #1e40af;
 }
 
+/* === DELETE BUTTON === */
+.btn-delete {
+  padding: 0.5rem 1rem;
+  background-color: #ef4444; /* merah cerah */
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-delete:hover {
+  background-color: #dc2626; /* merah gelap saat hover */
+  transform: scale(1.05);
+}
+
+.btn-delete:active {
+  transform: scale(0.98);
+}
+
+
 /* === RESPONSIVE === */
 @media (max-width: 768px) {
   .stat-card {

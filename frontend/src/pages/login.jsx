@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
-import api from "../api"; // Pastikan path sudah sesuai
+import api from "../api";
 import "../assets/css/login.css";
 
 const Login = () => {
@@ -23,7 +23,7 @@ const Login = () => {
     }
 
     setLoading(true);
-    setErrorMsg(""); // Clear error sebelumnya
+    setErrorMsg("");
 
     try {
       const response = await api.post("/login/sign-in", {
@@ -33,11 +33,9 @@ const Login = () => {
 
       const { token, user } = response.data;
 
-      // Simpan token ke localStorage
       localStorage.setItem("token", token);
       localStorage.setItem("user", JSON.stringify(user));
 
-      // Redirect ke halaman dashboard
       navigate("/dashboard");
     } catch (error) {
       const msg = error?.response?.data?.message || "Login gagal";
@@ -94,12 +92,10 @@ const Login = () => {
             {loading ? "Memproses..." : "Login"}
           </button>
 
-          <div
-            className="back-link"
-            onClick={handleBackToHome}
-            style={{ cursor: "pointer" }}
-          >
+          <div className="back-link-wrapper">
+            <button className="back-link" onClick={handleBackToHome}>
             Kembali ke beranda
+            </button>
           </div>
         </div>
       </div>
