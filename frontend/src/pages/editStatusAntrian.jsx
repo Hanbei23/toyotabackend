@@ -15,13 +15,11 @@ const EditStatus = () => {
   const [alert, setAlert] = useState(null);
   const navigate = useNavigate();
 
-  // Cek token login
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (!token) navigate("/login");
   }, [navigate]);
 
-  // Ambil data antrian dari backend berdasarkan tanggal
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -33,7 +31,8 @@ const EditStatus = () => {
           name: item.nama,
           phone: item.noHp,
           plate: item.platNomor,
-          status: mapStatus(item.status),
+          status: item.status, // simpan status asli
+          displayStatus: mapDisplayStatus(item.status),
           vehicleColor: item.pengerjaan || "putih",
           waitingTime: item.waitingTime || 0,
           createdAt: item.createdAt || new Date().toISOString(),
@@ -47,35 +46,35 @@ const EditStatus = () => {
     fetchData();
   }, [selectedDate]);
 
-  const mapStatus = (status) => {
-    switch (status) {
+  const mapDisplayStatus = (status) => {
+    switch (status.toLowerCase()) {
       case "menunggu":
-        return "Menunggu";
+        return "Process";
       case "selesai":
-        return "Selesai";
+        return "Finish";
       case "sudah diambil":
-        return "Sudah Diambil";
+        return "Taken";
       default:
         return status;
     }
   };
 
-  const reverseMapStatus = (status) => {
-    switch (status) {
-      case "Menunggu":
+  const reverseDisplayStatus = (displayStatus) => {
+    switch (displayStatus) {
+      case "Process":
         return "menunggu";
-      case "Selesai":
+      case "Finish":
         return "selesai";
-      case "Sudah Diambil":
+      case "Taken":
         return "sudah diambil";
       default:
-        return status.toLowerCase();
+        return displayStatus.toLowerCase();
     }
   };
 
-  const handleStatusChange = (id, newStatus) => {
+  const handleStatusChange = (id, newDisplayStatus) => {
     const updated = queues.map((q) =>
-      q.id === id ? { ...q, status: newStatus } : q
+      q.id === id ? { ...q, displayStatus: newDisplayStatus } : q
     );
     setQueues(updated);
   };
@@ -87,16 +86,10 @@ const EditStatus = () => {
     setQueues(updated);
   };
 
-  const calculateWaitingTime = (createdAt) => {
-    const now = moment();
-    const created = moment(createdAt);
-    return now.diff(created, "minutes");
-  };
-
   const handleSave = async () => {
     try {
       for (const q of queues) {
-        const status = reverseMapStatus(q.status);
+        const status = reverseDisplayStatus(q.displayStatus);
         const updateData = {
           status,
           pengerjaan: q.vehicleColor,
@@ -186,20 +179,22 @@ const EditStatus = () => {
                     <div className="control-item">
                       <label>STATUS</label>
                       <select
-                        value={queue.status}
+                        className="dustom-dropdown"
+                        value={queue.displayStatus}
                         onChange={(e) =>
                           handleStatusChange(queue.id, e.target.value)
                         }
                       >
-                        <option value="Menunggu">Menunggu</option>
-                        <option value="Selesai">Selesai</option>
-                        <option value="Sudah Diambil">Sudah Diambil</option>
+                        <option value="Process">Process</option>
+                        <option value="Finish">Finish</option>
+                        <option value="Taken">Taken</option>
                       </select>
                     </div>
 
                     <div className="control-item">
                       <label>KONDISI KENDARAAN</label>
                       <select
+                        className="ustom-dropdown"
                         value={queue.vehicleColor}
                         onChange={(e) =>
                           handleVehicleColorChange(queue.id, e.target.value)

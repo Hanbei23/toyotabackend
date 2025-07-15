@@ -40,7 +40,8 @@ const Dashboard = () => {
           name: item.nama,
           phone: item.noHp,
           plate: item.platNomor,
-          status: mapStatus(item.status),
+          status: item.status, // simpan status asli
+          displayStatus: mapStatus(item.status), // hanya untuk ditampilkan
         }));
 
         setQueues(mapped);
@@ -61,13 +62,13 @@ const Dashboard = () => {
   }, [isAuthenticated]);
 
   const mapStatus = (status) => {
-    switch (status) {
+    switch (status.toLowerCase()) {
       case "menunggu":
-        return "Menunggu";
+        return "Process";
       case "selesai":
-        return "Selesai";
+        return "Finish";
       case "sudah diambil":
-        return "Sudah Diambil";
+        return "Taken";
       default:
         return status;
     }
@@ -135,7 +136,7 @@ const Dashboard = () => {
                 <p>Plat Nomor: {queue.plate}</p>
               </div>
               <div className={`badge ${queue.status.toLowerCase().replace(/\s/g, "-")}`}>
-                {queue.status}
+                {queue.displayStatus}
               </div>
               <button className="btn-delete" onClick={() => handleDelete(queue.id)}>
                 Hapus

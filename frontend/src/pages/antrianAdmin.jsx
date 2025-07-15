@@ -31,9 +31,7 @@ const AntrianPages = () => {
 
     try {
       const response = await api.get(
-        `/antrian/nomor/${encodeURIComponent(
-          queueNumber
-        )}?tanggalServis=${queueDate}`
+        `/antrian/nomor/${encodeURIComponent(queueNumber)}?tanggalServis=${queueDate}`
       );
 
       const data = response.data;
@@ -42,7 +40,7 @@ const AntrianPages = () => {
         queueNumber: data.nomorAntrian,
         platNomor: data.platNomor,
         lokasi: data.lokasi,
-        status: data.status,
+        status: mapDisplayStatus(data.status),
         tanggal: queueDate,
         found: true,
       });
@@ -57,8 +55,17 @@ const AntrianPages = () => {
     }
   };
 
-  const handleDisplayQueue = () => {
-    window.open("/display", "_blank");
+  const mapDisplayStatus = (status) => {
+    switch (status?.toLowerCase()) {
+      case "menunggu":
+        return "Process";
+      case "selesai":
+        return "Finish";
+      case "sudah diambil":
+        return "Taken";
+      default:
+        return status;
+    }
   };
 
   return (

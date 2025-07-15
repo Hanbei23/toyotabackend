@@ -381,3 +381,37 @@ body {
     gap: 15px;
   }
 }
+
+.custom-dropdown {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #343a40;
+  background-color: #fff;
+  border: 2px solid #dee2e6;
+  border-radius: 10px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%236c757d' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  padding-right: 45px;
+}
+
+.custom-dropdown:hover {
+  border-color: #adb5bd;
+  background-color: #f8f9fa;
+}
+
+.custom-dropdown:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}

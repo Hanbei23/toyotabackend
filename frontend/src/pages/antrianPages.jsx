@@ -39,7 +39,7 @@ const AntrianPages = () => {
         queueNumber: data.nomorAntrian,
         platNomor: data.platNomor,
         lokasi: data.lokasi,
-        status: data.status,
+        status: mapDisplayStatus(data.status),
         tanggal: queueDate,
         found: true,
       });
@@ -54,8 +54,17 @@ const AntrianPages = () => {
     }
   };
 
-  const handleDisplayQueue = () => {
-    window.open("/display-user", "_blank");
+  const mapDisplayStatus = (status) => {
+    switch (status?.toLowerCase()) {
+      case "menunggu":
+        return "Process";
+      case "selesai":
+        return "Finish";
+      case "sudah diambil":
+        return "Taken";
+      default:
+        return status;
+    }
   };
 
   return (
@@ -84,9 +93,9 @@ const AntrianPages = () => {
             <div className="antrian-display-content">
               <h2>Lihat Display Antrian</h2>
               <p>Monitor antrian real-time seperti di service center</p>
-          <button className="signin-btn" onClick={() => navigate("/display-user")}>
-            Buka Display
-          </button>
+              <button className="signin-btn" onClick={() => navigate("/display-user")}>
+                Buka Display
+              </button>
             </div>
           </div>
 
