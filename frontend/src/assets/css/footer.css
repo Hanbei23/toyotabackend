@@ -1,17 +1,19 @@
 .footer {
-  background-color: #0e0f1b;
-  color: #ffffff;
-  padding: 4rem 2rem 2rem;
-  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .footer-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 2rem;
   max-width: 1200px;
   margin: 0 auto 2rem;
+  width: 100%;
 }
+
 
 .footer-grid h4 {
   font-size: 1.1rem;
@@ -42,19 +44,18 @@
 
 .footer-bottom {
   border-top: 1px solid #333;
+  padding-top: 1.5rem;
   text-align: center;
   font-size: 0.85rem;
   color: #ccc;
-  padding-top: 1.5rem;
+  margin-top: 2rem;
+  width: 100%;
 }
 
 /* ✅ Tambahan Responsif */
 @media (max-width: 768px) {
-  .footer {
-    padding: 2rem 1rem;
-  }
-
   .footer-grid {
+    display: grid;
     grid-template-columns: 1fr;
     text-align: left;
   }
@@ -68,6 +69,8 @@
     display: inline-block;
   }
 }
+
+
 .footer {
   background-color: #1f2937;
   color: white;

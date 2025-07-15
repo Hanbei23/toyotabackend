@@ -143,19 +143,11 @@ const LandingPage = () => {
             kunjungi langsung dealer terdekat Anda.
           </p>
           <div className="cta-buttons">
-            <button
-              className="cta-button"
-              onClick={() => navigate("/tambah-antrian")}
-            >
-              <Calendar size={18} className="inline-icon" /> Booking Sekarang
-            </button>
             <button className="cta-button secondary">Hubungi Kami</button>
           </div>
           <div className="cta-info-grid">
             {[
-              { icon: <Globe size={28} />, text: "Booking Online 24/7" },
               { icon: <Phone size={28} />, text: "Call Center: 0800-1-TOYOTA" },
-              { icon: <MapPin size={28} />, text: "Dealer di 500+ Lokasi" },
             ].map((item, idx) => (
               <div className="cta-info" key={idx}>
                 {item.icon}
