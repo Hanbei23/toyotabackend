@@ -4,6 +4,7 @@ import { PORT } from './config/env.js';
 import authRouter from './routes/auth.route.js';
 import antrianRouter from './routes/antrian.route.js';
 import connectToDatabase from './database/mongodb.js';
+import videoRouter from './routes/video.routes.js';
 
 const app = express();
 
@@ -17,6 +18,7 @@ app.use(express.urlencoded({ extended: false }));
 
 app.use('/api/login', authRouter);
 app.use('/api/antrian', antrianRouter);
+app.use('/api/link', videoRouter);
 
 app.get('/', (req, res) => {
     res.send('Welcome to the Toyota API');
