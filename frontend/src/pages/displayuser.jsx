@@ -95,6 +95,23 @@ const Display = () => {
     fetchData()
   }, [])
 
+  useEffect(() => {
+    const fetchVideo = async () => {
+      try {
+        const res = await api.get("/link/video");
+        const url = res.data?.data?.url;
+        if (url) {
+          setVideoUrl(url);
+          setIsVideoReady(true);
+        }
+      } catch (err) {
+        console.error("Gagal fetch video:", err);
+      }
+    };
+
+    fetchVideo();
+  }, []);
+
   // Sequential queue rotation with sliding window - FIXED NUMERIC SORTING
   useEffect(() => {
     // Fix: Proper numeric sorting instead of string sorting

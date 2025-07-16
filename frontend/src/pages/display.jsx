@@ -3,6 +3,7 @@ import { useState, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
 import "../assets/css/displayuser.css"
 import api from "../api" // Axios instance, assuming it's in the same directory or accessible
+import Swal from "sweetalert2"
 
 // Mock components (as they were in the provided PreviewEditStatus.jsx)
 const AdminNavbar = ({ activeMenu }) => (
@@ -95,6 +96,22 @@ const Display = () => {
     fetchData()
   }, [])
 
+  useEffect(() => {
+    const fetchVideo = async () => {
+      try {
+        const res = await api.get("/link/video"); // ini akan mengakses /api/link/video
+        const backendVideoUrl = res.data.data.url;
+        setVideoUrl(backendVideoUrl);
+        setIsVideoReady(true);
+      } catch (error) {
+        console.error("Gagal ambil video dari backend:", error);
+      }
+    };
+
+    fetchVideo();
+  }, []);
+
+
   // Sequential queue rotation with sliding window - FIXED NUMERIC SORTING
   useEffect(() => {
     // Fix: Proper numeric sorting instead of string sorting
@@ -159,15 +176,41 @@ const Display = () => {
     router.push("/cariAntrian")
   }
 
+const isValidYouTubeUrl = (url) => /^https?:\/\/(www\.)?(youtube\.com\/watch\?v=|youtu\.be\/)/.test(url);
+
   // Handle video URL change - FIXED YOUTUBE EMBED
-  const handleVideoChange = () => {
-    if (tempVideoUrl.trim()) {
-      setVideoUrl(tempVideoUrl)
-      setIsVideoReady(true)
-      setShowVideoInput(false)
-      setTempVideoUrl("")
+  const handleVideoChange = async () => {
+    if (!isValidYouTubeUrl(tempVideoUrl)) {
+      Swal.fire({
+        icon: "error",
+        title: "URL Tidak Valid",
+        text: "Masukkan URL YouTube yang benar",
+      });
+      return;
     }
-  }
+
+    try {
+      await api.put("link/video", { url: tempVideoUrl });
+      Swal.fire({
+        icon: "success",
+        title: "Berhasil",
+        text: "Video berhasil diperbarui!",
+        timer: 1500,
+        showConfirmButton: false,
+      });
+      setVideoUrl(tempVideoUrl);
+      setIsVideoReady(true);
+      setShowVideoInput(false);
+      setTempVideoUrl("");
+    } catch (error) {
+      console.error("Gagal update video:", error);
+      Swal.fire({
+        icon: "error",
+        title: "Gagal",
+        text: "Gagal menyimpan video. Silakan coba lagi.",
+      });
+    }
+  };
 
   // Convert YouTube URL to embeddable format - FIXED
   const getEmbedUrl = (url) => {
