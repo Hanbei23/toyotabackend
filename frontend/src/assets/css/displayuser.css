@@ -130,17 +130,13 @@
 }
 
 /* Main section (left side) - Oil-based colors */
-.main-section {
-  flex: 1;
-  color: white;
-  position: relative;
+.main-content {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 32px;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
-  transition: all 0.5s ease-in-out;
+  flex: 1;
+  max-height: calc(100vh - 200px);
+  padding: 0; /* HAPUS padding agar kiri-kanan rapat */
+  margin: 0;
+  gap: 0; /* pastikan tidak ada jarak antar child */
 }
 
 /* Oil-based main section backgrounds */
@@ -262,8 +258,11 @@
 .youtube-iframe {
   width: 100%;
   height: 100%;
-  aspect-ratio: 16/9;
+  border: none;
+  display: block;
+  object-fit: cover; /* optional */
 }
+
 
 @media (max-width: 768px) {
   .youtube-iframe {

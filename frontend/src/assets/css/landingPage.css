@@ -404,4 +404,32 @@ section p {
     transform: translateY(0);
   }
 }
+/* ===== Tambahan Responsiveness untuk Tombol CTA ===== */
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.cta-button {
+  flex: 1 1 auto;
+  max-width: 220px;
+  min-width: 160px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+
+@media (max-width: 640px) {
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta-button {
+    width: 100%;
+    max-width: 300px;
+  }
+}
 
