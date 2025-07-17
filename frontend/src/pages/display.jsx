@@ -68,33 +68,51 @@ const Display = () => {
     return () => clearInterval(timer)
   }, [])
 
-  useEffect(() => {
-    const fetchData = async () => {
+  const fetchData = async () => {
       try {
-        const res = await api.get("/antrian/display")
-        const backendData = res.data.data
-        const newQueueData = {}
+        const res = await api.get("/antrian/display");
+        const backendData = res.data.data;
+        const newQueueData = {};
         backendData.forEach((item) => {
-          const nomor = item.nomorAntrian
+          const nomor = item.nomorAntrian;
           newQueueData[nomor] = {
-            status: item.status === "menunggu" ? "PROCESS" : item.status === "selesai" ? "FINISH" : "TAKEN",
+            status:
+              item.status === "menunggu"
+                ? "PROCESS"
+                : item.status === "selesai"
+                ? "FINISH"
+                : "TAKEN",
             plateNumber: item.platNomor,
             color: item.pengerjaan === "merah" ? "red" : "white",
-            oil: item.oli === "synthetic" ? "gray" : item.oli === "full synthtic" ? "green" : "gold",
+            oil:
+              item.oli === "synthetic"
+                ? "gray"
+                : item.oli === "full synthtic"
+                ? "green"
+                : "gold",
             startTime: Date.now(),
-          }
-        })
-        setQueueData(newQueueData)
-        // Jika hanya 1 data, set currentQueue ke satu-satunya nomorAntrian
+          };
+        });
+        setQueueData(newQueueData);
         if (Object.keys(newQueueData).length === 1) {
-          setCurrentQueue(Number(Object.keys(newQueueData)[0]))
+          setCurrentQueue(Number(Object.keys(newQueueData)[0]));
         }
       } catch (err) {
-        console.error("Gagal fetch antrian:", err)
+        console.error("Gagal fetch antrian:", err);
       }
-    }
-    fetchData()
-  }, [])
+  };
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      fetchData();
+    }, 15000); // 15 detik
+
+    return () => clearInterval(interval); // cleanup saat komponen unmount
+  }, []);
+
+  useEffect(() => {
+    fetchData();
+  }, []);
 
   useEffect(() => {
     const fetchVideo = async () => {

@@ -1,5 +1,5 @@
 "use client"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useCallback, useRef } from "react"
 import { useNavigate } from "react-router-dom"
 import "../assets/css/display.css"
 import api from "../api" // Axios instance, assuming it's in the same directory or accessible
@@ -58,43 +58,67 @@ const Display = () => {
   const [tempVideoUrl, setTempVideoUrl] = useState("")
   const [isVideoReady, setIsVideoReady] = useState(false)
   const [queueData, setQueueData] = useState({})
+  
+  // Refs untuk menyimpan timer ID agar bisa dibersihkan dengan benar
+  const rotationTimerRef = useRef(null)
+  const dataRefreshTimerRef = useRef(null)
+  const clockTimerRef = useRef(null)
 
   // Update current time every second
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentTime(new Date())
     }, 1000)
+    clockTimerRef.current = timer
     return () => clearInterval(timer)
   }, [])
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const res = await api.get("/antrian/display")
-        const backendData = res.data.data
-        const newQueueData = {}
-        backendData.forEach((item) => {
-          const nomor = item.nomorAntrian
-          newQueueData[nomor] = {
-            status: item.status === "menunggu" ? "PROCESS" : item.status === "selesai" ? "FINISH" : "TAKEN",
-            plateNumber: item.platNomor,
-            color: item.pengerjaan === "merah" ? "red" : "white",
-            oil: item.oli === "synthetic" ? "gray" : item.oli === "full synthtic" ? "green" : "gold",
-            startTime: Date.now(),
-          }
-        })
-        setQueueData(newQueueData)
-        // Jika hanya 1 data, set currentQueue ke satu-satunya nomorAntrian
-        if (Object.keys(newQueueData).length === 1) {
-          setCurrentQueue(Number(Object.keys(newQueueData)[0]))
+  // Fungsi untuk fetch data antrian - dibuat sebagai useCallback agar stabil
+  const fetchQueueData = useCallback(async () => {
+    try {
+      const res = await api.get("/antrian/display")
+      const backendData = res.data.data
+      const newQueueData = {}
+      
+      backendData.forEach((item) => {
+        const nomor = item.nomorAntrian
+        newQueueData[nomor] = {
+          status: item.status === "menunggu" ? "PROCESS" : item.status === "selesai" ? "FINISH" : "TAKEN",
+          plateNumber: item.platNomor,
+          color: item.pengerjaan === "merah" ? "red" : "white",
+          oil: item.oli === "synthetic" ? "gray" : item.oli === "full synthtic" ? "green" : "gold",
+          startTime: Date.now(),
         }
-      } catch (err) {
-        console.error("Gagal fetch antrian:", err)
-      }
+      })
+      
+      setQueueData(newQueueData)
+      
+      // REMOVED: Jangan set currentQueue disini, biarkan useEffect terpisah yang handle
+    } catch (err) {
+      console.error("Gagal fetch antrian:", err)
     }
-    fetchData()
   }, [])
 
+  // Initial data fetch dan setup auto refresh setiap detik
+  useEffect(() => {
+    // Fetch data pertama kali
+    fetchQueueData()
+    
+    // Setup auto refresh setiap detik
+    const refreshTimer = setInterval(() => {
+      fetchQueueData()
+    }, 1000)
+    
+    dataRefreshTimerRef.current = refreshTimer
+    
+    return () => {
+      if (dataRefreshTimerRef.current) {
+        clearInterval(dataRefreshTimerRef.current)
+      }
+    }
+  }, [fetchQueueData])
+
+  // Fetch video URL (hanya sekali saat component mount)
   useEffect(() => {
     const fetchVideo = async () => {
       try {
@@ -112,22 +136,75 @@ const Display = () => {
     fetchVideo();
   }, []);
 
-  // Sequential queue rotation with sliding window - FIXED NUMERIC SORTING
+  // Auto rotation untuk antrian - FIXED: Hanya restart saat rotationSpeed berubah
   useEffect(() => {
-    // Fix: Proper numeric sorting instead of string sorting
+    // Clear existing rotation timer
+    if (rotationTimerRef.current) {
+      clearInterval(rotationTimerRef.current)
+    }
+
+    // Proper numeric sorting instead of string sorting
     const availableQueues = Object.keys(queueData)
       .map(Number)
       .sort((a, b) => a - b)
-    if (availableQueues.length <= 1) return // Jangan lakukan rotasi
-    const queueTimer = setInterval(() => {
+    
+    // Jangan lakukan rotasi jika data kurang dari 2
+    if (availableQueues.length <= 1) {
+      return
+    }
+
+    // Setup rotation timer
+    const rotationTimer = setInterval(() => {
       setCurrentQueue((prev) => {
-        const currentIndex = availableQueues.indexOf(prev)
-        const nextIndex = (currentIndex + 1) % availableQueues.length
-        return availableQueues[nextIndex]
+        // Ambil data terbaru dari queueData untuk memastikan konsistensi
+        const currentAvailableQueues = Object.keys(queueData)
+          .map(Number)
+          .sort((a, b) => a - b)
+        
+        // Jika queue yang sedang ditampilkan sudah tidak ada, ambil yang pertama
+        if (!currentAvailableQueues.includes(prev)) {
+          return currentAvailableQueues[0] || prev
+        }
+        
+        const currentIndex = currentAvailableQueues.indexOf(prev)
+        const nextIndex = (currentIndex + 1) % currentAvailableQueues.length
+        return currentAvailableQueues[nextIndex]
       })
     }, rotationSpeed * 1000)
-    return () => clearInterval(queueTimer)
-  }, [rotationSpeed, queueData])
+    
+    rotationTimerRef.current = rotationTimer
+
+    // Cleanup function
+    return () => {
+      if (rotationTimerRef.current) {
+        clearInterval(rotationTimerRef.current)
+      }
+    }
+  }, [rotationSpeed]) // FIXED: Hanya dependency pada rotationSpeed, bukan queueData
+
+  // Separate effect untuk handle queue data changes tanpa mengganggu rotation
+  useEffect(() => {
+    // Jika currentQueue tidak ada di queueData yang baru, set ke queue pertama yang tersedia
+    const availableQueues = Object.keys(queueData)
+      .map(Number)
+      .sort((a, b) => a - b)
+    
+    if (availableQueues.length > 0 && !availableQueues.includes(currentQueue)) {
+      setCurrentQueue(availableQueues[0])
+    }
+    
+    // Jika hanya 1 data, set currentQueue ke satu-satunya nomorAntrian
+    if (availableQueues.length === 1) {
+      setCurrentQueue(availableQueues[0])
+    }
+  }, [queueData, currentQueue])
+  useEffect(() => {
+    return () => {
+      if (rotationTimerRef.current) clearInterval(rotationTimerRef.current)
+      if (dataRefreshTimerRef.current) clearInterval(dataRefreshTimerRef.current)
+      if (clockTimerRef.current) clearInterval(clockTimerRef.current)
+    }
+  }, [])
 
   // Get oil color based on type
   const getOilColor = (type) => {
@@ -602,4 +679,3 @@ const Display = () => {
 
 const DisplayUser = Display;
 export default DisplayUser;
-
