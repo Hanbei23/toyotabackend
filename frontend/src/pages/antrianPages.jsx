@@ -103,7 +103,7 @@ const AntrianPages = () => {
             <h2>Cari Antrian Anda</h2>
             <div className="antrian-input-row">
               <input
-                placeholder="Nomor antrian (contoh: A-2025-001)"
+                placeholder="Nomor antrian (contoh: 1)"
                 value={queueNumber}
                 onChange={(e) => setQueueNumber(e.target.value)}
                 disabled={isLoading}
