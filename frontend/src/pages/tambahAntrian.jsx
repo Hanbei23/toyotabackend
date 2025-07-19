@@ -160,10 +160,10 @@ const TambahAntrian = () => {
                   className="input-field"
                 >
                   <option value="">-- Pilih Jenis Oli --</option>
-                  <option value="gold">🟨 Gold (Premium)</option>
-                  <option value="synthetic">⚪ Synthetic (Standar)</option>
+                  <option value="gold">🟨 Gold</option>
+                  <option value="synthetic">⚪ Synthetic</option>
                   <option value="full synthtic">
-                    🟩 Full Synthetic (Optimal)
+                    🟩 Full Synthetic
                   </option>
                 </select>
               </div>
