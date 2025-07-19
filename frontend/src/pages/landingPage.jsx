@@ -5,6 +5,7 @@ import Footer from "../components/footer";
 import heroToyota from "../assets/img/heroToyota.png";
 import toyotaService from "../assets/img/toyotaService.png";
 import "../assets/css/landingPage.css";
+import mobile from "../assets/img/mobile.png";
 import {
   Users,
   CheckCircle,
@@ -42,15 +43,21 @@ const LandingPage = () => {
 
       {/* Hero Section */}
       <section className="hero-section-fixed">
-        <img src={heroToyota} alt="Toyota Hero" className="hero-image" />
+        <picture>
+          <source media="(max-width: 768px)" srcSet={mobile} />
+          <img src={heroToyota} alt="Toyota Hero" className="hero-image" />
+        </picture>
         <div className="hero-overlay">
           <button className="signin-btn" onClick={() => navigate("/login")}>
             Sign In
           </button>
         </div>
         <div className="hero-button-container">
-          <button className="signin-btn" onClick={() => navigate("/antrianPages")}>
-          Cari Antrian
+          <button
+            className="signin-btn"
+            onClick={() => navigate("/antrianPages")}
+          >
+            Cari Antrian
           </button>
         </div>
       </section>

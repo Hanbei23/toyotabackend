@@ -76,12 +76,12 @@ body {
   bottom: 15%;
   left: 5%;
   z-index: 10;
-  text-align: center;
+  text-align: left; /* atau start */
 }
 
 .hero-btn {
   background: #dc2626;
-  color: #fff;
+  color: #000000;
   border: none;
   border-radius: 999px;
   padding: 0.6rem 1.5rem;
@@ -322,13 +322,13 @@ section p {
 /* ===== Responsive Fixes ===== */
 @media (max-width: 768px) {
   .hero-overlay {
-    top: 10%;
+    top: 16%;       /* ✅ pas di bawah navbar */
     right: 5%;
     transform: none;
   }
 
   .hero-button-container {
-    bottom: 10%;
+    bottom: 18%;
     left: 50%;
     transform: translateX(-50%);
   }
@@ -430,6 +430,26 @@ section p {
   .cta-button {
     width: 100%;
     max-width: 300px;
+  }
+}
+
+body {
+  font-size: 14px;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+}
+/* ===== Tombol Umum (Sign In & Cari Antrian) ===== */
+
+
+@media (max-width: 768px) {
+  .hero-image {
+    width: 100%;
+    height: 80vh;
+    max-height: 80vh;
+    object-fit: cover;
+    object-position: center top;
   }
 }
 
