@@ -18,6 +18,21 @@ const Dashboard = () => {
     sudahDiambil: 0,
   });
 
+  // ✅ Amankan status
+  const mapStatus = (status) => {
+    if (!status || typeof status !== "string") return "❓ Tidak Diketahui";
+    switch (status.toLowerCase()) {
+      case "menunggu":
+        return "Process";
+      case "selesai":
+        return "Finish";
+      case "sudah diambil":
+        return "Taken";
+      default:
+        return "❓ Tidak Diketahui";
+    }
+  };
+
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (!token) {
@@ -42,7 +57,7 @@ const Dashboard = () => {
           phone: item.noHp,
           plate: item.platNomor,
           nomorAntrian: item.nomorAntrian,
-          status: item.status,
+          status: item.status || "unknown",
           displayStatus: mapStatus(item.status),
         }));
 
@@ -62,19 +77,6 @@ const Dashboard = () => {
 
     fetchAntrian();
   }, [isAuthenticated]);
-
-  const mapStatus = (status) => {
-    switch (status.toLowerCase()) {
-      case "menunggu":
-        return "Process";
-      case "selesai":
-        return "Finish";
-      case "sudah diambil":
-        return "Taken";
-      default:
-        return status;
-    }
-  };
 
   const handleDelete = async (id) => {
     const result = await Swal.fire({
@@ -107,7 +109,11 @@ const Dashboard = () => {
   };
 
   if (isAuthenticated === null) {
-    return <div className="dashboard-wrapper"><p>⏳ Memeriksa autentikasi...</p></div>;
+    return (
+      <div className="dashboard-wrapper">
+        <p>⏳ Memeriksa autentikasi...</p>
+      </div>
+    );
   }
 
   if (isAuthenticated === false) {
@@ -160,7 +166,13 @@ const Dashboard = () => {
                 <p>Nomor HP: {queue.phone}</p>
                 <p>Plat Nomor: {queue.plate}</p>
               </div>
-              <div className={`badge ${queue.status.toLowerCase().replace(/\s/g, "-")}`}>
+              <div
+                className={`badge ${
+                  queue.status
+                    ? queue.status.toLowerCase().replace(/\s/g, "-")
+                    : "unknown"
+                }`}
+              >
                 {queue.displayStatus}
               </div>
               <button className="btn-delete" onClick={() => handleDelete(queue.id)}>

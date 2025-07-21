@@ -57,10 +57,11 @@ const antrianSchema = new mongoose.Schema({
         type : String,
         enum: ['synthetic', 'full synthtic', 'gold']
     },
-    pengerjaan: {
+    estimasi: {
         type: String,
-        enum: ['putih', 'merah'],
-        default: 'putih',
+        required: [true, 'Estimasi diperlukan'],
+        trim: true,
+        maxlength: 50,
     },
 }, { timestamps: true });
 

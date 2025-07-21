@@ -11,16 +11,22 @@ export const tambahAntrian = async (req, res) => {
       tanggalServis,
       keterangan = "",
       lokasi = "Tunas Toyota Cimone",
-      oli
+      oli,
+      estimasi, 
     } = req.body;
 
-    if (!nama || !noHp || !platNomor || !jenisMobil || !tanggalServis || !oli) {
-      return res.status(400).json({ message: "Semua field wajib diisi termasuk jenis oli!" });
+    if (!nama || !noHp || !platNomor || !jenisMobil || !tanggalServis || !oli || !estimasi) {
+      return res.status(400).json({ message: "Semua field wajib diisi termasuk jenis oli dan estimasi!" });
     }
 
     const validOli = ['synthetic', 'full synthtic', 'gold'];
     if (!validOli.includes(oli)) {
       return res.status(400).json({ message: "Jenis oli tidak valid!" });
+    }
+
+    const estimasiPattern = /(\d+)\s?(menit|jam)/i;
+    if (!estimasiPattern.test(estimasi)) {
+      return res.status(400).json({ message: "Format estimasi tidak valid. Contoh: '30 menit', '1 jam'" });
     }
 
     const servisDate = moment(tanggalServis).startOf("day").toDate();
@@ -42,7 +48,8 @@ export const tambahAntrian = async (req, res) => {
       keterangan,
       nomorAntrian,
       lokasi,
-      oli
+      oli,
+      estimasi, 
     });
 
     await antrianBaru.save();
@@ -141,7 +148,6 @@ export const getAntrianHariIni = async (req, res) => {
     const endOfToday = moment().endOf("day").toDate();
     const { status } = req.query;
 
-    // Filter berdasarkan tanggal (dan status jika diberikan)
     const filter = {
       tanggalServis: { $gte: today, $lte: endOfToday }
     };
@@ -149,12 +155,10 @@ export const getAntrianHariIni = async (req, res) => {
       filter.status = status;
     }
 
-    // Ambil data antrian hari ini, hanya field tertentu
     const antrianHariIni = await Antrian.find(filter)
       .sort({ nomorAntrian: 1 })
-      .select("nama nomorAntrian noHp status platNomor");
+      .select("nama nomorAntrian platNomor noHp status"); // ✅ tambahkan status
 
-    // Hitung total tiap status
     const [menunggu, selesai, sudahDiambil] = await Promise.all([
       Antrian.countDocuments({ tanggalServis: { $gte: today, $lte: endOfToday }, status: "menunggu" }),
       Antrian.countDocuments({ tanggalServis: { $gte: today, $lte: endOfToday }, status: "selesai" }),
@@ -233,7 +237,7 @@ export const getAntrianByTanggal = async (req, res) => {
       tanggalServis: { $gte: startOfDay, $lte: endOfDay }
     })
       .sort({ nomorAntrian: 1 })
-      .select("nama nomorAntrian noHp status platNomor pengerjaan createdAt");
+      .select("nama nomorAntrian noHp status platNomor createdAt");
 
     return res.status(200).json({
       message: `Daftar antrian untuk tanggal ${moment(parsedDate).format("YYYY-MM-DD")}`,
@@ -253,46 +257,35 @@ export const getAntrianByTanggal = async (req, res) => {
 export const editStatusById = async (req, res) => {
   try {
     const { id } = req.params;
-    const { status, pengerjaan } = req.body;
+    const { status } = req.body;
 
-    // Validasi status (jika ada)
+    // Validasi status
     if (status && !['menunggu', 'selesai', 'sudah diambil'].includes(status)) {
       return res.status(400).json({ message: "Status tidak valid" });
     }
+    const updated = await Antrian.findByIdAndUpdate(
+      id,
+      { status },
+      {
+        new: true, 
+        runValidators: true
+      }
+    );
 
-    // Validasi pengerjaan (jika ada)
-    if (pengerjaan && !['putih', 'merah'].includes(pengerjaan)) {
-      return res.status(400).json({ message: "Pengerjaan tidak valid" });
-    }
-
-    // Cari antrian berdasarkan ID
-    const antrian = await Antrian.findById(id);
-    if (!antrian) {
+    if (!updated) {
       return res.status(404).json({ message: "Data antrian tidak ditemukan" });
     }
-
-    // Update status jika disediakan
-    if (status) {
-      antrian.status = status;
-    }
-
-    // Update pengerjaan jika disediakan
-    if (pengerjaan) {
-      antrian.pengerjaan = pengerjaan;
-    }
-
-    await antrian.save();
 
     return res.status(200).json({
       message: "Data antrian berhasil diperbarui",
       data: {
-        id: antrian._id,
-        nama: antrian.nama,
-        nomorAntrian: antrian.nomorAntrian,
-        platNomor: antrian.platNomor,
-        status: antrian.status,
-        pengerjaan: antrian.pengerjaan,
-        tanggalServis: antrian.tanggalServis,
+        id: updated._id,
+        nama: updated.nama,
+        nomorAntrian: updated.nomorAntrian,
+        platNomor: updated.platNomor,
+        noHp: updated.noHp,
+        status: updated.status,
+        tanggalServis: updated.tanggalServis,
       }
     });
 
