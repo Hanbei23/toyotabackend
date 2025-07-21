@@ -175,35 +175,19 @@ const EditStatus = () => {
                     </div>
                   </div>
 
-                  <div className="status-controls">
-                    <div className="control-item">
-                      <label>STATUS</label>
-                      <select
-                        className="dustom-dropdown"
-                        value={queue.displayStatus}
-                        onChange={(e) =>
-                          handleStatusChange(queue.id, e.target.value)
-                        }
-                      >
-                        <option value="Process">Process</option>
-                        <option value="Finish">Finish</option>
-                        <option value="Taken">Taken</option>
-                      </select>
-                    </div>
-
-                    <div className="control-item">
-                      <label>KONDISI KENDARAAN</label>
-                      <select
-                        className="ustom-dropdown"
-                        value={queue.vehicleColor}
-                        onChange={(e) =>
-                          handleVehicleColorChange(queue.id, e.target.value)
-                        }
-                      >
-                        <option value="putih">Dikerjakan</option>
-                        <option value="merah">Belum Dikerjakan</option>
-                      </select>
-                    </div>
+                  <div className="control-item select-align-right">
+                    <label>Status</label>
+                    <select
+                      className="custom-dropdown small-dropdown"
+                      value={queue.displayStatus}
+                      onChange={(e) =>
+                        handleStatusChange(queue.id, e.target.value)
+                      }
+                    >
+                      <option value="Process">Process</option>
+                      <option value="Finish">Finish</option>
+                      <option value="Taken">Taken</option>
+                    </select>
                   </div>
                 </div>
               );

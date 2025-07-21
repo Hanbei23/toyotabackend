@@ -30,8 +30,10 @@ const TambahAntrian = () => {
     jenisMobil: "",
     tanggalServis: "",
     keterangan: "",
-    oli: "", // ✅ field baru
+    oli: "",
+    jamSelesai: "", // ✅
   });
+
 
   const [loading, setLoading] = useState(false);
 
@@ -162,9 +164,7 @@ const TambahAntrian = () => {
                   <option value="">-- Pilih Jenis Oli --</option>
                   <option value="gold">🟨 Gold</option>
                   <option value="synthetic">⚪ Synthetic</option>
-                  <option value="full synthtic">
-                    🟩 Full Synthetic
-                  </option>
+                  <option value="full synthtic">🟩 Full Synthetic</option>
                 </select>
               </div>
 
@@ -178,6 +178,17 @@ const TambahAntrian = () => {
                   className="input-field"
                 />
               </div>
+            </div>
+            <div className="form-group">
+              <label>Jam Estimasi Selesai</label>
+              <input
+                type="time"
+                name="jamSelesai"
+                value={formData.jamSelesai}
+                onChange={handleChange}
+                className="input-field"
+                placeholder="Contoh: 14:30"
+              />
             </div>
 
             <div className="form-group">

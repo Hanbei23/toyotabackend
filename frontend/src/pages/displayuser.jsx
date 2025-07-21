@@ -1,122 +1,129 @@
-"use client"
-import { useState, useEffect, useCallback, useRef } from "react"
-import { useNavigate } from "react-router-dom"
-import "../assets/css/display.css"
-import api from "../api" // Axios instance, assuming it's in the same directory or accessible
-
-// Mock components (as they were in the provided PreviewEditStatus.jsx)
-const AdminNavbar = ({ activeMenu }) => (
-  <nav
-    style={{
-      background: "#343a40",
-      color: "white",
-      padding: "15px 20px",
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center",
-    }}
-  >
-    <div className="header-left">
-      <div className="toyota-logo">
-        <img
-          src="https://logos-world.net/wp-content/uploads/2020/04/Toyota-Logo.png"
-          alt="Toyota Logo"
-          className="toyota-logo-img"
-        />
-      </div>
-      <div className="header-text">
-        <div className="service-center-title">TOYOTA SERVICE CENTER</div>
-        <div className="digital-system-subtitle">Digital Queue System</div>
-      </div>
-    </div>
-    <div style={{ color: "#17a2b8" }}>{activeMenu}</div>
-  </nav>
-)
-
-const Footer = () => (
-  <footer
-    style={{
-      background: "#343a40",
-      color: "white",
-      textAlign: "center",
-      padding: "20px",
-      marginTop: "auto",
-    }}
-  >
-    <p>&copy; 2025 Queue Management System. All rights reserved.</p>
-  </footer>
-)
+"use client";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { useNavigate } from "react-router-dom";
+import "../assets/css/displayuser.css";
+import api from "../api"; // Axios instance, assuming it's in the same directory or accessible
+import Swal from "sweetalert2";
 
 const Display = () => {
-  const router = useNavigate()
-  const [currentQueue, setCurrentQueue] = useState(1)
-  const [rotationSpeed, setRotationSpeed] = useState(3)
-  const [currentTime, setCurrentTime] = useState(new Date())
-  const [showSettings, setShowSettings] = useState(false)
-  const [showVideoInput, setShowVideoInput] = useState(false)
-  const [videoUrl, setVideoUrl] = useState("")
-  const [tempVideoUrl, setTempVideoUrl] = useState("")
-  const [isVideoReady, setIsVideoReady] = useState(false)
-  const [queueData, setQueueData] = useState({})
-  
+  const navigate = useNavigate();
+  const [currentQueue, setCurrentQueue] = useState(1);
+  const [rotationSpeed, setRotationSpeed] = useState(3);
+  const [currentTime, setCurrentTime] = useState(new Date());
+  const [showSettings, setShowSettings] = useState(false);
+  const [showVideoInput, setShowVideoInput] = useState(false);
+  const [videoUrl, setVideoUrl] = useState("");
+  const [tempVideoUrl, setTempVideoUrl] = useState("");
+  const [isVideoReady, setIsVideoReady] = useState(false);
+  const [queueData, setQueueData] = useState({});
+
   // Refs untuk menyimpan timer ID agar bisa dibersihkan dengan benar
-  const rotationTimerRef = useRef(null)
-  const dataRefreshTimerRef = useRef(null)
-  const clockTimerRef = useRef(null)
+  const rotationTimerRef = useRef(null);
+  const dataRefreshTimerRef = useRef(null);
+  const clockTimerRef = useRef(null);
+
+  // Mock API function (if you need to use mock data during development)
+  const mockApiCall = (url) => {
+    if (url === "/antrian/display") {
+      return {
+        data: {
+          data: [
+            {
+              nomorAntrian: 1,
+              status: "menunggu",
+              platNomor: "B 1234 CD",
+              pengerjaan: "white",
+              oli: "synthetic",
+            },
+            {
+              nomorAntrian: 2,
+              status: "selesai",
+              platNomor: "B 5678 EF",
+              pengerjaan: "merah",
+              oli: "full synthtic",
+            },
+            {
+              nomorAntrian: 3,
+              status: "menunggu",
+              platNomor: "B 9012 GH",
+              pengerjaan: "white",
+              oli: "synthetic",
+            },
+          ],
+        },
+      };
+    }
+    if (url === "/link/video") {
+      return {
+        data: {
+          data: {
+            url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          },
+        },
+      };
+    }
+    return { data: { data: [] } };
+  };
 
   // Update current time every second
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentTime(new Date())
-    }, 1000)
-    clockTimerRef.current = timer
-    return () => clearInterval(timer)
-  }, [])
+      setCurrentTime(new Date());
+    }, 1000);
+    clockTimerRef.current = timer;
+    return () => clearInterval(timer);
+  }, []);
 
   // Fungsi untuk fetch data antrian - dibuat sebagai useCallback agar stabil
   const fetchQueueData = useCallback(async () => {
     try {
-      const res = await api.get("/antrian/display")
-      const backendData = res.data.data
-      const newQueueData = {}
-      
+      const res = await api.get("/antrian/display");
+      const backendData = res.data.data;
+      const newQueueData = {};
+
       backendData.forEach((item) => {
-        const nomor = item.nomorAntrian
+        const nomor = item.nomorAntrian;
         newQueueData[nomor] = {
-          status: item.status === "menunggu" ? "PROCESS" : item.status === "selesai" ? "FINISH" : "TAKEN",
+          status:
+            item.status === "menunggu"
+              ? "PROCESS"
+              : item.status === "selesai"
+              ? "FINISH"
+              : "TAKEN",
           plateNumber: item.platNomor,
           color: item.pengerjaan === "merah" ? "red" : "white",
-          oil: item.oli === "synthetic" ? "gray" : item.oli === "full synthtic" ? "green" : "gold",
+          oil:
+            item.oli === "synthetic"
+              ? "gray"
+              : item.oli === "full synthtic"
+              ? "green"
+              : "gold",
           startTime: Date.now(),
-        }
-      })
-      
-      setQueueData(newQueueData)
-      
-      // REMOVED: Jangan set currentQueue disini, biarkan useEffect terpisah yang handle
+        };
+      });
+
+      setQueueData(newQueueData);
     } catch (err) {
-      console.error("Gagal fetch antrian:", err)
+      console.error("Gagal fetch antrian:", err);
     }
-  }, [])
+  }, []);
 
   // Initial data fetch dan setup auto refresh setiap detik
   useEffect(() => {
-    // Fetch data pertama kali
-    fetchQueueData()
-    
-    // Setup auto refresh setiap detik
+    fetchQueueData();
+
     const refreshTimer = setInterval(() => {
-      fetchQueueData()
-    }, 1000)
-    
-    dataRefreshTimerRef.current = refreshTimer
-    
+      fetchQueueData();
+    }, 1000);
+
+    dataRefreshTimerRef.current = refreshTimer;
+
     return () => {
       if (dataRefreshTimerRef.current) {
-        clearInterval(dataRefreshTimerRef.current)
+        clearInterval(dataRefreshTimerRef.current);
       }
-    }
-  }, [fetchQueueData])
+    };
+  }, [fetchQueueData]);
 
   // Fetch video URL (hanya sekali saat component mount)
   useEffect(() => {
@@ -132,7 +139,6 @@ const Display = () => {
         console.error("Gagal fetch video:", err);
       }
     };
-
     fetchVideo();
   }, []);
 
@@ -140,93 +146,108 @@ const Display = () => {
   useEffect(() => {
     // Clear existing rotation timer
     if (rotationTimerRef.current) {
-      clearInterval(rotationTimerRef.current)
+      clearInterval(rotationTimerRef.current);
     }
-
     // Proper numeric sorting instead of string sorting
     const availableQueues = Object.keys(queueData)
       .map(Number)
-      .sort((a, b) => a - b)
-    
+      .sort((a, b) => a - b);
+
     // Jangan lakukan rotasi jika data kurang dari 2
     if (availableQueues.length <= 1) {
-      return
+      return;
     }
-
     // Setup rotation timer
     const rotationTimer = setInterval(() => {
       setCurrentQueue((prev) => {
         // Ambil data terbaru dari queueData untuk memastikan konsistensi
         const currentAvailableQueues = Object.keys(queueData)
           .map(Number)
-          .sort((a, b) => a - b)
-        
+          .sort((a, b) => a - b);
+
         // Jika queue yang sedang ditampilkan sudah tidak ada, ambil yang pertama
         if (!currentAvailableQueues.includes(prev)) {
-          return currentAvailableQueues[0] || prev
+          return currentAvailableQueues[0] || prev;
         }
-        
-        const currentIndex = currentAvailableQueues.indexOf(prev)
-        const nextIndex = (currentIndex + 1) % currentAvailableQueues.length
-        return currentAvailableQueues[nextIndex]
-      })
-    }, rotationSpeed * 1000)
-    
-    rotationTimerRef.current = rotationTimer
 
+        const currentIndex = currentAvailableQueues.indexOf(prev);
+        const nextIndex = (currentIndex + 1) % currentAvailableQueues.length;
+        return currentAvailableQueues[nextIndex];
+      });
+    }, rotationSpeed * 1000);
+
+    rotationTimerRef.current = rotationTimer;
     // Cleanup function
     return () => {
       if (rotationTimerRef.current) {
-        clearInterval(rotationTimerRef.current)
+        clearInterval(rotationTimerRef.current);
       }
-    }
-  }, [rotationSpeed]) // FIXED: Hanya dependency pada rotationSpeed, bukan queueData
+    };
+  }, [rotationSpeed]); // FIXED: Hanya dependency pada rotationSpeed, bukan queueData
 
   // Separate effect untuk handle queue data changes tanpa mengganggu rotation
   useEffect(() => {
     // Jika currentQueue tidak ada di queueData yang baru, set ke queue pertama yang tersedia
     const availableQueues = Object.keys(queueData)
       .map(Number)
-      .sort((a, b) => a - b)
-    
+      .sort((a, b) => a - b);
+
     if (availableQueues.length > 0 && !availableQueues.includes(currentQueue)) {
-      setCurrentQueue(availableQueues[0])
+      setCurrentQueue(availableQueues[0]);
     }
-    
+
     // Jika hanya 1 data, set currentQueue ke satu-satunya nomorAntrian
     if (availableQueues.length === 1) {
-      setCurrentQueue(availableQueues[0])
+      setCurrentQueue(availableQueues[0]);
     }
-  }, [queueData, currentQueue])
+  }, [queueData, currentQueue]);
+
   useEffect(() => {
     return () => {
-      if (rotationTimerRef.current) clearInterval(rotationTimerRef.current)
-      if (dataRefreshTimerRef.current) clearInterval(dataRefreshTimerRef.current)
-      if (clockTimerRef.current) clearInterval(clockTimerRef.current)
-    }
-  }, [])
+      if (rotationTimerRef.current) clearInterval(rotationTimerRef.current);
+      if (dataRefreshTimerRef.current)
+        clearInterval(dataRefreshTimerRef.current);
+      if (clockTimerRef.current) clearInterval(clockTimerRef.current);
+    };
+  }, []);
 
   // Get oil color based on type
   const getOilColor = (type) => {
     switch (type) {
       case "gold":
-        return "#D4AF37"
+        return "#D4AF37";
       case "green":
-        return "#16A34A"
+        return "#16A34A";
       case "gray":
-        return "#6B7280"
+        return "#6B7280";
       default:
-        return "#D4AF37"
+        return "#D4AF37";
     }
-  }
+  };
+
+  // Get oil type display text - NEW FUNCTION
+  const getOilTypeText = (oilType) => {
+    switch (oilType) {
+      case "gold":
+        return "Gold Full Synthetic";
+      case "green":
+        return "Full Synthetic";
+      case "gray":
+        return "Synthetic";
+      default:
+        return "Gold Full Synthetic";
+    }
+  };
 
   // Get car color based on queue data
   const getCarColor = (queueColor, isMainDisplay = false) => {
     if (queueColor === "red") {
-      return isMainDisplay ? "rgba(239, 68, 68, 0.95)" : "rgba(239, 68, 68, 0.9)"
+      return isMainDisplay
+        ? "rgba(239, 68, 68, 0.95)"
+        : "rgba(239, 68, 68, 0.9)";
     }
-    return isMainDisplay ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.9)"
-  }
+    return isMainDisplay ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.9)";
+  };
 
   // Get overdue message based on status
   const getOverdueMessage = (status) => {
@@ -234,9 +255,9 @@ const Display = () => {
       PROCESS: "⚠️ OVERDUE PROCESSING",
       FINISH: "⚠️ OVERDUE PICKUP",
       TAKEN: "⚠️ OVERDUE COLLECTION",
-    }
-    return messages[status] || "⚠️ OVERDUE"
-  }
+    };
+    return messages[status] || "⚠️ OVERDUE";
+  };
 
   // Format time
   const formatTime = (date) => {
@@ -245,92 +266,92 @@ const Display = () => {
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit",
-    })
-  }
+    });
+  };
 
   // Handle back to queue search
   const handleBackToQueue = () => {
-    router.push("/cariAntrian")
-  }
+    navigate.push("/cariAntrian");
+  };
 
   // Handle video URL change - FIXED YOUTUBE EMBED
   const handleVideoChange = () => {
     if (tempVideoUrl.trim()) {
-      setVideoUrl(tempVideoUrl)
-      setIsVideoReady(true)
-      setShowVideoInput(false)
-      setTempVideoUrl("")
+      setVideoUrl(tempVideoUrl);
+      setIsVideoReady(true);
+      setShowVideoInput(false);
+      setTempVideoUrl("");
     }
-  }
+  };
 
   // Convert YouTube URL to embeddable format - FIXED
   const getEmbedUrl = (url) => {
-    if (!url) return ""
+    if (!url) return "";
     try {
       // Handle youtube.com/watch?v= format
       if (url.includes("youtube.com/watch?v=")) {
-        const videoId = url.split("v=")[1].split("&")[0]
-        return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=1&modestbranding=1&rel=0`
+        const videoId = url.split("v=")[1].split("&")[0];
+        return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=1&modestbranding=1&rel=0`;
       }
       // Handle youtu.be/ format
       if (url.includes("youtu.be/")) {
-        const videoId = url.split("youtu.be/")[1].split("?")[0]
-        return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=1&modestbranding=1&rel=0`
+        const videoId = url.split("youtu.be/")[1].split("?")[0];
+        return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=1&modestbranding=1&rel=0`;
       }
       // Handle youtube.com/embed/ format (already embedded)
       if (url.includes("youtube.com/embed/")) {
-        return url
+        return url;
       }
-      return url
+      return url;
     } catch (error) {
-      console.error("Error converting YouTube URL:", error)
-      return url
+      console.error("Error converting YouTube URL:", error);
+      return url;
     }
-  }
+  };
 
   // Get dynamic main section color based on oil type
   const getMainSectionClass = (queueData) => {
     if (!queueData || !queueData.oil) {
-      return "main-section-default"
+      return "main-section-default";
     }
     const oilClasses = {
       gold: "main-section-gold",
       green: "main-section-green",
       gray: "main-section-gray",
-    }
-    return oilClasses[queueData.oil] || "main-section-default"
-  }
+    };
+    return oilClasses[queueData.oil] || "main-section-default";
+  };
 
   // Get sliding window of queues for bottom display - FIXED NUMERIC SORTING
   const getOtherQueues = () => {
     // Fix: Proper numeric sorting instead of string sorting
     const availableQueues = Object.keys(queueData)
       .map(Number)
-      .sort((a, b) => a - b)
+      .sort((a, b) => a - b);
     if (availableQueues.length <= 6) {
       // If 6 or fewer queues, show all except current
-      return availableQueues.filter((num) => num !== currentQueue)
+      return availableQueues.filter((num) => num !== currentQueue);
     }
     // For more than 6 queues, implement sliding window
-    const currentIndex = availableQueues.indexOf(currentQueue)
-    const otherQueues = []
+    const currentIndex = availableQueues.indexOf(currentQueue);
+    const otherQueues = [];
     // Get 5 queues around the current queue (sliding window)
     for (let i = 1; i <= 5; i++) {
-      const nextIndex = (currentIndex + i) % availableQueues.length
-      otherQueues.push(availableQueues[nextIndex])
+      const nextIndex = (currentIndex + i) % availableQueues.length;
+      otherQueues.push(availableQueues[nextIndex]);
     }
-    return otherQueues
-  }
+    return otherQueues;
+  };
 
   // FIXED: Get bottom card class based on oil type and status - Now properly follows oil colors
   const getBottomCardClass = (queueInfo, status) => {
-    const baseClass = "bottom-card"
+    const baseClass = "bottom-card";
     // Override color based on status for visual priority
     switch (status) {
       case "FINISH":
-        return `${baseClass} card-finish`
+        return `${baseClass} card-finish`;
       case "TAKEN":
-        return `${baseClass} card-taken`
+        return `${baseClass} card-taken`;
       case "PROCESS":
       default:
         // FIXED: Use oil-based colors for ALL queue numbers (including 10+)
@@ -339,24 +360,47 @@ const Display = () => {
             gold: "card-gold",
             green: "card-green",
             gray: "card-gray",
-          }
-          return `${baseClass} ${oilClasses[queueInfo.oil] || "card-default"}`
+          };
+          return `${baseClass} ${oilClasses[queueInfo.oil] || "card-default"}`;
         }
-        return `${baseClass} card-default`
+        return `${baseClass} card-default`;
     }
-  }
+  };
 
   // Professional Oil Drop Component
-  const ProfessionalOilDrop = ({ oilType = "gold", size = "large", queueId }) => {
-    const isLarge = size === "large"
-    const width = isLarge ? 40 : 16
-    const height = isLarge ? 52 : 21
+  const ProfessionalOilDrop = ({
+    oilType = "gold",
+    size = "large",
+    queueId,
+  }) => {
+    const isLarge = size === "large";
+    const width = isLarge ? 40 : 16;
+    const height = isLarge ? 52 : 21;
     return (
-      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="oil-drop">
+      <svg
+        width={width}
+        height={height}
+        viewBox={`0 0 ${width} ${height}`}
+        className="oil-drop"
+      >
         <defs>
-          <linearGradient id={`oilGradient-${queueId}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor={getOilColor(oilType)} stopOpacity="1" />
-            <stop offset="100%" stopColor={getOilColor(oilType)} stopOpacity="0.85" />
+          <linearGradient
+            id={`oilGradient-${queueId}`}
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%"
+          >
+            <stop
+              offset="0%"
+              stopColor={getOilColor(oilType)}
+              stopOpacity="1"
+            />
+            <stop
+              offset="100%"
+              stopColor={getOilColor(oilType)}
+              stopOpacity="0.85"
+            />
           </linearGradient>
           <radialGradient id={`oilShine-${queueId}`} cx="35%" cy="30%" r="30%">
             <stop offset="0%" stopColor="rgba(255,255,255,0.4)" />
@@ -379,20 +423,30 @@ const Display = () => {
           fill={`url(#oilShine-${queueId})`}
         />
       </svg>
-    )
-  }
+    );
+  };
 
   // Professional Car Component with dynamic color support
-  const ProfessionalCarIcon = ({ size = "large", fillColor = "#374151", queueData = null, isMainDisplay = false }) => {
-    const isLarge = size === "large"
-    const viewBox = isLarge ? "0 0 180 108" : "0 0 80 48"
-    const className = isLarge ? "car-icon-large" : "car-icon-small"
+  const ProfessionalCarIcon = ({
+    size = "large",
+    fillColor = "#374151",
+    queueData = null,
+    isMainDisplay = false,
+  }) => {
+    const isLarge = size === "large";
+    const viewBox = isLarge ? "0 0 180 108" : "0 0 80 48";
+    const className = isLarge ? "car-icon-large" : "car-icon-small";
     // Use dynamic color if queueData is provided
-    const actualFillColor = queueData ? getCarColor(queueData.color, isMainDisplay) : fillColor
+    const actualFillColor = queueData
+      ? getCarColor(queueData.color, isMainDisplay)
+      : fillColor;
     // Add pulsing effect for red cars
-    const shouldPulse = queueData && queueData.color === "red"
+    const shouldPulse = queueData && queueData.color === "red";
     return (
-      <svg viewBox={viewBox} className={`${className} ${shouldPulse ? "car-overdue" : ""}`}>
+      <svg
+        viewBox={viewBox}
+        className={`${className} ${shouldPulse ? "car-overdue" : ""}`}
+      >
         <defs>
           <linearGradient
             id={`carBodyGradient-${size}-${queueData?.color || "default"}`}
@@ -404,33 +458,75 @@ const Display = () => {
             <stop offset="0%" stopColor={actualFillColor} />
             <stop offset="100%" stopColor={actualFillColor} stopOpacity="0.9" />
           </linearGradient>
-          <linearGradient id={`windowGradient-${size}`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient
+            id={`windowGradient-${size}`}
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%"
+          >
             <stop offset="0%" stopColor="rgba(255,255,255,0.1)" />
             <stop offset="100%" stopColor="rgba(255,255,255,0.05)" />
           </linearGradient>
         </defs>
         <path
-          d={isLarge ? "M 36 58 L 144 58 L 140 76 L 40 76 Z" : "M 16 26 L 64 26 L 62 34 L 18 34 Z"}
-          fill={`url(#carBodyGradient-${size}-${queueData?.color || "default"})`}
+          d={
+            isLarge
+              ? "M 36 58 L 144 58 L 140 76 L 40 76 Z"
+              : "M 16 26 L 64 26 L 62 34 L 18 34 Z"
+          }
+          fill={`url(#carBodyGradient-${size}-${
+            queueData?.color || "default"
+          })`}
           stroke="rgba(0,0,0,0.1)"
           strokeWidth="0.5"
         />
         <path
-          d={isLarge ? "M 50 58 L 130 58 L 121 40 L 59 40 Z" : "M 22 26 L 58 26 L 54 18 L 26 18 Z"}
-          fill={`url(#carBodyGradient-${size}-${queueData?.color || "default"})`}
+          d={
+            isLarge
+              ? "M 50 58 L 130 58 L 121 40 L 59 40 Z"
+              : "M 22 26 L 58 26 L 54 18 L 26 18 Z"
+          }
+          fill={`url(#carBodyGradient-${size}-${
+            queueData?.color || "default"
+          })`}
           stroke="rgba(0,0,0,0.1)"
           strokeWidth="0.5"
         />
         <path
-          d={isLarge ? "M 54 56 L 126 56 L 119 43 L 61 43 Z" : "M 24 25 L 56 25 L 53 19 L 27 19 Z"}
+          d={
+            isLarge
+              ? "M 54 56 L 126 56 L 119 43 L 61 43 Z"
+              : "M 24 25 L 56 25 L 53 19 L 27 19 Z"
+          }
           fill={`url(#windowGradient-${size})`}
           stroke="rgba(0,0,0,0.05)"
           strokeWidth="0.5"
         />
-        <circle cx={isLarge ? "59" : "26"} cy={isLarge ? "76" : "34"} r={isLarge ? "7" : "3"} fill="#2D3748" />
-        <circle cx={isLarge ? "121" : "54"} cy={isLarge ? "76" : "34"} r={isLarge ? "7" : "3"} fill="#2D3748" />
-        <circle cx={isLarge ? "59" : "26"} cy={isLarge ? "76" : "34"} r={isLarge ? "4.5" : "2"} fill="#4A5568" />
-        <circle cx={isLarge ? "121" : "54"} cy={isLarge ? "76" : "34"} r={isLarge ? "4.5" : "2"} fill="#4A5568" />
+        <circle
+          cx={isLarge ? "59" : "26"}
+          cy={isLarge ? "76" : "34"}
+          r={isLarge ? "7" : "3"}
+          fill="#2D3748"
+        />
+        <circle
+          cx={isLarge ? "121" : "54"}
+          cy={isLarge ? "76" : "34"}
+          r={isLarge ? "7" : "3"}
+          fill="#2D3748"
+        />
+        <circle
+          cx={isLarge ? "59" : "26"}
+          cy={isLarge ? "76" : "34"}
+          r={isLarge ? "4.5" : "2"}
+          fill="#4A5568"
+        />
+        <circle
+          cx={isLarge ? "121" : "54"}
+          cy={isLarge ? "76" : "34"}
+          r={isLarge ? "4.5" : "2"}
+          fill="#4A5568"
+        />
         <circle
           cx={isLarge ? "144" : "64"}
           cy={isLarge ? "63" : "28"}
@@ -452,11 +548,11 @@ const Display = () => {
           opacity="0.8"
         />
       </svg>
-    )
-  }
+    );
+  };
 
   // Get current queue data
-  const currentQueueData = queueData[currentQueue]
+  const currentQueueData = queueData[currentQueue];
 
   return (
     <div className="display-container">
@@ -480,6 +576,7 @@ const Display = () => {
           <div className="time">{formatTime(currentTime)}</div>
         </div>
       </div>
+
       {/* Main Content */}
       <div className="main-content">
         {/* Left Section - Current Queue */}
@@ -511,14 +608,20 @@ const Display = () => {
           </div>
           <div className="oil-drop-container">
             {currentQueueData && (
-              <ProfessionalOilDrop
-                oilType={currentQueueData.oil}
-                size="large"
-                queueId={`main-${currentQueue}`}
-              />
+              <>
+                <ProfessionalOilDrop
+                  oilType={currentQueueData.oil}
+                  size="large"
+                  queueId={`main-${currentQueue}`}
+                />
+                <div className="oil-type-text">
+                  {getOilTypeText(currentQueueData.oil)}
+                </div>
+              </>
             )}
           </div>
         </div>
+
         {/* Right Section - YouTube Video - FIXED EMBED */}
         <div className="youtube-section">
           {isVideoReady && videoUrl ? (
@@ -551,6 +654,7 @@ const Display = () => {
           )}
         </div>
       </div>
+
       {/* Bottom Queue Cards */}
       <div className="bottom-section">
         <div className="bottom-cards-container">
@@ -593,9 +697,13 @@ const Display = () => {
           })}
         </div>
       </div>
+
       {/* Footer */}
       <div className="footer">
-        <button className="footer-button" onClick={() => router("/antrianPages")}>
+        <button
+          className="footer-button"
+          onClick={() => navigate("/antrianPages")}
+        >
           ← Kembali ke Pencarian Antrian
         </button>
         <button
@@ -604,7 +712,14 @@ const Display = () => {
         >
           ⚙️ Auto: {rotationSpeed}s
         </button>
+        <button
+          className="footer-button"
+          onClick={() => setShowVideoInput(!showVideoInput)}
+        >
+          📹 Ganti Video
+        </button>
       </div>
+
       {/* Settings Panel */}
       {showSettings && (
         <div className="modal-overlay">
@@ -637,6 +752,7 @@ const Display = () => {
           </div>
         </div>
       )}
+
       {/* Video Input Panel */}
       {showVideoInput && (
         <div className="modal-overlay">
@@ -675,7 +791,6 @@ const Display = () => {
       )}
     </div>
   );
-}
+};
 
-const DisplayUser = Display;
-export default DisplayUser;
+export default Display;

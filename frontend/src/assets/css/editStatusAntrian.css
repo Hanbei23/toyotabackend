@@ -25,12 +25,18 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 40px;
-  padding-left: 20px; /* Align with image */
+  padding-left: 20px; /* Ini harus DIHAPUS atau DISESUAIKAN */
 }
 
-.title-group {
-  flex-grow: 1;
+
+.date-input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  margin-left: 40px; /* Tambah ini */
 }
+
 
 .main-title {
   font-size: 36px;
@@ -76,13 +82,13 @@ body {
   background: transparent;
   border: none;
   color: white;
-  font-size: 16px;
-  font-weight: 600;
-  padding-right: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 2px 4px;
   cursor: pointer;
-  -webkit-appearance: none; /* Remove default date picker icon */
+  -webkit-appearance: none;
   appearance: none;
-  width: 120px; /* Adjust width to fit content */
+  width: 90px; /* Lebih kecil dari sebelumnya */
 }
 
 .date-input-wrapper input[type="date"]::-webkit-calendar-picker-indicator {
@@ -228,12 +234,13 @@ body {
 /* Status Controls */
 .status-controls {
   display: grid;
-  grid-template-columns: repeat(2, 1fr); /* Changed to equal columns */
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
+  align-items: end;
 }
 
+
 .control-item {
-  display: flex;
   flex-direction: column;
   gap: 8px;
 }
@@ -247,12 +254,12 @@ body {
 }
 
 .control-item select {
-  padding: 12px 15px;
+  padding: 12px 25px;
   border: 1px solid #ced4da;
   border-radius: 6px;
   background: white;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 100;
   color: #495057;
   transition: border-color 0.2s ease;
   -webkit-appearance: none; /* Remove default arrow */
@@ -263,7 +270,7 @@ body {
   background-position: right 10px center;
   background-size: 12px;
   width: 100%; /* Ensure select fills its column */
-  padding-right: 30px; /* Ensure enough space for text and arrow */
+  padding-right: 200px; /* Ensure enough space for text and arrow */
 }
 
 .control-item select:focus {
@@ -378,7 +385,7 @@ body {
 
   .status-controls {
     grid-template-columns: 1fr;
-    gap: 15px;
+    gap: 20px;
   }
 }
 
@@ -415,3 +422,8 @@ body {
   border-color: #007bff;
   box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
 }
+
+.control-item.select-align-right {
+  align-items: flex-end;
+}
+

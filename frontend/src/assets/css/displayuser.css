@@ -37,46 +37,9 @@
   align-items: center;
 }
 
-.toyota-oval {
-  background: white;
-  border-radius: 50%;
-  width: 40px;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-.toyota-rings {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.ring {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  border: 2px solid #dc2626;
-  border-radius: 50%;
-}
-
-.ring-1 {
-  width: 24px;
-  height: 16px;
-}
-
-.ring-2 {
-  width: 16px;
-  height: 24px;
-}
-
-.ring-3 {
-  width: 8px;
-  height: 8px;
+.toyota-logo-img {
+  height: 40px;
+  width: auto;
 }
 
 .header-text {
@@ -106,7 +69,6 @@
   align-items: flex-end;
 }
 
-
 .date {
   font-size: 12px;
   font-weight: 500;
@@ -127,29 +89,34 @@
   display: flex;
   flex: 1;
   max-height: calc(100vh - 200px);
+  padding: 0;
+  margin: 0;
+  gap: 0;
 }
 
 /* Main section (left side) - Oil-based colors */
-.main-content {
+.main-section {
+  flex: 0.95;
+  position: relative;
   display: flex;
-  flex: 1;
-  max-height: calc(100vh - 200px);
-  padding: 0; /* HAPUS padding agar kiri-kanan rapat */
-  margin: 0;
-  gap: 0; /* pastikan tidak ada jarak antar child */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  padding: 24px;
 }
 
 /* Oil-based main section backgrounds */
 .main-section-gold {
-  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  background: linear-gradient(135deg, #d97306 0%, #d97306 100%);
 }
 
 .main-section-green {
-  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  background: linear-gradient(135deg, #069a26 0%, #069a26 100%);
 }
 
 .main-section-gray {
-  background: linear-gradient(135deg, #475569 0%, #334155 100%);
+  background: linear-gradient(135deg, #033ce7 0%, #033ce7 100%);
 }
 
 .main-section-default {
@@ -184,7 +151,7 @@
 }
 
 .plate-text {
-  font-size: 20px;
+  font-size: 28px;
   font-weight: bold;
   letter-spacing: 0.1em;
   text-align: center;
@@ -216,6 +183,26 @@
   position: absolute;
   top: 24px;
   right: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Oil Type Text - NEW STYLING */
+.oil-type-text {
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(0, 0, 0, 0.2);
+  padding: 4px 8px;
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  white-space: nowrap;
 }
 
 /* Car overdue animation */
@@ -260,9 +247,8 @@
   height: 100%;
   border: none;
   display: block;
-  object-fit: cover; /* optional */
+  object-fit: cover;
 }
-
 
 @media (max-width: 768px) {
   .youtube-iframe {
@@ -428,11 +414,10 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap; /* ✅ tambahan penting */
-  gap: 8px; /* ✅ biar tombol tidak terlalu mepet */
+  flex-wrap: wrap;
+  gap: 8px;
   box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1);
 }
-
 
 .footer-button {
   background: rgba(255, 255, 255, 0.15);
@@ -654,63 +639,62 @@
     font-size: 20px;
   }
   .plate-text {
-    font-size: 16px;
+    font-size: 20px;
   }
   .footer-button {
     font-size: 12px;
     padding: 6px 12px;
   }
 }
+
 @media (max-width: 1024px) {
   .main-content {
     flex-direction: column;
     max-height: unset;
   }
-
   .main-section,
   .youtube-section {
     width: 100%;
     min-height: 50vh;
   }
 }
+
 @media (max-width: 480px) {
   .car-icon-large {
     width: 96px;
     height: 64px;
   }
-
   .oil-drop-container svg {
     width: 24px;
     height: 32px;
   }
 }
+
 @media (max-width: 480px) {
   .bottom-cards-container {
     flex-direction: column;
   }
-
   .bottom-card {
     width: 100%;
     flex: none;
   }
 }
+
 @media (max-width: 480px) {
- .toyota-logo img {
-  width: 80px;
-  height: auto;
-  display: block;
-  object-fit: contain;
-}
-
-
+  .toyota-logo img {
+    width: 80px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
   .service-center-title {
     font-size: 16px;
   }
-
   .digital-system-subtitle {
     font-size: 10px;
   }
 }
+
 .footer-button:active {
   background-color: #0f6c7b;
 }
@@ -718,28 +702,28 @@
 .footer-button-icon {
   font-size: 1.2rem;
 }
+
 @media (max-width: 480px) {
   .footer-button {
     font-size: 12px;
     padding: 10px;
-    flex: 1 1 100%; /* Tombol full width di mobile */
+    flex: 1 1 100%;
     text-align: center;
   }
-
- .header {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.header-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  text-align: right;
-  gap: 4px;
+  .header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    gap: 4px;
+  }
 }
 
 @media (max-width: 500px) {
@@ -747,30 +731,25 @@
     flex-direction: column;
     align-items: flex-start;
   }
-
   .header-right {
     width: 100%;
     align-items: flex-start;
     text-align: left;
     margin-top: 8px;
   }
-
   .date {
     font-size: 13px;
   }
-
   .time {
     font-size: 22px;
   }
 }
 
-}
 @media (max-width: 500px) {
   .toyota-logo img {
     max-width: 100px;
     height: auto;
   }
-
   .header-left {
     width: 100%;
     display: flex;
@@ -779,4 +758,3 @@
     align-items: center;
   }
 }
-
