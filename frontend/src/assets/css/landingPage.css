@@ -453,3 +453,7 @@ h1, h2, h3 {
   }
 }
 
+.antrian-title {
+  margin-top: 65px; /* Atau coba 16px jika ingin lebih sedikit */
+  text-align: center; /* Opsional: agar teks lebih rapi */
+}

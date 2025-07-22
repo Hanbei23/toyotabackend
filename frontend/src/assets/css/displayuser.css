@@ -37,9 +37,46 @@
   align-items: center;
 }
 
-.toyota-logo-img {
-  height: 40px;
-  width: auto;
+.toyota-oval {
+  background: white;
+  border-radius: 50%;
+  width: 40px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.toyota-rings {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid #dc2626;
+  border-radius: 50%;
+}
+
+.ring-1 {
+  width: 24px;
+  height: 16px;
+}
+
+.ring-2 {
+  width: 16px;
+  height: 24px;
+}
+
+.ring-3 {
+  width: 8px;
+  height: 8px;
 }
 
 .header-text {
@@ -106,20 +143,21 @@
   padding: 24px;
 }
 
-/* Oil-based main section backgrounds */
+/* Oil-based main section backgrounds - FIXED to match new getOilColor */
 .main-section-gold {
-  background: linear-gradient(135deg, #d97306 0%, #d97306 100%);
+  background: linear-gradient(135deg, #daa520 0%, #b8860b 100%); /* Goldenrod to DarkGoldenrod */
 }
 
 .main-section-green {
-  background: linear-gradient(135deg, #069a26 0%, #069a26 100%);
+  background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%); /* Darker Blue to even Darker Blue */
 }
 
 .main-section-gray {
-  background: linear-gradient(135deg, #033ce7 0%, #033ce7 100%);
+  background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%); /* Medium Green to Dark Green */
 }
 
 .main-section-default {
+  /* Default to gray if oil type is not recognized */
   background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
 }
 
@@ -327,32 +365,34 @@
   border-radius: 8px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
+  border: 3px solid transparent; /* Base border for status indication */
 }
 
-/* Oil-based bottom card colors */
+/* Oil-based bottom card colors - FIXED to match new getOilColor */
 .card-gold {
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  background: linear-gradient(135deg, #daa520 0%, #b8860b 100%); /* Goldenrod to DarkGoldenrod */
 }
 
 .card-green {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%); /* Darker Blue to even Darker Blue */
 }
 
 .card-gray {
-  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%); /* Medium Green to Dark Green */
 }
 
 .card-default {
+  /* Fallback if oil type is not recognized, using a neutral color */
   background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
 }
 
-/* Status-based overrides */
-.card-finish {
-  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%) !important;
+/* Status-based border overrides (only border, not background) */
+.card-border-finish {
+  border-color: #22c55e; /* Green border for finished */
 }
 
-.card-taken {
-  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+.card-border-taken {
+  border-color: #ef4444; /* Red border for taken */
 }
 
 .card-queue-number {
@@ -682,10 +722,8 @@
 
 @media (max-width: 480px) {
   .toyota-logo img {
-    width: 80px;
+    max-width: 100px;
     height: auto;
-    display: block;
-    object-fit: contain;
   }
   .service-center-title {
     font-size: 16px;

@@ -2,8 +2,97 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import "../assets/css/displayuser.css";
-import api from "../api"; // Axios instance, assuming it's in the same directory or accessible
+// import api from "../api"; // Comment out or remove the real API import for now
 import Swal from "sweetalert2";
+
+// Mock API instance for demonstration. In a real app, this would be your actual API client.
+// For Next.js, consider using Server Actions or Route Handlers for data fetching.
+const mockApi = {
+  get: async (url) => {
+    if (url === "/antrian/display") {
+      // Simulating data from admin input (tanggalServis and estimasi)
+      return {
+        data: {
+          data: [
+            {
+              nomorAntrian: 1,
+              status: "menunggu",
+              platNomor: "B 1234 CD",
+              pengerjaan: "white",
+              oli: "synthetic",
+              tanggalServis: "2025-07-22", // Tanggal servis
+              estimasi: "10:00", // Jam estimasi selesai
+            },
+            {
+              nomorAntrian: 2,
+              status: "menunggu",
+              platNomor: "B 5678 EF",
+              pengerjaan: "white",
+              oli: "full synthtic",
+              tanggalServis: "2025-07-22",
+              estimasi: "11:30",
+            },
+            {
+              nomorAntrian: 3,
+              status: "menunggu",
+              platNomor: "B 9012 GH",
+              pengerjaan: "white",
+              oli: "synthetic",
+              tanggalServis: "2025-07-22",
+              estimasi: "12:45",
+            },
+            {
+              nomorAntrian: 4,
+              status: "menunggu",
+              platNomor: "B 1111 AA",
+              pengerjaan: "white",
+              oli: "gold",
+              tanggalServis: "2025-07-22",
+              estimasi: "14:00",
+            },
+            {
+              nomorAntrian: 5,
+              status: "menunggu",
+              platNomor: "B 2222 BB",
+              pengerjaan: "white",
+              oli: "synthetic",
+              tanggalServis: "2025-07-22",
+              estimasi: "15:15",
+            },
+            {
+              nomorAntrian: 6,
+              status: "menunggu",
+              platNomor: "B 3333 CC",
+              pengerjaan: "white",
+              oli: "full synthtic",
+              tanggalServis: "2025-07-22",
+              estimasi: "16:30",
+            },
+            {
+              nomorAntrian: 7,
+              status: "menunggu",
+              platNomor: "B 4444 DD",
+              pengerjaan: "white",
+              oli: "gold",
+              tanggalServis: "2025-07-22",
+              estimasi: "17:45",
+            },
+          ],
+        },
+      }
+    }
+    if (url === "/link/video") {
+      return {
+        data: {
+          data: {
+            url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", // Example YouTube URL
+          },
+        },
+      }
+    }
+    return { data: { data: [] } }
+  },
+}
 
 const Display = () => {
   const navigate = useNavigate();
@@ -16,54 +105,15 @@ const Display = () => {
   const [tempVideoUrl, setTempVideoUrl] = useState("");
   const [isVideoReady, setIsVideoReady] = useState(false);
   const [queueData, setQueueData] = useState({});
-
-  // Refs untuk menyimpan timer ID agar bisa dibersihkan dengan benar
   const rotationTimerRef = useRef(null);
   const dataRefreshTimerRef = useRef(null);
   const clockTimerRef = useRef(null);
+  const latestQueueData = useRef(queueData); // Ref to hold the latest queueData for rotation
 
-  // Mock API function (if you need to use mock data during development)
-  const mockApiCall = (url) => {
-    if (url === "/antrian/display") {
-      return {
-        data: {
-          data: [
-            {
-              nomorAntrian: 1,
-              status: "menunggu",
-              platNomor: "B 1234 CD",
-              pengerjaan: "white",
-              oli: "synthetic",
-            },
-            {
-              nomorAntrian: 2,
-              status: "selesai",
-              platNomor: "B 5678 EF",
-              pengerjaan: "merah",
-              oli: "full synthtic",
-            },
-            {
-              nomorAntrian: 3,
-              status: "menunggu",
-              platNomor: "B 9012 GH",
-              pengerjaan: "white",
-              oli: "synthetic",
-            },
-          ],
-        },
-      };
-    }
-    if (url === "/link/video") {
-      return {
-        data: {
-          data: {
-            url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-          },
-        },
-      };
-    }
-    return { data: { data: [] } };
-  };
+  // Update latestQueueData ref whenever queueData changes
+  useEffect(() => {
+    latestQueueData.current = queueData;
+  }, [queueData]);
 
   // Update current time every second
   useEffect(() => {
@@ -77,31 +127,38 @@ const Display = () => {
   // Fungsi untuk fetch data antrian - dibuat sebagai useCallback agar stabil
   const fetchQueueData = useCallback(async () => {
     try {
-      const res = await api.get("/antrian/display");
+      const res = await mockApi.get("/antrian/display");
       const backendData = res.data.data;
       const newQueueData = {};
 
       backendData.forEach((item) => {
         const nomor = item.nomorAntrian;
+        const status =
+          item.status === "menunggu"
+            ? "PROCESS"
+            : item.status === "selesai"
+            ? "FINISH"
+            : "TAKEN";
+        const oilType =
+          item.oli === "synthetic"
+            ? "gray"
+            : item.oli === "full synthtic"
+            ? "green"
+            : "gold";
+
+        // Calculate finishTime based on tanggalServis and estimasi from mock data
+        // Assuming tanggalServis is "YYYY-MM-DD" and estimasi is "HH:MM"
+        const finishTime = new Date(
+          `${item.tanggalServis}T${item.estimasi}:00`
+        );
+
         newQueueData[nomor] = {
-          status:
-            item.status === "menunggu"
-              ? "PROCESS"
-              : item.status === "selesai"
-              ? "FINISH"
-              : "TAKEN",
+          status: status,
           plateNumber: item.platNomor,
-          color: item.pengerjaan === "merah" ? "red" : "white",
-          oil:
-            item.oli === "synthetic"
-              ? "gray"
-              : item.oli === "full synthtic"
-              ? "green"
-              : "gold",
-          startTime: Date.now(),
+          oil: oilType,
+          finishTime: finishTime, // Now consistent based on admin input
         };
       });
-
       setQueueData(newQueueData);
     } catch (err) {
       console.error("Gagal fetch antrian:", err);
@@ -111,13 +168,10 @@ const Display = () => {
   // Initial data fetch dan setup auto refresh setiap detik
   useEffect(() => {
     fetchQueueData();
-
     const refreshTimer = setInterval(() => {
       fetchQueueData();
     }, 1000);
-
     dataRefreshTimerRef.current = refreshTimer;
-
     return () => {
       if (dataRefreshTimerRef.current) {
         clearInterval(dataRefreshTimerRef.current);
@@ -129,7 +183,7 @@ const Display = () => {
   useEffect(() => {
     const fetchVideo = async () => {
       try {
-        const res = await api.get("/link/video");
+        const res = await mockApi.get("/link/video");
         const url = res.data?.data?.url;
         if (url) {
           setVideoUrl(url);
@@ -148,26 +202,26 @@ const Display = () => {
     if (rotationTimerRef.current) {
       clearInterval(rotationTimerRef.current);
     }
-    // Proper numeric sorting instead of string sorting
-    const availableQueues = Object.keys(queueData)
-      .map(Number)
-      .sort((a, b) => a - b);
 
-    // Jangan lakukan rotasi jika data kurang dari 2
-    if (availableQueues.length <= 1) {
+    // Don't start rotation if speed is 0 or less
+    if (rotationSpeed <= 0) {
       return;
     }
-    // Setup rotation timer
+
     const rotationTimer = setInterval(() => {
       setCurrentQueue((prev) => {
-        // Ambil data terbaru dari queueData untuk memastikan konsistensi
-        const currentAvailableQueues = Object.keys(queueData)
+        // Use the latest queueData from the ref
+        const currentAvailableQueues = Object.keys(latestQueueData.current)
           .map(Number)
           .sort((a, b) => a - b);
 
-        // Jika queue yang sedang ditampilkan sudah tidak ada, ambil yang pertama
+        if (currentAvailableQueues.length === 0) {
+          return prev; // No queues to rotate
+        }
+
+        // If the previously displayed queue is no longer available, default to the first one
         if (!currentAvailableQueues.includes(prev)) {
-          return currentAvailableQueues[0] || prev;
+          return currentAvailableQueues[0];
         }
 
         const currentIndex = currentAvailableQueues.indexOf(prev);
@@ -175,30 +229,33 @@ const Display = () => {
         return currentAvailableQueues[nextIndex];
       });
     }, rotationSpeed * 1000);
-
     rotationTimerRef.current = rotationTimer;
+
     // Cleanup function
     return () => {
       if (rotationTimerRef.current) {
         clearInterval(rotationTimerRef.current);
       }
     };
-  }, [rotationSpeed]); // FIXED: Hanya dependency pada rotationSpeed, bukan queueData
+  }, [rotationSpeed]); // Only depends on rotationSpeed now
 
   // Separate effect untuk handle queue data changes tanpa mengganggu rotation
   useEffect(() => {
-    // Jika currentQueue tidak ada di queueData yang baru, set ke queue pertama yang tersedia
     const availableQueues = Object.keys(queueData)
       .map(Number)
       .sort((a, b) => a - b);
 
-    if (availableQueues.length > 0 && !availableQueues.includes(currentQueue)) {
-      setCurrentQueue(availableQueues[0]);
-    }
-
-    // Jika hanya 1 data, set currentQueue ke satu-satunya nomorAntrian
-    if (availableQueues.length === 1) {
-      setCurrentQueue(availableQueues[0]);
+    if (availableQueues.length > 0) {
+      // If currentQueue is not in the new available queues, or if it's the only one
+      if (
+        !availableQueues.includes(currentQueue) ||
+        availableQueues.length === 1
+      ) {
+        setCurrentQueue(availableQueues[0]);
+      }
+    } else {
+      // If no queues are available, reset currentQueue
+      setCurrentQueue(null);
     }
   }, [queueData, currentQueue]);
 
@@ -211,21 +268,21 @@ const Display = () => {
     };
   }, []);
 
-  // Get oil color based on type
+  // Get oil color based on type - FIXED: Warna oli disesuaikan agar lebih terlihat dan emas tidak terlalu kuning
   const getOilColor = (type) => {
     switch (type) {
       case "gold":
-        return "#D4AF37";
+        return "#DAA520"; // Goldenrod (lebih kaya, tidak terlalu kuning)
       case "green":
-        return "#16A34A";
+        return "#1565C0"; // Darker Blue (untuk Full Synthetic, lebih menonjol)
       case "gray":
-        return "#6B7280";
+        return "#4CAF50"; // Medium Green (untuk Synthetic, lebih menonjol)
       default:
-        return "#D4AF37";
+        return "#DAA520";
     }
   };
 
-  // Get oil type display text - NEW FUNCTION
+  // Get oil type display text
   const getOilTypeText = (oilType) => {
     switch (oilType) {
       case "gold":
@@ -239,26 +296,6 @@ const Display = () => {
     }
   };
 
-  // Get car color based on queue data
-  const getCarColor = (queueColor, isMainDisplay = false) => {
-    if (queueColor === "red") {
-      return isMainDisplay
-        ? "rgba(239, 68, 68, 0.95)"
-        : "rgba(239, 68, 68, 0.9)";
-    }
-    return isMainDisplay ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.9)";
-  };
-
-  // Get overdue message based on status
-  const getOverdueMessage = (status) => {
-    const messages = {
-      PROCESS: "⚠️ OVERDUE PROCESSING",
-      FINISH: "⚠️ OVERDUE PICKUP",
-      TAKEN: "⚠️ OVERDUE COLLECTION",
-    };
-    return messages[status] || "⚠️ OVERDUE";
-  };
-
   // Format time
   const formatTime = (date) => {
     return date.toLocaleTimeString("id-ID", {
@@ -269,12 +306,21 @@ const Display = () => {
     });
   };
 
-  // Handle back to queue search
-  const handleBackToQueue = () => {
-    navigate.push("/cariAntrian");
+  // Format estimated completion time (HH:MM)
+  const formatEstimatedTime = (date) => {
+    if (!date) return "N/A";
+    return date.toLocaleTimeString("id-ID", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
   };
 
-  // Handle video URL change - FIXED YOUTUBE EMBED
+  // Handle back to queue search
+  const handleBackToQueue = () => {
+    navigate("/antrianPages");
+  };
+
+  // Handle video URL change
   const handleVideoChange = () => {
     if (tempVideoUrl.trim()) {
       setVideoUrl(tempVideoUrl);
@@ -284,7 +330,7 @@ const Display = () => {
     }
   };
 
-  // Convert YouTube URL to embeddable format - FIXED
+  // Convert YouTube URL to embeddable format
   const getEmbedUrl = (url) => {
     if (!url) return "";
     try {
@@ -322,7 +368,7 @@ const Display = () => {
     return oilClasses[queueData.oil] || "main-section-default";
   };
 
-  // Get sliding window of queues for bottom display - FIXED NUMERIC SORTING
+  // Get sliding window of queues for bottom display
   const getOtherQueues = () => {
     // Fix: Proper numeric sorting instead of string sorting
     const availableQueues = Object.keys(queueData)
@@ -343,28 +389,26 @@ const Display = () => {
     return otherQueues;
   };
 
-  // FIXED: Get bottom card class based on oil type and status - Now properly follows oil colors
-  const getBottomCardClass = (queueInfo, status) => {
+  // Get bottom card class based on oil type and status
+  const getBottomCardClass = (queueInfo) => {
     const baseClass = "bottom-card";
-    // Override color based on status for visual priority
-    switch (status) {
-      case "FINISH":
-        return `${baseClass} card-finish`;
-      case "TAKEN":
-        return `${baseClass} card-taken`;
-      case "PROCESS":
-      default:
-        // FIXED: Use oil-based colors for ALL queue numbers (including 10+)
-        if (queueInfo && queueInfo.oil) {
-          const oilClasses = {
-            gold: "card-gold",
-            green: "card-green",
-            gray: "card-gray",
-          };
-          return `${baseClass} ${oilClasses[queueInfo.oil] || "card-default"}`;
-        }
-        return `${baseClass} card-default`;
+    // Jika status FINISH atau TAKEN, tambahkan kelas border saja
+    if (queueInfo.status === "FINISH") {
+      return `${baseClass} card-border-finish`;
     }
+    if (queueInfo.status === "TAKEN") {
+      return `${baseClass} card-border-taken`;
+    }
+    // Untuk status lain, gunakan warna oli
+    if (queueInfo && queueInfo.oil) {
+      const oilClasses = {
+        gold: "card-gold",
+        green: "card-green",
+        gray: "card-gray",
+      };
+      return `${baseClass} ${oilClasses[queueInfo.oil] || "card-default"}`;
+    }
+    return `${baseClass} card-default`;
   };
 
   // Professional Oil Drop Component
@@ -426,37 +470,25 @@ const Display = () => {
     );
   };
 
-  // Professional Car Component with dynamic color support
-  const ProfessionalCarIcon = ({
-    size = "large",
-    fillColor = "#374151",
-    queueData = null,
-    isMainDisplay = false,
-  }) => {
+  // Professional Car Component (always white, no overdue styling)
+  const ProfessionalCarIcon = ({ size = "large" }) => {
     const isLarge = size === "large";
     const viewBox = isLarge ? "0 0 180 108" : "0 0 80 48";
     const className = isLarge ? "car-icon-large" : "car-icon-small";
-    // Use dynamic color if queueData is provided
-    const actualFillColor = queueData
-      ? getCarColor(queueData.color, isMainDisplay)
-      : fillColor;
-    // Add pulsing effect for red cars
-    const shouldPulse = queueData && queueData.color === "red";
+    const fillColor = "rgba(255,255,255,0.95)"; // Always white
+
     return (
-      <svg
-        viewBox={viewBox}
-        className={`${className} ${shouldPulse ? "car-overdue" : ""}`}
-      >
+      <svg viewBox={viewBox} className={className}>
         <defs>
           <linearGradient
-            id={`carBodyGradient-${size}-${queueData?.color || "default"}`}
+            id={`carBodyGradient-${size}-white`}
             x1="0%"
             y1="0%"
             x2="100%"
             y2="100%"
           >
-            <stop offset="0%" stopColor={actualFillColor} />
-            <stop offset="100%" stopColor={actualFillColor} stopOpacity="0.9" />
+            <stop offset="0%" stopColor={fillColor} />
+            <stop offset="100%" stopColor={fillColor} stopOpacity="0.9" />
           </linearGradient>
           <linearGradient
             id={`windowGradient-${size}`}
@@ -475,9 +507,7 @@ const Display = () => {
               ? "M 36 58 L 144 58 L 140 76 L 40 76 Z"
               : "M 16 26 L 64 26 L 62 34 L 18 34 Z"
           }
-          fill={`url(#carBodyGradient-${size}-${
-            queueData?.color || "default"
-          })`}
+          fill={`url(#carBodyGradient-${size}-white)`}
           stroke="rgba(0,0,0,0.1)"
           strokeWidth="0.5"
         />
@@ -487,9 +517,7 @@ const Display = () => {
               ? "M 50 58 L 130 58 L 121 40 L 59 40 Z"
               : "M 22 26 L 58 26 L 54 18 L 26 18 Z"
           }
-          fill={`url(#carBodyGradient-${size}-${
-            queueData?.color || "default"
-          })`}
+          fill={`url(#carBodyGradient-${size}-white)`}
           stroke="rgba(0,0,0,0.1)"
           strokeWidth="0.5"
         />
@@ -544,7 +572,7 @@ const Display = () => {
           y={isLarge ? "65" : "29"}
           width={isLarge ? "4" : "2"}
           height={isLarge ? "4" : "2"}
-          fill={actualFillColor}
+          fill={fillColor}
           opacity="0.8"
         />
       </svg>
@@ -591,20 +619,17 @@ const Display = () => {
               </div>
             </div>
             <div className="car-container">
-              <ProfessionalCarIcon
-                size="large"
-                queueData={currentQueueData}
-                isMainDisplay={true}
-              />
+              <ProfessionalCarIcon size="large" />
             </div>
             <div className="status-text">
               {currentQueueData?.status || "LOADING"}
-              {currentQueueData?.color === "red" && (
-                <div className="overdue-indicator">
-                  {getOverdueMessage(currentQueueData?.status)}
-                </div>
-              )}
             </div>
+            {currentQueueData?.finishTime && (
+              <div className="estimated-completion-time-main">
+                Estimasi Selesai:{" "}
+                {formatEstimatedTime(currentQueueData.finishTime)}
+              </div>
+            )}
           </div>
           <div className="oil-drop-container">
             {currentQueueData && (
@@ -621,8 +646,7 @@ const Display = () => {
             )}
           </div>
         </div>
-
-        {/* Right Section - YouTube Video - FIXED EMBED */}
+        {/* Right Section - YouTube Video */}
         <div className="youtube-section">
           {isVideoReady && videoUrl ? (
             <iframe
@@ -648,13 +672,12 @@ const Display = () => {
                 <span className="youtube-text">YouTube</span>
               </div>
               <p className="youtube-instruction">
-                Click "Ganti Video" to add YouTube content
+                Click &quot;Ganti Video&quot; to add YouTube content
               </p>
             </div>
           )}
         </div>
       </div>
-
       {/* Bottom Queue Cards */}
       <div className="bottom-section">
         <div className="bottom-cards-container">
@@ -662,10 +685,7 @@ const Display = () => {
             const queueInfo = queueData[num];
             if (!queueInfo) return null;
             return (
-              <div
-                key={num}
-                className={getBottomCardClass(queueInfo, queueInfo.status)}
-              >
+              <div key={num} className={getBottomCardClass(queueInfo)}>
                 <div className="card-queue-number">{num}</div>
                 <div className="card-oil-drop">
                   <ProfessionalOilDrop
@@ -679,31 +699,23 @@ const Display = () => {
                     {queueInfo.plateNumber}
                   </div>
                   <div className="card-car-container">
-                    <ProfessionalCarIcon
-                      size="small"
-                      queueData={queueInfo}
-                      isMainDisplay={false}
-                    />
+                    <ProfessionalCarIcon size="small" />
                   </div>
-                  <div className="card-status">
-                    {queueInfo.status}
-                    {queueInfo.color === "red" && (
-                      <span className="overdue-badge">⚠️</span>
-                    )}
-                  </div>
+                  <div className="card-status">{queueInfo.status}</div>
+                  {queueInfo.finishTime && (
+                    <div className="estimated-completion-time-card">
+                      Selesai: {formatEstimatedTime(queueInfo.finishTime)}
+                    </div>
+                  )}
                 </div>
               </div>
             );
           })}
         </div>
       </div>
-
       {/* Footer */}
       <div className="footer">
-        <button
-          className="footer-button"
-          onClick={() => navigate("/antrianPages")}
-        >
+        <button className="footer-button" onClick={handleBackToQueue}>
           ← Kembali ke Pencarian Antrian
         </button>
         <button
@@ -719,24 +731,39 @@ const Display = () => {
           📹 Ganti Video
         </button>
       </div>
-
       {/* Settings Panel */}
       {showSettings && (
         <div className="modal-overlay">
           <div className="settings-modal">
-            <h3 className="modal-title">Pengaturan Rotasi Antrian</h3>
+            <h3 className="modal-title">Pengaturan Rotasi Antrian & Overdue</h3>
             <div className="settings-content">
               <label className="settings-label">Kecepatan Rotasi:</label>
               <div className="speed-buttons">
                 {[1, 2, 3, 4, 5, 10].map((speed) => (
                   <button
-                    key={speed}
+                    key={`rot-${speed}`}
                     className={`speed-button ${
                       rotationSpeed === speed ? "active" : ""
                     }`}
                     onClick={() => setRotationSpeed(speed)}
                   >
                     {speed}s
+                  </button>
+                ))}
+              </div>
+              <label className="settings-label mt-4">
+                Ambang Batas Overdue:
+              </label>
+              <div className="speed-buttons">
+                {[1, 1.5, 2].map((hours) => (
+                  <button
+                    key={`overdue-${hours}`}
+                    className={`speed-button ${
+                      overdueThresholdHours === hours ? "active" : ""
+                    }`}
+                    onClick={() => setOverdueThresholdHours(hours)}
+                  >
+                    {hours} Jam
                   </button>
                 ))}
               </div>
@@ -752,7 +779,6 @@ const Display = () => {
           </div>
         </div>
       )}
-
       {/* Video Input Panel */}
       {showVideoInput && (
         <div className="modal-overlay">
@@ -768,8 +794,8 @@ const Display = () => {
                 className="video-input"
               />
               <p className="video-input-help">
-                Masukkan URL YouTube yang valid (contoh:
-                https://www.youtube.com/watch?v=dQw4w9WgXcQ)
+                Masukkan URL YouTube yang valid (contoh:{" "}
+                {"https://www.youtube.com/watch?v=dQw4w9WgXcQ"})
               </p>
             </div>
             <div className="modal-actions">
