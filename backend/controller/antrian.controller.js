@@ -16,7 +16,7 @@ export const tambahAntrian = async (req, res) => {
     } = req.body;
 
     if (!nama || !noHp || !platNomor || !jenisMobil || !tanggalServis || !oli || !estimasi) {
-      return res.status(400).json({ message: "Semua field wajib diisi termasuk jenis oli dan estimasi!" });
+      return res.status(400).json({ message: "Semua wajib di isi" });
     }
 
     const validOli = ['synthetic', 'full synthtic', 'gold'];
@@ -25,9 +25,6 @@ export const tambahAntrian = async (req, res) => {
     }
 
     const estimasiPattern = /(\d+)\s?(menit|jam)/i;
-    if (!estimasiPattern.test(estimasi)) {
-      return res.status(400).json({ message: "Format estimasi tidak valid. Contoh: '30 menit', '1 jam'" });
-    }
 
     const servisDate = moment(tanggalServis).startOf("day").toDate();
     const startOfDay = moment(servisDate).startOf("day").toDate();

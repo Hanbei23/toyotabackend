@@ -31,7 +31,7 @@ const TambahAntrian = () => {
     tanggalServis: "",
     keterangan: "",
     oli: "",
-    jamSelesai: "", // ✅
+    estimasi: "", // ✅
   });
 
 
@@ -183,8 +183,8 @@ const TambahAntrian = () => {
               <label>Jam Estimasi Selesai</label>
               <input
                 type="time"
-                name="jamSelesai"
-                value={formData.jamSelesai}
+                name="estimasi"
+                value={formData.estimasi}
                 onChange={handleChange}
                 className="input-field"
                 placeholder="Contoh: 14:30"
