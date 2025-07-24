@@ -11,6 +11,7 @@ antrianRouter.delete('/nomor/:id', authorize, hapusAntrian);
 antrianRouter.get('/now', authorize, getAntrianHariIni);
 antrianRouter.get('/tanggal', authorize, getAntrianByTanggal);
 antrianRouter.put('/nomor/:id', authorize, editStatusById);
-antrianRouter.get('/display', getAntrianOliHariIni);
+antrianRouter.get('/display', authorize, getAntrianOliHariIni);
+antrianRouter.get('/displayUser', getAntrianOliHariIni);
 
 export default antrianRouter;

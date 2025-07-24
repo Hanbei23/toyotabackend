@@ -11,6 +11,7 @@ import NotFoundPage from "./pages/404";
 import Displayuser from "./pages/displayuser";
 import Antrianadmin from "./pages/antrianAdmin";
 import { QueueProvider } from "./context/QueueContext";
+import RequireAuth from "./components/requireAuth";
 
 function App() {
   return (
@@ -24,7 +25,7 @@ function App() {
           <Route path="/edit-antrian" element={<EditAntrian />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/antrianPages" element={<AntrianPages />} />
-          <Route path="/display" element={<Display />} />
+          <Route path="/display" element={<RequireAuth><Display /></RequireAuth>} />
           <Route path="/display-user" element={<Displayuser />} />
           <Route path="/antrian-admin" element={<Antrianadmin />} />
 

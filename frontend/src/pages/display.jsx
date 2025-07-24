@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import "../assets/css/displayuser.css";
-import api from "../api"; // Uncomment untuk menggunakan real API
+import api from "../api"; 
 import Swal from "sweetalert2";
 
 const Display = () => {
