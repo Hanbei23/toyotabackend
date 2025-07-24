@@ -24,8 +24,6 @@ export const tambahAntrian = async (req, res) => {
       return res.status(400).json({ message: "Jenis oli tidak valid!" });
     }
 
-    const estimasiPattern = /(\d+)\s?(menit|jam)/i;
-
     const servisDate = moment(tanggalServis).startOf("day").toDate();
     const startOfDay = moment(servisDate).startOf("day").toDate();
     const endOfDay = moment(servisDate).endOf("day").toDate();
@@ -304,10 +302,10 @@ export const getAntrianOliHariIni = async (req, res) => {
       tanggalServis: { $gte: startOfDay, $lte: endOfDay }
     })
       .sort({ nomorAntrian: 1 })
-      .select("nomorAntrian platNomor oli status pengerjaan");
+      .select("nomorAntrian platNomor oli status estimasi");
 
     return res.status(200).json({
-      message: "Daftar antrian hari ini (dengan oli)",
+      message: "Daftar antrian hari ini",
       total: antrianHariIni.length,
       data: antrianHariIni
     });
