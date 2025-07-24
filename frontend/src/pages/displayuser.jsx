@@ -724,12 +724,6 @@ const Display = () => {
         >
           ⚙️ Auto: {rotationSpeed}s
         </button>
-        <button
-          className="footer-button"
-          onClick={() => setShowVideoInput(!showVideoInput)}
-        >
-          📹 Ganti Video
-        </button>
       </div>
       {/* Settings Panel */}
       {showSettings && (

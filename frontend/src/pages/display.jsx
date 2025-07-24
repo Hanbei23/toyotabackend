@@ -352,7 +352,7 @@ const Display = () => {
 
   // Handle back to queue search
   const handleBackToQueue = () => {
-    navigate("/antrianPages");
+    navigate("/dashboard");
   };
 
   // Handle video URL change with backend integration
@@ -731,7 +731,7 @@ const Display = () => {
       {/* Footer */}
       <div className="footer">
         <button className="footer-button" onClick={handleBackToQueue}>
-          ← Kembali ke Pencarian Antrian
+          ← Kembali ke Dashboard
         </button>
         <button className="footer-button" onClick={() => setShowSettings(!showSettings)}>
           ⚙️ Auto: {rotationSpeed}s
