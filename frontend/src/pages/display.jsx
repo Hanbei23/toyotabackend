@@ -52,15 +52,23 @@ const Display = () => {
       backendData.forEach((item) => {
         const nomor = item.nomorAntrian;
 
-        // Map status dari backend ke format frontend
-        const status =
-          item.status === "menunggu"
-            ? "PROCESS"
-            : item.status === "selesai"
-            ? "FINISH"
-            : item.status === "sudah diambil"
-            ? "DELIVERY"
-            : "PROCESS";
+       // Map status dari backend ke format frontend
+        const now = new Date();
+        let status = "PROCESS";
+
+        // Deteksi jika lebih dari 1 jam dan masih menunggu
+        const createdAt = item.createdAt ? new Date(item.createdAt) : null;
+        if (
+          item.status === "menunggu" &&
+          createdAt &&
+          now - createdAt > 60 * 60 * 1000
+        ) {
+          status = "LATE";
+        } else if (item.status === "selesai") {
+          status = "FINISH";
+        } else if (item.status === "sudah diambil") {
+          status = "DELIVERY";
+        }
 
         // Map tipe oli dari backend ke warna
         const oilType =
@@ -475,6 +483,8 @@ const Display = () => {
       statusClass = "card-status-finish";
     } else if (queueInfo.status === "DELIVERY") {
       statusClass = "card-status-delivery";
+    } else if (queueInfo.status === "LATE") {
+      statusClass = "card-status-late"; // ⬅️ tambahkan ini
     }
 
     // Gabungkan semua class
