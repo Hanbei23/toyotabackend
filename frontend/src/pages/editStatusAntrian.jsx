@@ -53,7 +53,7 @@ const EditStatus = () => {
       case "selesai":
         return "Finish";
       case "sudah diambil":
-        return "Taken";
+        return "Delivery";
       default:
         return status;
     }
@@ -65,7 +65,7 @@ const EditStatus = () => {
         return "menunggu";
       case "Finish":
         return "selesai";
-      case "Taken":
+      case "Delivery":
         return "sudah diambil";
       default:
         return displayStatus.toLowerCase();
@@ -186,7 +186,7 @@ const EditStatus = () => {
                     >
                       <option value="Process">Process</option>
                       <option value="Finish">Finish</option>
-                      <option value="Taken">Taken</option>
+                      <option value="Delivery">Delivery</option>
                     </select>
                   </div>
                 </div>

@@ -1,8 +1,9 @@
 "use client";
+
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import "../assets/css/displayuser.css";
-import api from "../api"; // Uncomment untuk menggunakan API asli
+import api from "../api";
 import Swal from "sweetalert2";
 
 const Display = () => {
@@ -19,7 +20,7 @@ const Display = () => {
   const [queueData, setQueueData] = useState({});
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
-  
+
   const rotationTimerRef = useRef(null);
   const dataRefreshTimerRef = useRef(null);
   const clockTimerRef = useRef(null);
@@ -49,7 +50,7 @@ const Display = () => {
 
       backendData.forEach((item) => {
         const nomor = item.nomorAntrian;
-        
+
         // Map status dari backend ke format display
         let status;
         switch (item.status) {
@@ -60,7 +61,7 @@ const Display = () => {
             status = "FINISH";
             break;
           case "diambil":
-            status = "TAKEN";
+            status = "DELIVERY";
             break;
           default:
             status = "PROCESS";
@@ -86,10 +87,15 @@ const Display = () => {
         // Parse estimasi waktu selesai
         let finishTime = null;
         if (item.estimasi) {
-          // Jika estimasi dalam format "HH:MM", gabungkan dengan tanggal hari ini
           const today = new Date();
-          const [hours, minutes] = item.estimasi.split(':');
-          finishTime = new Date(today.getFullYear(), today.getMonth(), today.getDate(), parseInt(hours), parseInt(minutes));
+          const [hours, minutes] = item.estimasi.split(":");
+          finishTime = new Date(
+            today.getFullYear(),
+            today.getMonth(),
+            today.getDate(),
+            Number.parseInt(hours),
+            Number.parseInt(minutes)
+          );
         }
 
         newQueueData[nomor] = {
@@ -99,23 +105,22 @@ const Display = () => {
           finishTime: finishTime,
         };
       });
-      
+
       setQueueData(newQueueData);
       setIsLoading(false);
     } catch (err) {
       console.error("Gagal fetch antrian:", err);
       setError("Gagal mengambil data antrian");
       setIsLoading(false);
-      
-      // Show error notification
+
       Swal.fire({
-        icon: 'error',
-        title: 'Koneksi Error',
-        text: 'Gagal mengambil data antrian dari server',
+        icon: "error",
+        title: "Koneksi Error",
+        text: "Gagal mengambil data antrian dari server",
         toast: true,
-        position: 'top-end',
+        position: "top-end",
         showConfirmButton: false,
-        timer: 3000
+        timer: 3000,
       });
     }
   }, []);
@@ -125,7 +130,7 @@ const Display = () => {
     fetchQueueData();
     const refreshTimer = setInterval(() => {
       fetchQueueData();
-    }, 5000); // Refresh setiap 5 detik untuk mengurangi beban server
+    }, 5000);
     dataRefreshTimerRef.current = refreshTimer;
     return () => {
       if (dataRefreshTimerRef.current) {
@@ -146,7 +151,6 @@ const Display = () => {
         }
       } catch (err) {
         console.error("Gagal fetch video:", err);
-        // Set default video jika gagal fetch
         setVideoUrl("https://www.youtube.com/watch?v=dQw4w9WgXcQ");
         setIsVideoReady(true);
       }
@@ -159,32 +163,26 @@ const Display = () => {
     if (rotationTimerRef.current) {
       clearInterval(rotationTimerRef.current);
     }
-
     if (rotationSpeed <= 0) {
       return;
     }
-
     const rotationTimer = setInterval(() => {
       setCurrentQueue((prev) => {
         const currentAvailableQueues = Object.keys(latestQueueData.current)
           .map(Number)
           .sort((a, b) => a - b);
-
         if (currentAvailableQueues.length === 0) {
           return prev;
         }
-
         if (!currentAvailableQueues.includes(prev)) {
           return currentAvailableQueues[0];
         }
-
         const currentIndex = currentAvailableQueues.indexOf(prev);
         const nextIndex = (currentIndex + 1) % currentAvailableQueues.length;
         return currentAvailableQueues[nextIndex];
       });
     }, rotationSpeed * 1000);
     rotationTimerRef.current = rotationTimer;
-
     return () => {
       if (rotationTimerRef.current) {
         clearInterval(rotationTimerRef.current);
@@ -197,7 +195,6 @@ const Display = () => {
     const availableQueues = Object.keys(queueData)
       .map(Number)
       .sort((a, b) => a - b);
-
     if (availableQueues.length > 0) {
       if (
         !availableQueues.includes(currentQueue) ||
@@ -214,7 +211,8 @@ const Display = () => {
   useEffect(() => {
     return () => {
       if (rotationTimerRef.current) clearInterval(rotationTimerRef.current);
-      if (dataRefreshTimerRef.current) clearInterval(dataRefreshTimerRef.current);
+      if (dataRefreshTimerRef.current)
+        clearInterval(dataRefreshTimerRef.current);
       if (clockTimerRef.current) clearInterval(clockTimerRef.current);
     };
   }, []);
@@ -268,7 +266,7 @@ const Display = () => {
     return today.toLocaleDateString("id-ID", {
       day: "numeric",
       month: "long",
-      year: "numeric"
+      year: "numeric",
     });
   };
 
@@ -279,33 +277,30 @@ const Display = () => {
   const handleVideoChange = async () => {
     if (tempVideoUrl.trim()) {
       try {
-        // Optional: Save video URL to backend
-        // await api.post("/link/video", { url: tempVideoUrl });
-        
         setVideoUrl(tempVideoUrl);
         setIsVideoReady(true);
         setShowVideoInput(false);
         setTempVideoUrl("");
-        
+
         Swal.fire({
-          icon: 'success',
-          title: 'Video Updated',
-          text: 'Video berhasil diperbarui',
+          icon: "success",
+          title: "Video Updated",
+          text: "Video berhasil diperbarui",
           toast: true,
-          position: 'top-end',
+          position: "top-end",
           showConfirmButton: false,
-          timer: 2000
+          timer: 2000,
         });
       } catch (err) {
         console.error("Gagal update video:", err);
         Swal.fire({
-          icon: 'error',
-          title: 'Error',
-          text: 'Gagal memperbarui video',
+          icon: "error",
+          title: "Error",
+          text: "Gagal memperbarui video",
           toast: true,
-          position: 'top-end',
+          position: "top-end",
           showConfirmButton: false,
-          timer: 3000
+          timer: 3000,
         });
       }
     }
@@ -360,36 +355,67 @@ const Display = () => {
     return otherQueues;
   };
 
+  // ✅ PERBAIKAN: Fungsi yang sudah diperbaiki
   const getBottomCardClass = (queueInfo) => {
     const baseClass = "bottom-card";
-    if (queueInfo.status === "FINISH") {
-      return `${baseClass} card-border-finish`;
-    }
-    if (queueInfo.status === "TAKEN") {
-      return `${baseClass} card-border-taken`;
-    }
+
+    // Tentukan class berdasarkan warna oli terlebih dahulu
+    let oilClass = "card-default";
     if (queueInfo && queueInfo.oil) {
       const oilClasses = {
         gold: "card-gold",
         green: "card-green",
         gray: "card-gray",
       };
-      return `${baseClass} ${oilClasses[queueInfo.oil] || "card-default"}`;
+      oilClass = oilClasses[queueInfo.oil] || "card-default";
     }
-    return `${baseClass} card-default`;
+
+    // Tambahkan class status sebagai modifier
+    let statusClass = "";
+    if (queueInfo.status === "FINISH") {
+      statusClass = "card-status-finish";
+    } else if (queueInfo.status === "DELIVERY") {
+      statusClass = "card-status-delivery";
+    }
+
+    // Gabungkan semua class
+    return `${baseClass} ${oilClass} ${statusClass}`.trim();
   };
 
   // Professional Oil Drop Component
-  const ProfessionalOilDrop = ({ oilType = "gold", size = "large", queueId }) => {
+  const ProfessionalOilDrop = ({
+    oilType = "gold",
+    size = "large",
+    queueId,
+  }) => {
     const isLarge = size === "large";
     const width = isLarge ? 40 : 16;
     const height = isLarge ? 52 : 21;
     return (
-      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="oil-drop">
+      <svg
+        width={width}
+        height={height}
+        viewBox={`0 0 ${width} ${height}`}
+        className="oil-drop"
+      >
         <defs>
-          <linearGradient id={`oilGradient-${queueId}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor={getOilColor(oilType)} stopOpacity="1" />
-            <stop offset="100%" stopColor={getOilColor(oilType)} stopOpacity="0.85" />
+          <linearGradient
+            id={`oilGradient-${queueId}`}
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%"
+          >
+            <stop
+              offset="0%"
+              stopColor={getOilColor(oilType)}
+              stopOpacity="1"
+            />
+            <stop
+              offset="100%"
+              stopColor={getOilColor(oilType)}
+              stopOpacity="0.85"
+            />
           </linearGradient>
           <radialGradient id={`oilShine-${queueId}`} cx="35%" cy="30%" r="30%">
             <stop offset="0%" stopColor="rgba(255,255,255,0.4)" />
@@ -397,9 +423,10 @@ const Display = () => {
           </radialGradient>
         </defs>
         <path
-          d={isLarge
-            ? "M20 6 C26 12, 32 22, 32 32 C32 41, 26.5 46, 20 46 C13.5 46, 8 41, 8 32 C8 22, 14 12, 20 6 Z"
-            : "M8 2.5 C10.5 5, 13 9, 13 13 C13 16.5, 10.75 18.5, 8 18.5 C5.25 18.5, 3 16.5, 3 13 C3 9, 5.5 5, 8 2.5 Z"
+          d={
+            isLarge
+              ? "M20 6 C26 12, 32 22, 32 32 C32 41, 26.5 46, 20 46 C13.5 46, 8 41, 8 32 C8 22, 14 12, 20 6 Z"
+              : "M8 2.5 C10.5 5, 13 9, 13 13 C13 16.5, 10.75 18.5, 8 18.5 C5.25 18.5, 3 16.5, 3 13 C3 9, 5.5 5, 8 2.5 Z"
           }
           fill={`url(#oilGradient-${queueId})`}
         />
@@ -420,43 +447,96 @@ const Display = () => {
     const viewBox = isLarge ? "0 0 180 108" : "0 0 80 48";
     const className = isLarge ? "car-icon-large" : "car-icon-small";
     const fillColor = "rgba(255,255,255,0.95)";
-
     return (
       <svg viewBox={viewBox} className={className}>
         <defs>
-          <linearGradient id={`carBodyGradient-${size}-white`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient
+            id={`carBodyGradient-${size}-white`}
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%"
+          >
             <stop offset="0%" stopColor={fillColor} />
             <stop offset="100%" stopColor={fillColor} stopOpacity="0.9" />
           </linearGradient>
-          <linearGradient id={`windowGradient-${size}`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient
+            id={`windowGradient-${size}`}
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%"
+          >
             <stop offset="0%" stopColor="rgba(255,255,255,0.1)" />
             <stop offset="100%" stopColor="rgba(255,255,255,0.05)" />
           </linearGradient>
         </defs>
         <path
-          d={isLarge ? "M 36 58 L 144 58 L 140 76 L 40 76 Z" : "M 16 26 L 64 26 L 62 34 L 18 34 Z"}
+          d={
+            isLarge
+              ? "M 36 58 L 144 58 L 140 76 L 40 76 Z"
+              : "M 16 26 L 64 26 L 62 34 L 18 34 Z"
+          }
           fill={`url(#carBodyGradient-${size}-white)`}
           stroke="rgba(0,0,0,0.1)"
           strokeWidth="0.5"
         />
         <path
-          d={isLarge ? "M 50 58 L 130 58 L 121 40 L 59 40 Z" : "M 22 26 L 58 26 L 54 18 L 26 18 Z"}
+          d={
+            isLarge
+              ? "M 50 58 L 130 58 L 121 40 L 59 40 Z"
+              : "M 22 26 L 58 26 L 54 18 L 26 18 Z"
+          }
           fill={`url(#carBodyGradient-${size}-white)`}
           stroke="rgba(0,0,0,0.1)"
           strokeWidth="0.5"
         />
         <path
-          d={isLarge ? "M 54 56 L 126 56 L 119 43 L 61 43 Z" : "M 24 25 L 56 25 L 53 19 L 27 19 Z"}
+          d={
+            isLarge
+              ? "M 54 56 L 126 56 L 119 43 L 61 43 Z"
+              : "M 24 25 L 56 25 L 53 19 L 27 19 Z"
+          }
           fill={`url(#windowGradient-${size})`}
           stroke="rgba(0,0,0,0.05)"
           strokeWidth="0.5"
         />
-        <circle cx={isLarge ? "59" : "26"} cy={isLarge ? "76" : "34"} r={isLarge ? "7" : "3"} fill="#2D3748" />
-        <circle cx={isLarge ? "121" : "54"} cy={isLarge ? "76" : "34"} r={isLarge ? "7" : "3"} fill="#2D3748" />
-        <circle cx={isLarge ? "59" : "26"} cy={isLarge ? "76" : "34"} r={isLarge ? "4.5" : "2"} fill="#4A5568" />
-        <circle cx={isLarge ? "121" : "54"} cy={isLarge ? "76" : "34"} r={isLarge ? "4.5" : "2"} fill="#4A5568" />
-        <circle cx={isLarge ? "144" : "64"} cy={isLarge ? "63" : "28"} r={isLarge ? "3.5" : "1.5"} fill="rgba(255,255,255,0.9)" />
-        <circle cx={isLarge ? "144" : "64"} cy={isLarge ? "71" : "32"} r={isLarge ? "3.5" : "1.5"} fill="rgba(255,255,255,0.9)" />
+        <circle
+          cx={isLarge ? "59" : "26"}
+          cy={isLarge ? "76" : "34"}
+          r={isLarge ? "7" : "3"}
+          fill="#2D3748"
+        />
+        <circle
+          cx={isLarge ? "121" : "54"}
+          cy={isLarge ? "76" : "34"}
+          r={isLarge ? "7" : "3"}
+          fill="#2D3748"
+        />
+        <circle
+          cx={isLarge ? "59" : "26"}
+          cy={isLarge ? "76" : "34"}
+          r={isLarge ? "4.5" : "2"}
+          fill="#4A5568"
+        />
+        <circle
+          cx={isLarge ? "121" : "54"}
+          cy={isLarge ? "76" : "34"}
+          r={isLarge ? "4.5" : "2"}
+          fill="#4A5568"
+        />
+        <circle
+          cx={isLarge ? "144" : "64"}
+          cy={isLarge ? "63" : "28"}
+          r={isLarge ? "3.5" : "1.5"}
+          fill="rgba(255,255,255,0.9)"
+        />
+        <circle
+          cx={isLarge ? "144" : "64"}
+          cy={isLarge ? "71" : "32"}
+          r={isLarge ? "3.5" : "1.5"}
+          fill="rgba(255,255,255,0.9)"
+        />
         <rect
           x={isLarge ? "140" : "62"}
           y={isLarge ? "65" : "29"}
@@ -527,7 +607,9 @@ const Display = () => {
       {/* Main Content */}
       <div className="main-content">
         {/* Left Section - Current Queue */}
-        <div className={`main-section ${getMainSectionClass(currentQueueData)}`}>
+        <div
+          className={`main-section ${getMainSectionClass(currentQueueData)}`}
+        >
           <div className="queue-number">{currentQueue || "..."}</div>
           <div className="main-center">
             <div className="license-plate">
@@ -543,7 +625,8 @@ const Display = () => {
             </div>
             {currentQueueData?.finishTime && (
               <div className="estimated-completion-time-main">
-                Estimasi Selesai: {formatEstimatedTime(currentQueueData.finishTime)}
+                Estimasi Selesai:{" "}
+                {formatEstimatedTime(currentQueueData.finishTime)}
               </div>
             )}
           </div>
@@ -613,7 +696,9 @@ const Display = () => {
                   />
                 </div>
                 <div className="card-content">
-                  <div className="card-license-plate">{queueInfo.plateNumber}</div>
+                  <div className="card-license-plate">
+                    {queueInfo.plateNumber}
+                  </div>
                   <div className="card-car-container">
                     <ProfessionalCarIcon size="small" />
                   </div>
@@ -654,19 +739,25 @@ const Display = () => {
                 {[1, 2, 3, 4, 5, 10].map((speed) => (
                   <button
                     key={`rot-${speed}`}
-                    className={`speed-button ${rotationSpeed === speed ? "active" : ""}`}
+                    className={`speed-button ${
+                      rotationSpeed === speed ? "active" : ""
+                    }`}
                     onClick={() => setRotationSpeed(speed)}
                   >
                     {speed}s
                   </button>
                 ))}
               </div>
-              <label className="settings-label mt-4">Ambang Batas Overdue:</label>
+              <label className="settings-label mt-4">
+                Ambang Batas Overdue:
+              </label>
               <div className="speed-buttons">
                 {[1, 1.5, 2].map((hours) => (
                   <button
                     key={`overdue-${hours}`}
-                    className={`speed-button ${overdueThresholdHours === hours ? "active" : ""}`}
+                    className={`speed-button ${
+                      overdueThresholdHours === hours ? "active" : ""
+                    }`}
                     onClick={() => setOverdueThresholdHours(hours)}
                   >
                     {hours} Jam
@@ -675,7 +766,10 @@ const Display = () => {
               </div>
             </div>
             <div className="modal-actions">
-              <button className="close-button" onClick={() => setShowSettings(false)}>
+              <button
+                className="close-button"
+                onClick={() => setShowSettings(false)}
+              >
                 Tutup
               </button>
             </div>
@@ -698,7 +792,8 @@ const Display = () => {
                 className="video-input"
               />
               <p className="video-input-help">
-                Masukkan URL YouTube yang valid (contoh: https://www.youtube.com/watch?v=dQw4w9WgXcQ)
+                Masukkan URL YouTube yang valid (contoh:
+                https://www.youtube.com/watch?v=dQw4w9WgXcQ)
               </p>
             </div>
             <div className="modal-actions">

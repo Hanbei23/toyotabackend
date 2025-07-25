@@ -62,7 +62,7 @@ const AntrianPages = () => {
       case "selesai":
         return "Finish";
       case "sudah diambil":
-        return "Taken";
+        return "Delivery";
       default:
         return status;
     }

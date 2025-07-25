@@ -27,7 +27,7 @@ const Dashboard = () => {
       case "selesai":
         return "Finish";
       case "sudah diambil":
-        return "Taken";
+        return "Delivery";
       default:
         return "❓ Tidak Diketahui";
     }
@@ -152,7 +152,7 @@ const Dashboard = () => {
             <div className="value">{stats.selesai}</div>
           </div>
           <div className="stat-card blue">
-            <span className="label">Taken</span>
+            <span className="label">Delivery</span>
             <div className="value">{stats.sudahDiambil}</div>
           </div>
         </div>
