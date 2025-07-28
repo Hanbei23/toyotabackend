@@ -52,7 +52,7 @@ const Display = () => {
       backendData.forEach((item) => {
         const nomor = item.nomorAntrian;
 
-       // Map status dari backend ke format frontend
+        // Map status dari backend ke format frontend
         const now = new Date();
         let status = "PROCESS";
 
@@ -470,7 +470,7 @@ const Display = () => {
     let oilClass = "card-default";
     if (queueInfo && queueInfo.oil) {
       const oilClasses = {
-        gold: "card-gold",
+        gold: "card-",
         green: "card-green",
         gray: "card-gray",
       };
@@ -577,7 +577,7 @@ const Display = () => {
             y1="0%"
             x2="100%"
             y2="100%"
-          > 
+          >
             <stop offset="0%" stopColor={fillColor} />
             <stop offset="100%" stopColor={fillColor} stopOpacity="0.9" />
           </linearGradient>
@@ -669,7 +669,6 @@ const Display = () => {
       </svg>
     );
   };
-
 
   // Get current queue data
   const currentQueueData = queueData[currentQueue];
@@ -955,6 +954,5 @@ const Display = () => {
     </div>
   );
 };
-
 
 export default Display;
