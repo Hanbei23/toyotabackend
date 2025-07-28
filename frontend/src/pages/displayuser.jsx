@@ -61,7 +61,7 @@ const Display = () => {
         if (
           item.status === "menunggu" &&
           createdAt &&
-          now - createdAt > 5 * 60 * 1000
+          now - createdAt > 60 * 60 * 1000
         ) {
           status = "LATE";
         } else if (item.status === "selesai") {
@@ -679,7 +679,7 @@ const Display = () => {
       <div className="display-container loading-container">
         <div className="loading-spinner">
           <div className="spinner"></div>
-          <p>Memuat data antrian...</p>
+          <p></p>
         </div>
       </div>
     );
