@@ -7,12 +7,16 @@ import Footer from "../components/footer";
 import "../assets/css/editStatusAntrian.css";
 import moment from "moment";
 import api from "../api";
-import { Phone, Car } from "lucide-react";
+import { Phone, Car, Loader2 } from "lucide-react";
 
 const EditStatus = () => {
   const [queues, setQueues] = useState([]);
-  const [selectedDate, setSelectedDate] = useState(moment().format("YYYY-MM-DD"));
+  const [selectedDate, setSelectedDate] = useState(
+    moment().format("YYYY-MM-DD")
+  );
   const [alert, setAlert] = useState(null);
+  const [isLoading, setIsLoading] = useState(false); // State untuk loading
+  const [loadingText, setLoadingText] = useState(""); // Text untuk loading
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -22,8 +26,13 @@ const EditStatus = () => {
 
   useEffect(() => {
     const fetchData = async () => {
+      setIsLoading(true);
+      setLoadingText("Mengambil data antrian...");
+
       try {
-        const response = await api.get(`/antrian/tanggal?tanggal=${selectedDate}`);
+        const response = await api.get(
+          `/antrian/tanggal?tanggal=${selectedDate}`
+        );
         const data = response.data.data;
         const mapped = data.map((item) => ({
           _id: item._id,
@@ -41,6 +50,8 @@ const EditStatus = () => {
       } catch (error) {
         console.error("Gagal ambil data antrian:", error);
         setQueues([]);
+      } finally {
+        setIsLoading(false);
       }
     };
     fetchData();
@@ -87,6 +98,9 @@ const EditStatus = () => {
   };
 
   const handleSave = async () => {
+    setIsLoading(true);
+    setLoadingText("Menyimpan perubahan...");
+
     try {
       for (const q of queues) {
         const status = reverseDisplayStatus(q.displayStatus);
@@ -97,10 +111,17 @@ const EditStatus = () => {
         console.log(`PUT /antrian/nomor/${q._id} =>`, updateData);
         await api.put(`/antrian/nomor/${q._id}`, updateData);
       }
+
+      setLoadingText("Berhasil disimpan!");
       setAlert({ type: "success", message: "Status berhasil disimpan!" });
-      setTimeout(() => navigate("/dashboard"), 1500);
+
+      setTimeout(() => {
+        setIsLoading(false);
+        navigate("/dashboard");
+      }, 1500);
     } catch (error) {
       console.error("Gagal menyimpan status:", error);
+      setIsLoading(false);
       setAlert({ type: "error", message: "Gagal menyimpan ke server." });
     }
   };
@@ -110,9 +131,22 @@ const EditStatus = () => {
     setTimeout(() => navigate("/dashboard"), 1500);
   };
 
+  // Loading Overlay Component
+  const LoadingOverlay = () => (
+    <div className="loading-overlay">
+      <div className="loading-content">
+        <Loader2 className="loading-spinner" />
+        <p className="loading-text">{loadingText}</p>
+      </div>
+    </div>
+  );
+
   return (
     <div className="page-wrapper">
       <AdminNavbar activeMenu="Edit Status" />
+
+      {/* Loading Overlay */}
+      {isLoading && <LoadingOverlay />}
 
       <div className="container">
         <div className="main-header">
@@ -130,6 +164,7 @@ const EditStatus = () => {
                 type="date"
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
+                disabled={isLoading}
               />
               <span className="calendar-icon">📅</span>
             </div>
@@ -138,7 +173,7 @@ const EditStatus = () => {
 
         {alert && <div className={`alert ${alert.type}`}>{alert.message}</div>}
 
-        {queues.length === 0 ? (
+        {queues.length === 0 && !isLoading ? (
           <div className="empty-state">
             <p>Tidak ada antrian pada tanggal ini.</p>
           </div>
@@ -149,7 +184,9 @@ const EditStatus = () => {
               return (
                 <div
                   key={queue._id}
-                  className={`queue-card ${isRed ? "red-border" : ""}`}
+                  className={`queue-card ${isRed ? "red-border" : ""} ${
+                    isLoading ? "disabled" : ""
+                  }`}
                 >
                   <div className="card-header-top">
                     <div
@@ -183,6 +220,7 @@ const EditStatus = () => {
                       onChange={(e) =>
                         handleStatusChange(queue.id, e.target.value)
                       }
+                      disabled={isLoading}
                     >
                       <option value="Process">Process</option>
                       <option value="Finish">Finish</option>
@@ -196,11 +234,26 @@ const EditStatus = () => {
         )}
 
         <div className="action-buttons-group">
-          <button className="btn-action btn-cancel" onClick={handleCancel}>
+          <button
+            className="btn-action btn-cancel"
+            onClick={handleCancel}
+            disabled={isLoading}
+          >
             BATAL
           </button>
-          <button className="btn-action btn-save" onClick={handleSave}>
-            SIMPAN
+          <button
+            className="btn-action btn-save"
+            onClick={handleSave}
+            disabled={isLoading}
+          >
+            {isLoading ? (
+              <>
+                <Loader2 className="btn-loading-icon" />
+                MENYIMPAN...
+              </>
+            ) : (
+              "SIMPAN"
+            )}
           </button>
         </div>
       </div>
