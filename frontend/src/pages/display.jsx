@@ -577,7 +577,7 @@ const Display = () => {
             y1="0%"
             x2="100%"
             y2="100%"
-          >
+          > 
             <stop offset="0%" stopColor={fillColor} />
             <stop offset="100%" stopColor={fillColor} stopOpacity="0.9" />
           </linearGradient>

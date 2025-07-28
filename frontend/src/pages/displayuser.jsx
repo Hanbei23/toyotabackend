@@ -1,5 +1,4 @@
 "use client";
-
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import "../assets/css/displayuser.css";
@@ -10,7 +9,6 @@ const Display = () => {
   const navigate = useNavigate();
   const [currentQueue, setCurrentQueue] = useState(1);
   const [rotationSpeed, setRotationSpeed] = useState(3);
-  const [overdueThresholdHours, setOverdueThresholdHours] = useState(2);
   const [currentTime, setCurrentTime] = useState(new Date());
   const [showSettings, setShowSettings] = useState(false);
   const [showVideoInput, setShowVideoInput] = useState(false);
@@ -20,6 +18,7 @@ const Display = () => {
   const [queueData, setQueueData] = useState({});
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [isUpdatingVideo, setIsUpdatingVideo] = useState(false);
 
   const rotationTimerRef = useRef(null);
   const dataRefreshTimerRef = useRef(null);
@@ -44,49 +43,47 @@ const Display = () => {
   const fetchQueueData = useCallback(async () => {
     try {
       setError(null);
-      const res = await api.get("/antrian/displayUser");
-      const backendData = res.data.data;
-      const newQueueData = {};
+      const response = await api.get("/antrian/displayUser");
+      const backendData = response.data.data;
 
+      console.log("Backend data:", backendData); // Debug log
+
+      const newQueueData = {};
       backendData.forEach((item) => {
         const nomor = item.nomorAntrian;
 
-        // Map status dari backend ke format display
-        let status;
-        switch (item.status) {
-          case "menunggu":
-            status = "PROCESS";
-            break;
-          case "selesai":
-            status = "FINISH";
-            break;
-          case "diambil":
-            status = "DELIVERY";
-            break;
-          default:
-            status = "PROCESS";
+        // Map status dari backend ke format frontend
+        const now = new Date();
+        let status = "PROCESS";
+
+        // Deteksi jika lebih dari 1 jam dan masih menunggu
+        const createdAt = item.createdAt ? new Date(item.createdAt) : null;
+        if (
+          item.status === "menunggu" &&
+          createdAt &&
+          now - createdAt > 5 * 60 * 1000
+        ) {
+          status = "LATE";
+        } else if (item.status === "selesai") {
+          status = "FINISH";
+        } else if (item.status === "sudah diambil") {
+          status = "DELIVERY";
         }
 
-        // Map oil type dari backend ke warna
-        let oilType;
-        switch (item.oli) {
-          case "synthetic":
-            oilType = "gray";
-            break;
-          case "full synthtic":
-          case "full synthetic":
-            oilType = "green";
-            break;
-          case "gold":
-            oilType = "gold";
-            break;
-          default:
-            oilType = "gray";
-        }
+        // Map tipe oli dari backend ke warna
+        const oilType =
+          item.oli === "synthetic"
+            ? "gray"
+            : item.oli === "full synthetic" || item.oli === "full synthtic"
+            ? "green"
+            : item.oli === "gold"
+            ? "gold"
+            : "gray";
 
         // Parse estimasi waktu selesai
         let finishTime = null;
         if (item.estimasi) {
+          // Jika estimasi dalam format "HH:MM", gabungkan dengan tanggal hari ini
           const today = new Date();
           const [hours, minutes] = item.estimasi.split(":");
           finishTime = new Date(
@@ -104,24 +101,134 @@ const Display = () => {
           oil: oilType,
           finishTime: finishTime,
         };
+
+        // Debug log untuk setiap item
+        console.log(
+          `Queue ${nomor}: Backend oli="${
+            item.oli
+          }" -> Frontend oil="${oilType}" -> Color="${getOilColor(oilType)}"`
+        );
       });
 
       setQueueData(newQueueData);
       setIsLoading(false);
     } catch (err) {
-      console.error("Gagal fetch antrian:", err);
-      setError("Gagal mengambil data antrian");
+      console.error("Error fetching queue data:", err);
+      setError("Gagal mengambil data antrian. Periksa koneksi server.");
       setIsLoading(false);
 
+      // Show error notification
       Swal.fire({
         icon: "error",
-        title: "Koneksi Error",
+        title: "Error",
         text: "Gagal mengambil data antrian dari server",
         toast: true,
         position: "top-end",
         showConfirmButton: false,
         timer: 3000,
+        timerProgressBar: true,
       });
+    }
+  }, []);
+
+  // Fungsi untuk fetch video URL dari backend
+  const fetchVideoUrl = useCallback(async () => {
+    try {
+      console.log("Fetching video URL from backend...");
+      const response = await api.get("/link/video");
+      const url = response.data?.data?.url;
+
+      console.log("Video URL response:", response.data);
+
+      if (url) {
+        setVideoUrl(url);
+        setIsVideoReady(true);
+        console.log("Video URL loaded:", url);
+      } else {
+        // Jika tidak ada video di database, gunakan default
+        const defaultVideoUrl = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+        setVideoUrl(defaultVideoUrl);
+        setIsVideoReady(true);
+        console.log("Using default video URL");
+      }
+    } catch (err) {
+      console.error("Error fetching video URL:", err);
+      // Jika error, gunakan video default
+      const defaultVideoUrl = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+      setVideoUrl(defaultVideoUrl);
+      setIsVideoReady(true);
+
+      // Show warning if it's not a 404 (which means no video set yet)
+      if (err.response?.status !== 404) {
+        Swal.fire({
+          icon: "warning",
+          title: "Peringatan",
+          text: "Gagal mengambil video dari server, menggunakan video default",
+          toast: true,
+          position: "top-end",
+          showConfirmButton: false,
+          timer: 3000,
+          timerProgressBar: true,
+        });
+      }
+    }
+  }, []);
+
+  // Fungsi untuk update video URL ke backend
+  const updateVideoUrl = useCallback(async (newUrl) => {
+    try {
+      setIsUpdatingVideo(true);
+      console.log("Updating video URL:", newUrl);
+
+      const response = await api.put("/link/video", {
+        url: newUrl,
+      });
+
+      console.log("Update video response:", response.data);
+
+      if (response.data.message) {
+        Swal.fire({
+          icon: "success",
+          title: "Berhasil",
+          text: response.data.message,
+          toast: true,
+          position: "top-end",
+          showConfirmButton: false,
+          timer: 2000,
+          timerProgressBar: true,
+        });
+
+        // Update local state
+        setVideoUrl(newUrl);
+        setIsVideoReady(true);
+        return true;
+      }
+    } catch (err) {
+      console.error("Error updating video URL:", err);
+
+      let errorMessage = "Gagal memperbarui video";
+      if (err.response?.data?.message) {
+        errorMessage = err.response.data.message;
+      } else if (err.response?.status === 401) {
+        errorMessage = "Unauthorized: Silakan login kembali";
+      } else if (err.response?.status === 400) {
+        errorMessage = "URL video tidak valid";
+      }
+
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text: errorMessage,
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+      });
+
+      return false;
+    } finally {
+      setIsUpdatingVideo(false);
     }
   }, []);
 
@@ -130,8 +237,9 @@ const Display = () => {
     fetchQueueData();
     const refreshTimer = setInterval(() => {
       fetchQueueData();
-    }, 5000);
+    }, 5000); // Refresh setiap 5 detik untuk mengurangi beban server
     dataRefreshTimerRef.current = refreshTimer;
+
     return () => {
       if (dataRefreshTimerRef.current) {
         clearInterval(dataRefreshTimerRef.current);
@@ -139,26 +247,12 @@ const Display = () => {
     };
   }, [fetchQueueData]);
 
-  // Fetch video URL dari backend
+  // Fetch video URL saat komponen dimount
   useEffect(() => {
-    const fetchVideo = async () => {
-      try {
-        const res = await api.get("/link/video");
-        const url = res.data?.data?.url;
-        if (url) {
-          setVideoUrl(url);
-          setIsVideoReady(true);
-        }
-      } catch (err) {
-        console.error("Gagal fetch video:", err);
-        setVideoUrl("https://www.youtube.com/watch?v=dQw4w9WgXcQ");
-        setIsVideoReady(true);
-      }
-    };
-    fetchVideo();
-  }, []);
+    fetchVideoUrl();
+  }, [fetchVideoUrl]);
 
-  // Auto rotation logic
+  // Auto rotation untuk antrian
   useEffect(() => {
     if (rotationTimerRef.current) {
       clearInterval(rotationTimerRef.current);
@@ -217,20 +311,28 @@ const Display = () => {
     };
   }, []);
 
-  // Helper functions
+  // Validate YouTube URL
+  const isValidYouTubeUrl = (url) => {
+    if (!url) return false;
+    const youtubeRegex = /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)\/.+/;
+    return youtubeRegex.test(url);
+  };
+
+  // ✅ PERBAIKAN: Warna oli yang sesuai dengan background CSS
   const getOilColor = (type) => {
     switch (type) {
       case "gold":
-        return "#DAA520";
+        return "#DAA520"; // Emas untuk Gold Full Synthetic
       case "green":
-        return "#1565C0";
+        return "#1565C0"; // Biru untuk Full Synthetic (sesuai background biru)
       case "gray":
-        return "#4CAF50";
+        return "#4CAF50"; // Hijau untuk Synthetic (sesuai background hijau)
       default:
-        return "#DAA520";
+        return "#DAA520"; // Default emas
     }
   };
 
+  // Get oil type display text
   const getOilTypeText = (oilType) => {
     switch (oilType) {
       case "gold":
@@ -244,6 +346,7 @@ const Display = () => {
     }
   };
 
+  // Format time
   const formatTime = (date) => {
     return date.toLocaleTimeString("id-ID", {
       hour12: false,
@@ -253,6 +356,7 @@ const Display = () => {
     });
   };
 
+  // Format estimated completion time
   const formatEstimatedTime = (date) => {
     if (!date) return "N/A";
     return date.toLocaleTimeString("id-ID", {
@@ -261,51 +365,52 @@ const Display = () => {
     });
   };
 
-  const getCurrentDate = () => {
-    const today = new Date();
-    return today.toLocaleDateString("id-ID", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    });
-  };
-
+  // Handle back to queue search
   const handleBackToQueue = () => {
-    navigate("/antrianPages");
+    navigate("/dashboard");
   };
 
+  // Handle video URL change with backend integration
   const handleVideoChange = async () => {
-    if (tempVideoUrl.trim()) {
-      try {
-        setVideoUrl(tempVideoUrl);
-        setIsVideoReady(true);
-        setShowVideoInput(false);
-        setTempVideoUrl("");
+    if (!tempVideoUrl.trim()) {
+      Swal.fire({
+        icon: "warning",
+        title: "Peringatan",
+        text: "URL video tidak boleh kosong",
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 2000,
+        timerProgressBar: true,
+      });
+      return;
+    }
 
-        Swal.fire({
-          icon: "success",
-          title: "Video Updated",
-          text: "Video berhasil diperbarui",
-          toast: true,
-          position: "top-end",
-          showConfirmButton: false,
-          timer: 2000,
-        });
-      } catch (err) {
-        console.error("Gagal update video:", err);
-        Swal.fire({
-          icon: "error",
-          title: "Error",
-          text: "Gagal memperbarui video",
-          toast: true,
-          position: "top-end",
-          showConfirmButton: false,
-          timer: 3000,
-        });
-      }
+    // Validate YouTube URL
+    if (!isValidYouTubeUrl(tempVideoUrl)) {
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text: "URL harus berupa link YouTube yang valid",
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+      });
+      return;
+    }
+
+    // Update video URL to backend
+    const success = await updateVideoUrl(tempVideoUrl);
+
+    if (success) {
+      setShowVideoInput(false);
+      setTempVideoUrl("");
     }
   };
 
+  // Convert YouTube URL to embeddable format
   const getEmbedUrl = (url) => {
     if (!url) return "";
     try {
@@ -327,6 +432,7 @@ const Display = () => {
     }
   };
 
+  // Get dynamic main section color based on oil type
   const getMainSectionClass = (queueData) => {
     if (!queueData || !queueData.oil) {
       return "main-section-default";
@@ -339,6 +445,7 @@ const Display = () => {
     return oilClasses[queueData.oil] || "main-section-default";
   };
 
+  // Get sliding window of queues for bottom display
   const getOtherQueues = () => {
     const availableQueues = Object.keys(queueData)
       .map(Number)
@@ -355,7 +462,7 @@ const Display = () => {
     return otherQueues;
   };
 
-  // ✅ PERBAIKAN: Fungsi yang sudah diperbaiki
+  // ✅ PERBAIKAN: Get bottom card class based on oil type and status
   const getBottomCardClass = (queueInfo) => {
     const baseClass = "bottom-card";
 
@@ -376,10 +483,21 @@ const Display = () => {
       statusClass = "card-status-finish";
     } else if (queueInfo.status === "DELIVERY") {
       statusClass = "card-status-delivery";
+    } else if (queueInfo.status === "LATE") {
+      statusClass = "card-status-late"; // ⬅️ tambahkan ini
     }
 
     // Gabungkan semua class
-    return `${baseClass} ${oilClass} ${statusClass}`.trim();
+    const finalClass = `${baseClass} ${oilClass} ${statusClass}`.trim();
+
+    // Debug log untuk memastikan class yang benar
+    console.log(
+      `Queue ${queueInfo.plateNumber}: Oil=${queueInfo.oil}, Status=${
+        queueInfo.status
+      }, Classes=${finalClass}, Color=${getOilColor(queueInfo.oil)}`
+    );
+
+    return finalClass;
   };
 
   // Professional Oil Drop Component
@@ -442,16 +560,19 @@ const Display = () => {
   };
 
   // Professional Car Component
-  const ProfessionalCarIcon = ({ size = "large" }) => {
+  const ProfessionalCarIcon = ({ size = "large", status }) => {
     const isLarge = size === "large";
     const viewBox = isLarge ? "0 0 180 108" : "0 0 80 48";
     const className = isLarge ? "car-icon-large" : "car-icon-small";
-    const fillColor = "rgba(255,255,255,0.95)";
+
+    // 🔴 Jika status LATE, warnai merah
+    const fillColor = status === "LATE" ? "#FF0000" : "rgba(255,255,255,0.95)";
+
     return (
       <svg viewBox={viewBox} className={className}>
         <defs>
           <linearGradient
-            id={`carBodyGradient-${size}-white`}
+            id={`carBodyGradient-${size}-${status}`}
             x1="0%"
             y1="0%"
             x2="100%"
@@ -477,7 +598,7 @@ const Display = () => {
               ? "M 36 58 L 144 58 L 140 76 L 40 76 Z"
               : "M 16 26 L 64 26 L 62 34 L 18 34 Z"
           }
-          fill={`url(#carBodyGradient-${size}-white)`}
+          fill={`url(#carBodyGradient-${size}-${status})`}
           stroke="rgba(0,0,0,0.1)"
           strokeWidth="0.5"
         />
@@ -487,7 +608,7 @@ const Display = () => {
               ? "M 50 58 L 130 58 L 121 40 L 59 40 Z"
               : "M 22 26 L 58 26 L 54 18 L 26 18 Z"
           }
-          fill={`url(#carBodyGradient-${size}-white)`}
+          fill={`url(#carBodyGradient-${size}-${status})`}
           stroke="rgba(0,0,0,0.1)"
           strokeWidth="0.5"
         />
@@ -555,9 +676,9 @@ const Display = () => {
   // Loading state
   if (isLoading) {
     return (
-      <div className="display-container">
-        <div className="loading-overlay">
-          <div className="loading-spinner"></div>
+      <div className="display-container loading-container">
+        <div className="loading-spinner">
+          <div className="spinner"></div>
           <p>Memuat data antrian...</p>
         </div>
       </div>
@@ -567,15 +688,13 @@ const Display = () => {
   // Error state
   if (error && Object.keys(queueData).length === 0) {
     return (
-      <div className="display-container">
-        <div className="error-overlay">
-          <div className="error-message">
-            <h3>Koneksi Error</h3>
-            <p>{error}</p>
-            <button onClick={fetchQueueData} className="retry-button">
-              Coba Lagi
-            </button>
-          </div>
+      <div className="display-container error-container">
+        <div className="error-message">
+          <h2>⚠️ Koneksi Bermasalah</h2>
+          <p>{error}</p>
+          <button onClick={fetchQueueData} className="retry-button">
+            Coba Lagi
+          </button>
         </div>
       </div>
     );
@@ -599,9 +718,21 @@ const Display = () => {
           </div>
         </div>
         <div className="header-right">
-          <div className="date">{getCurrentDate()}</div>
+          <div className="date">
+            {currentTime.toLocaleDateString("id-ID", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })}
+          </div>
           <div className="time">{formatTime(currentTime)}</div>
         </div>
+      </div>
+
+      {/* Connection Status Indicator */}
+      <div className={`connection-status ${error ? "error" : "connected"}`}>
+        <span className="status-dot"></span>
+        {error ? "Koneksi Bermasalah" : ""}
       </div>
 
       {/* Main Content */}
@@ -618,7 +749,10 @@ const Display = () => {
               </div>
             </div>
             <div className="car-container">
-              <ProfessionalCarIcon size="large" />
+              <ProfessionalCarIcon
+                size="large"
+                status={currentQueueData?.status}
+              />
             </div>
             <div className="status-text">
               {currentQueueData?.status || "LOADING"}
@@ -672,7 +806,7 @@ const Display = () => {
                 <span className="youtube-text">YouTube</span>
               </div>
               <p className="youtube-instruction">
-                Click "Ganti Video" untuk menambah konten YouTube
+                Click &quot;Ganti Video&quot; to add YouTube content
               </p>
             </div>
           )}
@@ -700,7 +834,10 @@ const Display = () => {
                     {queueInfo.plateNumber}
                   </div>
                   <div className="card-car-container">
-                    <ProfessionalCarIcon size="small" />
+                    <ProfessionalCarIcon
+                      size="small"
+                      status={queueInfo?.status}
+                    />
                   </div>
                   <div className="card-status">{queueInfo.status}</div>
                   {queueInfo.finishTime && (
@@ -718,7 +855,7 @@ const Display = () => {
       {/* Footer */}
       <div className="footer">
         <button className="footer-button" onClick={handleBackToQueue}>
-          ← Kembali ke Pencarian Antrian
+          ← Kembali ke Dashboard
         </button>
         <button
           className="footer-button"
@@ -732,7 +869,7 @@ const Display = () => {
       {showSettings && (
         <div className="modal-overlay">
           <div className="settings-modal">
-            <h3 className="modal-title">Pengaturan Rotasi Antrian & Overdue</h3>
+            <h3 className="modal-title">Pengaturan Rotasi Antrian</h3>
             <div className="settings-content">
               <label className="settings-label">Kecepatan Rotasi:</label>
               <div className="speed-buttons">
@@ -745,22 +882,6 @@ const Display = () => {
                     onClick={() => setRotationSpeed(speed)}
                   >
                     {speed}s
-                  </button>
-                ))}
-              </div>
-              <label className="settings-label mt-4">
-                Ambang Batas Overdue:
-              </label>
-              <div className="speed-buttons">
-                {[1, 1.5, 2].map((hours) => (
-                  <button
-                    key={`overdue-${hours}`}
-                    className={`speed-button ${
-                      overdueThresholdHours === hours ? "active" : ""
-                    }`}
-                    onClick={() => setOverdueThresholdHours(hours)}
-                  >
-                    {hours} Jam
                   </button>
                 ))}
               </div>
@@ -790,15 +911,25 @@ const Display = () => {
                 onChange={(e) => setTempVideoUrl(e.target.value)}
                 placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
                 className="video-input"
+                disabled={isUpdatingVideo}
               />
               <p className="video-input-help">
-                Masukkan URL YouTube yang valid (contoh:
-                https://www.youtube.com/watch?v=dQw4w9WgXcQ)
+                Masukkan URL YouTube yang valid (youtube.com atau youtu.be)
               </p>
+              {isUpdatingVideo && (
+                <div className="updating-indicator">
+                  <div className="updating-spinner"></div>
+                  <span>Memperbarui video...</span>
+                </div>
+              )}
             </div>
             <div className="modal-actions">
-              <button className="apply-button" onClick={handleVideoChange}>
-                Terapkan Video
+              <button
+                className="apply-button"
+                onClick={handleVideoChange}
+                disabled={isUpdatingVideo || !tempVideoUrl.trim()}
+              >
+                {isUpdatingVideo ? "Memperbarui..." : "Terapkan Video"}
               </button>
               <button
                 className="cancel-button"
@@ -806,6 +937,7 @@ const Display = () => {
                   setShowVideoInput(false);
                   setTempVideoUrl("");
                 }}
+                disabled={isUpdatingVideo}
               >
                 Batal
               </button>
@@ -818,3 +950,4 @@ const Display = () => {
 };
 
 export default Display;
+  
