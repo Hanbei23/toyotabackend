@@ -61,7 +61,7 @@ const Display = () => {
         if (
           item.status === "menunggu" &&
           createdAt &&
-          now - createdAt > 60 * 60 * 1000
+          now - createdAt > 5 * 60 * 1000
         ) {
           status = "LATE";
         } else if (item.status === "selesai") {
@@ -560,16 +560,19 @@ const Display = () => {
   };
 
   // Professional Car Component
-  const ProfessionalCarIcon = ({ size = "large" }) => {
+  const ProfessionalCarIcon = ({ size = "large", status }) => {
     const isLarge = size === "large";
     const viewBox = isLarge ? "0 0 180 108" : "0 0 80 48";
     const className = isLarge ? "car-icon-large" : "car-icon-small";
-    const fillColor = "rgba(255,255,255,0.95)";
+
+    // 🔴 Jika status LATE, warnai merah
+    const fillColor = status === "LATE" ? "#FF0000" : "rgba(255,255,255,0.95)";
+
     return (
       <svg viewBox={viewBox} className={className}>
         <defs>
           <linearGradient
-            id={`carBodyGradient-${size}-white`}
+            id={`carBodyGradient-${size}-${status}`}
             x1="0%"
             y1="0%"
             x2="100%"
@@ -595,7 +598,7 @@ const Display = () => {
               ? "M 36 58 L 144 58 L 140 76 L 40 76 Z"
               : "M 16 26 L 64 26 L 62 34 L 18 34 Z"
           }
-          fill={`url(#carBodyGradient-${size}-white)`}
+          fill={`url(#carBodyGradient-${size}-${status})`}
           stroke="rgba(0,0,0,0.1)"
           strokeWidth="0.5"
         />
@@ -605,7 +608,7 @@ const Display = () => {
               ? "M 50 58 L 130 58 L 121 40 L 59 40 Z"
               : "M 22 26 L 58 26 L 54 18 L 26 18 Z"
           }
-          fill={`url(#carBodyGradient-${size}-white)`}
+          fill={`url(#carBodyGradient-${size}-${status})`}
           stroke="rgba(0,0,0,0.1)"
           strokeWidth="0.5"
         />
@@ -666,6 +669,7 @@ const Display = () => {
       </svg>
     );
   };
+
 
   // Get current queue data
   const currentQueueData = queueData[currentQueue];
@@ -746,7 +750,10 @@ const Display = () => {
               </div>
             </div>
             <div className="car-container">
-              <ProfessionalCarIcon size="large" />
+              <ProfessionalCarIcon
+                size="large"
+                status={currentQueueData?.status}
+              />
             </div>
             <div className="status-text">
               {currentQueueData?.status || "LOADING"}
@@ -828,7 +835,10 @@ const Display = () => {
                     {queueInfo.plateNumber}
                   </div>
                   <div className="card-car-container">
-                    <ProfessionalCarIcon size="small" />
+                    <ProfessionalCarIcon
+                      size="small"
+                      status={queueInfo?.status}
+                    />
                   </div>
                   <div className="card-status">{queueInfo.status}</div>
                   {queueInfo.finishTime && (
@@ -945,5 +955,6 @@ const Display = () => {
     </div>
   );
 };
+
 
 export default Display;

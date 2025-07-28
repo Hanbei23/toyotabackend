@@ -810,3 +810,14 @@
     padding: 10px;
   }
 }
+
+.car-icon {
+  font-size: 5rem;
+  transition: color 0.3s ease;
+  color: #2563eb; /* biru */
+}
+
+.car-icon.late {
+  color: #dc2626; /* merah */
+}
+
