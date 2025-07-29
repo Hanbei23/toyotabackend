@@ -14,7 +14,7 @@ const Dashboard = () => {
   const [stats, setStats] = useState({
     totalAntrian: 0,
     menunggu: 0,
-    selesai: 0,
+    proses: 0,
     sudahDiambil: 0,
   });
 
@@ -23,11 +23,11 @@ const Dashboard = () => {
     if (!status || typeof status !== "string") return "❓ Tidak Diketahui";
     switch (status.toLowerCase()) {
       case "menunggu":
-        return "Process";
-      case "selesai":
-        return "Finish";
+        return "Diterima";
+      case "proses":
+        return "Sedang Dikerjakan";
       case "sudah diambil":
-        return "Taken";
+        return "Selesai";
       default:
         return "❓ Tidak Diketahui";
     }
@@ -63,10 +63,10 @@ const Dashboard = () => {
 
         setQueues(mapped);
         setStats({
-          totalAntrian: total,
-          menunggu: summary.menunggu,
-          selesai: summary.selesai,
-          sudahDiambil: summary.sudahDiambil,
+        totalAntrian: total ?? 0,
+        menunggu: summary.menunggu ?? 0,
+        proses: summary.proses ?? 0,
+        sudahDiambil: summary.sudahDiambil ?? 0, 
         });
       } catch (error) {
         console.error("Gagal memuat antrian:", error);
@@ -144,15 +144,15 @@ const Dashboard = () => {
             <div className="value">{stats.totalAntrian}</div>
           </div>
           <div className="stat-card orange">
-            <span className="label">Process</span>
+            <span className="label">Diterima</span>
             <div className="value">{stats.menunggu}</div>
           </div>
           <div className="stat-card green">
-            <span className="label">Finish</span>
-            <div className="value">{stats.selesai}</div>
+            <span className="label">Sedang Dikerjakan</span>
+            <div className="value">{stats.proses}</div>
           </div>
           <div className="stat-card blue">
-            <span className="label">Taken</span>
+            <span className="label">Selesai</span>
             <div className="value">{stats.sudahDiambil}</div>
           </div>
         </div>

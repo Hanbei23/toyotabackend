@@ -302,7 +302,7 @@ export const getAntrianOliHariIni = async (req, res) => {
       tanggalServis: { $gte: startOfDay, $lte: endOfDay }
     })
       .sort({ nomorAntrian: 1 })
-      .select("nomorAntrian platNomor oli status estimasi");
+      .select("nomorAntrian platNomor oli status estimasi createdAt");
 
     return res.status(200).json({
       message: "Daftar antrian hari ini",
