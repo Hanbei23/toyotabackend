@@ -54,7 +54,7 @@ const Display = () => {
 
         // Map status dari backend ke format frontend
         const now = new Date();
-        let status = "PROCESS";
+        let status = "DITERIMA";
 
         // Deteksi jika lebih dari 1 jam dan masih menunggu
         const createdAt = item.createdAt ? new Date(item.createdAt) : null;
@@ -64,10 +64,10 @@ const Display = () => {
           now - createdAt > 60 * 60 * 1000
         ) {
           status = "LATE";
-        } else if (item.status === "selesai") {
-          status = "FINISH";
+        } else if (item.status === "proses") {
+          status = "SEDANG DIKERJAKAN";
         } else if (item.status === "sudah diambil") {
-          status = "DELIVERY";
+          status = "SELESAI";
         }
 
         // Map tipe oli dari backend ke warna
@@ -479,10 +479,10 @@ const Display = () => {
 
     // Tambahkan class status sebagai modifier
     let statusClass = "";
-    if (queueInfo.status === "FINISH") {
-      statusClass = "card-status-finish";
-    } else if (queueInfo.status === "DELIVERY") {
-      statusClass = "card-status-delivery";
+    if (queueInfo.status === "SEDANG DIKERJAKAN") {
+      statusClass = "card-status-sedang dikerjakan";
+    } else if (queueInfo.status === "SELESAI") {
+      statusClass = "card-status-selesai";
     } else if (queueInfo.status === "LATE") {
       statusClass = "card-status-late"; // ⬅️ tambahkan ini
     }
