@@ -11,6 +11,8 @@ const Dashboard = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(null);
   const [queues, setQueues] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [selectedQueue, setSelectedQueue] = useState(null);
+  const [showDetailModal, setShowDetailModal] = useState(false);
   const [stats, setStats] = useState({
     totalAntrian: 0,
     menunggu: 0,
@@ -59,6 +61,12 @@ const Dashboard = () => {
           nomorAntrian: item.nomorAntrian,
           status: item.status || "unknown",
           displayStatus: mapStatus(item.status),
+          // Add more details that might be available
+          createdAt: item.createdAt,
+          updatedAt: item.updatedAt,
+          jenisCuci: item.jenisCuci,
+          harga: item.harga,
+          catatan: item.catatan,
         }));
 
         setQueues(mapped);
@@ -77,6 +85,16 @@ const Dashboard = () => {
 
     fetchAntrian();
   }, [isAuthenticated]);
+
+  const handleShowDetail = (queue) => {
+    setSelectedQueue(queue);
+    setShowDetailModal(true);
+  };
+
+  const handleCloseDetail = () => {
+    setSelectedQueue(null);
+    setShowDetailModal(false);
+  };
 
   const handleDelete = async (id) => {
     const result = await Swal.fire({
@@ -106,6 +124,26 @@ const Dashboard = () => {
         Swal.fire("Gagal!", "Terjadi kesalahan saat menghapus.", "error");
       }
     }
+  };
+
+  const formatDate = (dateString) => {
+    if (!dateString) return "Tidak tersedia";
+    const date = new Date(dateString);
+    return date.toLocaleString("id-ID", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  };
+
+  const formatCurrency = (amount) => {
+    if (!amount) return "Tidak tersedia";
+    return new Intl.NumberFormat("id-ID", {
+      style: "currency",
+      currency: "IDR",
+    }).format(amount);
   };
 
   if (isAuthenticated === null) {
@@ -175,15 +213,105 @@ const Dashboard = () => {
               >
                 {queue.displayStatus}
               </div>
-              <button className="btn-delete" onClick={() => handleDelete(queue.id)}>
-                Hapus
-              </button>
+              <div className="action-buttons">
+                <button 
+                  className="btn-detail" 
+                  onClick={() => handleShowDetail(queue)}
+                >
+                  Detail
+                </button>
+                <button 
+                  className="btn-delete" 
+                  onClick={() => handleDelete(queue.id)}
+                >
+                  Hapus
+                </button>
+              </div>
             </div>
           ))}
           {queues.length === 0 && <p>Tidak ada antrian hari ini.</p>}
         </div>
       </main>
       <Footer />
+
+      {/* Detail Modal */}
+      {showDetailModal && selectedQueue && (
+        <div className="modal-overlay" onClick={handleCloseDetail}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h2>Detail Antrian</h2>
+              <button className="modal-close" onClick={handleCloseDetail}>
+                &times;
+              </button>
+            </div>
+            <div className="modal-body">
+              <div className="detail-section">
+                <h3>Informasi Pelanggan</h3>
+                <div className="detail-row">
+                  <span className="detail-label">Nama:</span>
+                  <span className="detail-value">{selectedQueue.name}</span>
+                </div>
+                <div className="detail-row">
+                  <span className="detail-label">Nomor HP:</span>
+                  <span className="detail-value">{selectedQueue.phone}</span>
+                </div>
+                <div className="detail-row">
+                  <span className="detail-label">Plat Nomor:</span>
+                  <span className="detail-value">{selectedQueue.plate}</span>
+                </div>
+                <div className="detail-row">
+                  <span className="detail-label">Jenis Mobil:</span>
+                  <span className="detail-value">{selectedQueue.jenisMobil || "Tidak tersedia"}</span>
+                </div>
+              </div>
+
+              <div className="detail-section">
+                <h3>Detail Layanan</h3>
+                <div className="detail-row">
+                  <span className="detail-label">Status:</span>
+                  <span className={`badge ${selectedQueue.status?.toLowerCase().replace(/\s/g, "-") || "unknown"}`}>
+                  {selectedQueue.displayStatus}
+                  </span>
+                </div>
+                <div className="detail-row">
+                  <span className="detail-label">Jenis Oli:</span>
+                  <span className="detail-value">{selectedQueue.jenisOli || "Tidak tersedia"}</span>
+                </div>
+                <div className="detail-row">
+                  <span className="detail-label">Keterangan:</span>
+                  <span className="detail-value">{selectedQueue.keterangan || "Tidak tersedia"}</span>
+                </div>
+              </div>
+
+
+              <div className="detail-section">
+                <h3>Estimasi Selesai</h3>
+                <div className="detail-row">
+                  <span className="detail-label">Estimasi:</span>
+                  <span className="detail-value">
+                  {formatDate(selectedQueue.createdAt)}
+                  </span>
+                </div>
+              </div>
+
+
+              {selectedQueue.catatan && (
+                <div className="detail-section">
+                  <h3>Catatan</h3>
+                  <div className="detail-note">
+                    {selectedQueue.catatan}
+                  </div>
+                </div>
+              )}
+            </div>
+            <div className="modal-footer">
+              <button className="btn-close" onClick={handleCloseDetail}>
+                Tutup
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
