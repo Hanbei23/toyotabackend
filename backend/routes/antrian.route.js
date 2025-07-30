@@ -6,7 +6,7 @@ const antrianRouter = Router()
 
 antrianRouter.post('/add', authorize, tambahAntrian);
 antrianRouter.put('/edit/:id', authorize, editAntrian);
-antrianRouter.get('/nomor/:nomorAntrian', getAntrianByNomor);
+antrianRouter.get('/plat/:platNomor', getAntrianByNomor);
 antrianRouter.delete('/nomor/:id', authorize, hapusAntrian);
 antrianRouter.get('/now', authorize, getAntrianHariIni);
 antrianRouter.get('/tanggal', authorize, getAntrianByTanggal);

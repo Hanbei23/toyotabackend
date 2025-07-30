@@ -4,10 +4,10 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Footer from "../components/footer";
 import api from "../api"; // pastikan path-nya sesuai struktur folder
-import "../assets/css/antrianPages.css"; // tetap import CSS antrian
+import "../assets/css/antrianPages.css";
 
 const AntrianPages = () => {
-  const [queueNumber, setQueueNumber] = useState("");
+  const [platNomor, setPlatNomor] = useState("");
   const [queueDate, setQueueDate] = useState("");
   const [searchResult, setSearchResult] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -15,8 +15,8 @@ const AntrianPages = () => {
   const navigate = useNavigate();
 
   const handleSearch = async () => {
-    if (!queueNumber.trim()) {
-      setErrorMessage("Masukkan nomor antrian terlebih dahulu.");
+    if (!platNomor.trim()) {
+      setErrorMessage("Masukkan plat nomor terlebih dahulu.");
       return;
     }
     if (!queueDate.trim()) {
@@ -30,7 +30,7 @@ const AntrianPages = () => {
 
     try {
       const response = await api.get(
-        `/antrian/nomor/${encodeURIComponent(queueNumber)}?tanggalServis=${queueDate}`
+        `/antrian/plat/${encodeURIComponent(platNomor)}?tanggalServis=${queueDate}`
       );
 
       const data = response.data;
@@ -86,7 +86,7 @@ const AntrianPages = () => {
         <div className="antrian-main-content">
           <div className="antrian-title">
             <h1>Cari Status Antrian</h1>
-            <p>Masukkan nomor antrian untuk melihat layanan Toyota Anda</p>
+            <p>Masukkan plat nomor untuk melihat layanan Toyota Anda</p>
           </div>
 
           <div className="antrian-display-card">
@@ -103,9 +103,9 @@ const AntrianPages = () => {
             <h2>Cari Antrian Anda</h2>
             <div className="antrian-input-row">
               <input
-                placeholder="Nomor antrian (contoh: 1)"
-                value={queueNumber}
-                onChange={(e) => setQueueNumber(e.target.value)}
+                placeholder="Plat Nomor (contoh: B 1234 T)"
+                value={platNomor}
+                onChange={(e) => setPlatNomor(e.target.value)}
                 disabled={isLoading}
               />
               <input

@@ -1,25 +1,41 @@
 "use client";
 
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Footer from "../components/footer";
 import AdminNavbar from "../components/AdminNavbar";
 import api from "../api";
 import "../assets/css/antrianPages.css";
 
 const AntrianPages = () => {
-  const [queueNumber, setQueueNumber] = useState("");
+  const [platNomor, setPlatNomor] = useState("");
   const [queueDate, setQueueDate] = useState("");
   const [searchResult, setSearchResult] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const navigate = useNavigate();
 
+  const mapDisplayStatus = (status) => {
+    switch (status?.toLowerCase()) {
+      case "menunggu":
+        return "Process";
+      case "selesai":
+        return "Finish";
+      case "sudah diambil":
+        return "Delivery";
+      default:
+        return status;
+    }
+  };
+
   const handleSearch = async () => {
-    if (!queueNumber.trim()) {
-      setErrorMessage("Masukkan nomor antrian terlebih dahulu.");
+    const trimmedPlat = platNomor.trim();
+
+    if (!trimmedPlat) {
+      setErrorMessage("Masukkan plat nomor terlebih dahulu.");
       return;
     }
+
     if (!queueDate.trim()) {
       setErrorMessage("Masukkan tanggal antrian terlebih dahulu.");
       return;
@@ -31,7 +47,7 @@ const AntrianPages = () => {
 
     try {
       const response = await api.get(
-        `/antrian/nomor/${encodeURIComponent(queueNumber)}?tanggalServis=${queueDate}`
+        `/antrian/plat/${encodeURIComponent(trimmedPlat)}?tanggalServis=${queueDate}`
       );
 
       const data = response.data;
@@ -55,19 +71,6 @@ const AntrianPages = () => {
     }
   };
 
-  const mapDisplayStatus = (status) => {
-    switch (status?.toLowerCase()) {
-      case "menunggu":
-        return "Process";
-      case "selesai":
-        return "Finish";
-      case "sudah diambil":
-        return "Delivery";
-      default:
-        return status;
-    }
-  };
-
   return (
     <div className="antrian-wrapper">
       <AdminNavbar />
@@ -76,7 +79,7 @@ const AntrianPages = () => {
         <div className="antrian-main-content">
           <div className="antrian-title">
             <h1>Cari Status Antrian</h1>
-            <p>Masukkan nomor antrian untuk melihat layanan Toyota Anda</p>
+            <p>Masukkan plat nomor untuk melihat layanan Toyota Anda</p>
           </div>
 
           <div className="antrian-display-card">
@@ -96,9 +99,9 @@ const AntrianPages = () => {
             <h2>Cari Antrian Anda</h2>
             <div className="antrian-input-row">
               <input
-                placeholder="Nomor antrian (contoh: A-2025-001)"
-                value={queueNumber}
-                onChange={(e) => setQueueNumber(e.target.value)}
+                placeholder="Plat nomor (contoh: B 1234 T)"
+                value={platNomor}
+                onChange={(e) => setPlatNomor(e.target.value)}
                 disabled={isLoading}
               />
               <input

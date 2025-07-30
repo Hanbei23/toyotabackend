@@ -102,7 +102,7 @@ export const editAntrian = async (req, res) => {
 export const getAntrianByNomor = async (req, res) => {
   try {
     const { platNomor } = req.params;
-    const { tanggalServis } = req.query;
+    const tanggalServis = req.query.tanggalServis || req.body.tanggalServis;
 
     if (!tanggalServis) {
       return res.status(400).json({
@@ -114,7 +114,7 @@ export const getAntrianByNomor = async (req, res) => {
     const endOfDay = moment(tanggalServis).endOf("day").toDate();
 
     const antrian = await Antrian.findOne({
-      platNomor: { $regex: new RegExp(`^${platNomor}$`, "i") }, // tidak case-sensitive
+      platNomor: { $regex: new RegExp(`^${platNomor}$`, "i") },
       tanggalServis: { $gte: startOfDay, $lte: endOfDay }
     });
 
@@ -126,7 +126,8 @@ export const getAntrianByNomor = async (req, res) => {
       nomorAntrian: antrian.nomorAntrian,
       platNomor: antrian.platNomor,
       lokasi: antrian.lokasi,
-      status: antrian.status
+      status: antrian.status,
+      tanggalServis: antrian.tanggalServis
     });
 
   } catch (error) {
