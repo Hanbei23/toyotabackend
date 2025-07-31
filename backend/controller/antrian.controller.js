@@ -1,5 +1,6 @@
 import Antrian from "../models/antrian.js";
 import moment from "moment";
+import mongoose from 'mongoose';
 
 export const tambahAntrian = async (req, res) => {
   try {
@@ -317,5 +318,35 @@ export const getAntrianOliHariIni = async (req, res) => {
       message: "Terjadi kesalahan server",
       error: error.message
     });
+  }
+};
+
+export const getDetailAntrianById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    console.log("🔍 Permintaan detail antrian dengan ID:", id); // LOG 1
+
+    // Cek validitas ID
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      console.log("❌ ID tidak valid:", id); // LOG 2
+      return res.status(400).json({ message: "ID tidak valid" });
+    }
+
+    // Coba ambil data dari database
+    const antrian = await Antrian.findById(id)
+      .select("nama noHp platNomor jenisMobil tanggalServis keterangan nomorAntrian status oli estimasi");
+
+    // Cek jika data tidak ditemukan
+    if (!antrian) {
+      console.log("⚠️ Antrian tidak ditemukan untuk ID:", id); // LOG 3
+      return res.status(404).json({ message: "Antrian tidak ditemukan" });
+    }
+
+    console.log("✅ Detail antrian ditemukan:", antrian); // LOG 4
+
+    res.status(200).json(antrian);
+  } catch (error) {
+    console.error("🔥 ERROR saat mengambil detail antrian:", error); // LOG 5
+    res.status(500).json({ message: "Gagal mengambil data", error: error.message });
   }
 };

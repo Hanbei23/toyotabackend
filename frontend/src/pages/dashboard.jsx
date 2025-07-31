@@ -86,9 +86,30 @@ const Dashboard = () => {
     fetchAntrian();
   }, [isAuthenticated]);
 
-  const handleShowDetail = (queue) => {
-    setSelectedQueue(queue);
-    setShowDetailModal(true);
+  const handleShowDetail = async (id) => {
+    try {
+      const response = await api.get(`/antrian/detail/${id}`);
+
+      setSelectedQueue({
+        id: response.data._id,
+        name: response.data.nama,
+        phone: response.data.noHp,
+        plate: response.data.platNomor,
+        carType: response.data.jenisMobil,
+        tanggalServis: response.data.tanggalServis,
+        keterangan: response.data.keterangan,
+        nomorAntrian: response.data.nomorAntrian,
+        status: response.data.status,
+        oli: response.data.oli,
+        estimasi: response.data.estimasi,
+        displayStatus: mapStatus(response.data.status),
+      });
+
+      setShowModal(true);
+    } catch (error) {
+      console.error("Gagal mengambil detail antrian:", error);
+      Swal.fire("Error", "Gagal mengambil detail antrian", "error");
+    }
   };
 
   const handleCloseDetail = () => {
@@ -216,7 +237,7 @@ const Dashboard = () => {
               <div className="action-buttons">
                 <button 
                   className="btn-detail" 
-                  onClick={() => handleShowDetail(queue)}
+                  onClick={() => handleShowDetail(queue.id)}
                 >
                   Detail
                 </button>
@@ -245,64 +266,48 @@ const Dashboard = () => {
               </button>
             </div>
             <div className="modal-body">
-              <div className="detail-section">
-                <h3>Informasi Pelanggan</h3>
-                <div className="detail-row">
-                  <span className="detail-label">Nama:</span>
-                  <span className="detail-value">{selectedQueue.name}</span>
-                </div>
-                <div className="detail-row">
-                  <span className="detail-label">Nomor HP:</span>
-                  <span className="detail-value">{selectedQueue.phone}</span>
-                </div>
-                <div className="detail-row">
-                  <span className="detail-label">Plat Nomor:</span>
-                  <span className="detail-value">{selectedQueue.plate}</span>
-                </div>
-                <div className="detail-row">
-                  <span className="detail-label">Jenis Mobil:</span>
-                  <span className="detail-value">{selectedQueue.jenisMobil || "Tidak tersedia"}</span>
-                </div>
+              <div className="detail-row">
+                <span className="detail-label">Nama:</span>
+                <span className="detail-value">{selectedQueue.name}</span>
               </div>
-
-              <div className="detail-section">
-                <h3>Detail Layanan</h3>
-                <div className="detail-row">
-                  <span className="detail-label">Status:</span>
-                  <span className={`badge ${selectedQueue.status?.toLowerCase().replace(/\s/g, "-") || "unknown"}`}>
-                  {selectedQueue.displayStatus}
-                  </span>
-                </div>
-                <div className="detail-row">
-                  <span className="detail-label">Jenis Oli:</span>
-                  <span className="detail-value">{selectedQueue.jenisOli || "Tidak tersedia"}</span>
-                </div>
-                <div className="detail-row">
-                  <span className="detail-label">Keterangan:</span>
-                  <span className="detail-value">{selectedQueue.keterangan || "Tidak tersedia"}</span>
-                </div>
+              <div className="detail-row">
+                <span className="detail-label">Nomor HP:</span>
+                <span className="detail-value">{selectedQueue.phone}</span>
               </div>
-
-
-              <div className="detail-section">
-                <h3>Estimasi Selesai</h3>
-                <div className="detail-row">
-                  <span className="detail-label">Estimasi:</span>
-                  <span className="detail-value">
-                  {formatDate(selectedQueue.createdAt)}
-                  </span>
-                </div>
+              <div className="detail-row">
+                <span className="detail-label">Plat Nomor:</span>
+                <span className="detail-value">{selectedQueue.plate}</span>
               </div>
-
-
-              {selectedQueue.catatan && (
-                <div className="detail-section">
-                  <h3>Catatan</h3>
-                  <div className="detail-note">
-                    {selectedQueue.catatan}
-                  </div>
-                </div>
-              )}
+              <div className="detail-row">
+                <span className="detail-label">Jenis Mobil:</span>
+                <span className="detail-value">{selectedQueue.carType}</span>
+              </div>
+              <div className="detail-row">
+                <span className="detail-label">Tanggal Servis:</span>
+                <span className="detail-value">
+                  {formatDate(selectedQueue.tanggalServis)}
+                </span>
+              </div>
+              <div className="detail-row">
+                <span className="detail-label">Keterangan:</span>
+                <span className="detail-value">{selectedQueue.keterangan}</span>
+              </div>
+              <div className="detail-row">
+                <span className="detail-label">Nomor Antrian:</span>
+                <span className="detail-value">{selectedQueue.nomorAntrian}</span>
+              </div>
+              <div className="detail-row">
+                <span className="detail-label">Status:</span>
+                <span className="detail-value">{selectedQueue.displayStatus}</span>
+              </div>
+              <div className="detail-row">
+                <span className="detail-label">Jenis Oli:</span>
+                <span className="detail-value">{selectedQueue.oli || "Tidak tersedia"}</span>
+              </div>
+              <div className="detail-row">
+                <span className="detail-label">Estimasi:</span>
+                <span className="detail-value">{selectedQueue.estimasi || "Tidak tersedia"}</span>
+              </div>
             </div>
             <div className="modal-footer">
               <button className="btn-close" onClick={handleCloseDetail}>
