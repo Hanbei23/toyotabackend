@@ -105,7 +105,7 @@ const Dashboard = () => {
         displayStatus: mapStatus(response.data.status),
       });
 
-      setShowModal(true);
+      setShowDetailModal(true);
     } catch (error) {
       console.error("Gagal mengambil detail antrian:", error);
       Swal.fire("Error", "Gagal mengambil detail antrian", "error");

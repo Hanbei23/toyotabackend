@@ -222,9 +222,9 @@ const EditStatus = () => {
                       }
                       disabled={isLoading}
                     >
-                      <option value="Process">Process</option>
+                      <option value="Belum Dikerjakan">Belum Dikerjakan</option>
+                      <option value="Dikerjakan">Dikerjakan</option>
                       <option value="Finish">Finish</option>
-                      <option value="Delivery">Delivery</option>
                     </select>
                   </div>
                 </div>
