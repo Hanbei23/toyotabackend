@@ -196,7 +196,7 @@ const Dashboard = () => {
       <AdminNavbar activeMenu="Dashboard" />
       <main className="dashboard-container">
         <h1>Dashboard Antrian</h1>
-
+      
         <div className="stats-row">
           <div className="stat-card sky">
             <span className="label">Total Antrian</span>
@@ -265,7 +265,11 @@ const Dashboard = () => {
                 &times;
               </button>
             </div>
+            
             <div className="modal-body">
+                <h3>Informasi Pelanggan</h3>
+                  <div className="detail-row thick-border">
+                    </div>
               <div className="detail-row">
                 <span className="detail-label">Nama:</span>
                 <span className="detail-value">{selectedQueue.name}</span>
@@ -283,12 +287,6 @@ const Dashboard = () => {
                 <span className="detail-value">{selectedQueue.carType}</span>
               </div>
               <div className="detail-row">
-                <span className="detail-label">Tanggal Servis:</span>
-                <span className="detail-value">
-                  {formatDate(selectedQueue.tanggalServis)}
-                </span>
-              </div>
-              <div className="detail-row">
                 <span className="detail-label">Keterangan:</span>
                 <span className="detail-value">{selectedQueue.keterangan}</span>
               </div>
@@ -296,6 +294,11 @@ const Dashboard = () => {
                 <span className="detail-label">Nomor Antrian:</span>
                 <span className="detail-value">{selectedQueue.nomorAntrian}</span>
               </div>
+            </div>
+            <div className="modal-body">
+              <h3>Detail Layanan</h3>
+                  <div className="detail-row thick-border">
+                    </div>
               <div className="detail-row">
                 <span className="detail-label">Status:</span>
                 <span className="detail-value">{selectedQueue.displayStatus}</span>
@@ -304,9 +307,20 @@ const Dashboard = () => {
                 <span className="detail-label">Jenis Oli:</span>
                 <span className="detail-value">{selectedQueue.oli || "Tidak tersedia"}</span>
               </div>
+            </div>
+            <div className="modal-body">
+              <h3>Waktu</h3>
+                  <div className="detail-row thick-border">
+                    </div>
               <div className="detail-row">
                 <span className="detail-label">Estimasi:</span>
                 <span className="detail-value">{selectedQueue.estimasi || "Tidak tersedia"}</span>
+              </div>
+              <div className="detail-row">
+                <span className="detail-label">Tanggal Servis:</span>
+                <span className="detail-value">
+                  {formatDate(selectedQueue.tanggalServis)}
+                </span>
               </div>
             </div>
             <div className="modal-footer">

@@ -311,6 +311,11 @@
   border-bottom: 1px solid #f3f4f6;
 }
 
+.thick-border {
+  border-bottom: 3px solid #d1d5db; /* atau warna dan ketebalan lain sesuai keinginan */
+}
+
+
 .detail-row:last-child {
   border-bottom: none;
 }
