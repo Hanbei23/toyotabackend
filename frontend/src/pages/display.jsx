@@ -39,6 +39,22 @@ const Display = () => {
     return () => clearInterval(timer);
   }, []);
 
+  // Fungsi untuk mendapatkan teks status yang akan ditampilkan
+  const getStatusDisplayText = (status) => {
+    switch (status) {
+      case "PROCESS":
+        return "Belum Dikerjakan";
+      case "FINISH":
+        return "Dikerjakan";
+      case "DELIVERY":
+        return "Finish";
+      case "LATE":
+        return "LATE";
+      default:
+        return status;
+    }
+  };
+
   // Fungsi untuk fetch data antrian dari backend
   const fetchQueueData = useCallback(async () => {
     try {
@@ -756,7 +772,7 @@ const Display = () => {
               />
             </div>
             <div className="status-text">
-              {currentQueueData?.status || "LOADING"}
+              {getStatusDisplayText(currentQueueData?.status) || "LOADING"}
             </div>
             {currentQueueData?.finishTime && (
               <div className="estimated-completion-time-main">
@@ -840,7 +856,7 @@ const Display = () => {
                       status={queueInfo?.status}
                     />
                   </div>
-                  <div className="card-status">{queueInfo.status}</div>
+                  <div className="card-status">{getStatusDisplayText(queueInfo.status)}</div>
                   {queueInfo.finishTime && (
                     <div className="estimated-completion-time-card">
                       Selesai: {formatEstimatedTime(queueInfo.finishTime)}

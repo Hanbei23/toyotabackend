@@ -18,11 +18,11 @@ const AntrianPages = () => {
   const mapDisplayStatus = (status) => {
     switch (status?.toLowerCase()) {
       case "menunggu":
-        return "Process";
+        return "Belum Dikerjakan";
       case "selesai":
-        return "Finish";
+        return "Dikerjakan";
       case "sudah diambil":
-        return "Delivery";
+        return "Finish";
       default:
         return status;
     }

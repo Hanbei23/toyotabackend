@@ -25,11 +25,11 @@ const Dashboard = () => {
     if (!status || typeof status !== "string") return "❓ Tidak Diketahui";
     switch (status.toLowerCase()) {
       case "menunggu":
-        return "Process";
+        return "Belum Dikerjakan";
       case "selesai":
-        return "Finish";
+        return "Dikerjakan";
       case "sudah diambil":
-        return "Delivery";
+        return "Finish";
       default:
         return "❓ Tidak Diketahui";
     }
@@ -203,15 +203,15 @@ const Dashboard = () => {
             <div className="value">{stats.totalAntrian}</div>
           </div>
           <div className="stat-card orange">
-            <span className="label">Process</span>
+            <span className="label">Belum Dikerjakan</span>
             <div className="value">{stats.menunggu}</div>
           </div>
           <div className="stat-card green">
-            <span className="label">Finish</span>
+            <span className="label">Dikerjakan</span>
             <div className="value">{stats.selesai}</div>
           </div>
           <div className="stat-card blue">
-            <span className="label">Delivery</span>
+            <span className="label">Finish</span>
             <div className="value">{stats.sudahDiambil}</div>
           </div>
         </div>

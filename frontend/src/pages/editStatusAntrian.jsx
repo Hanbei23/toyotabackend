@@ -60,11 +60,11 @@ const EditStatus = () => {
   const mapDisplayStatus = (status) => {
     switch (status.toLowerCase()) {
       case "menunggu":
-        return "Process";
+        return "Belum Dikerjakan";
       case "selesai":
-        return "Finish";
+        return "Dikerjakan";
       case "sudah diambil":
-        return "Delivery";
+        return "Finish";
       default:
         return status;
     }
@@ -72,11 +72,11 @@ const EditStatus = () => {
 
   const reverseDisplayStatus = (displayStatus) => {
     switch (displayStatus) {
-      case "Process":
+      case "Belum Dikerjakan":
         return "menunggu";
-      case "Finish":
+      case "Dikerjakan":
         return "selesai";
-      case "Delivery":
+      case "Finish":
         return "sudah diambil";
       default:
         return displayStatus.toLowerCase();
