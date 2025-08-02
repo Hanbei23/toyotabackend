@@ -433,3 +433,109 @@
     min-width: auto;
   }
 }
+
+/* Add these styles to your dashboard.css file */
+
+.date-filter-section {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.date-filter-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.date-filter-label {
+  font-weight: 600;
+  color: #374151;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.date-filter-input {
+  padding: 0.75rem 1rem;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: white;
+  transition: all 0.2s ease;
+  min-width: 160px;
+}
+
+.date-filter-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.date-filter-input:hover {
+  border-color: #9ca3af;
+}
+
+.selected-date-display {
+  font-weight: 500;
+  color: #6b7280;
+  font-style: italic;
+  padding: 0.5rem 1rem;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+}
+
+.empty-queue-message {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: #f9fafb;
+  border-radius: 12px;
+  border: 2px dashed #d1d5db;
+  margin: 2rem 0;
+}
+
+.empty-queue-message p {
+  font-size: 1.1rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* Responsive design for date filter */
+@media (max-width: 768px) {
+  .date-filter-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  
+  .date-filter-input {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .selected-date-display {
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+  }
+}
+
+/* Additional enhancement for better visual hierarchy */
+.date-filter-section::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(to bottom, #3b82f6, #1d4ed8);
+  border-radius: 0 4px 4px 0;
+}
+
+.date-filter-section {
+  position: relative;
+  padding-left: 2rem;
+}
